@@ -25,7 +25,7 @@
   /* ---------------- routing ---------------- */
   var VIEWS = ["trip", "ship", "ports", "play", "pack"];
   function show(hash, keepScroll) {
-    var h = (hash || "").replace(/^#/, ""), view = null, port = null, anchor = null;
+    var h = (hash || "").replace(/^#/, ""), view = null, port = null, anchor = null, shown = $("#ports.active .port:not([hidden])"), moved = shown && shown.id.slice(6);
     if (h.indexOf("ports-") === 0) { view = "ports"; port = h.slice(6); }
     else if (VIEWS.indexOf(h) >= 0) view = h;
     else if (h) {
@@ -40,10 +40,17 @@
       $$("#ports .port").forEach(function (p) { p.hidden = p.id !== "ports-" + port; });
       $$(".portnav .pill").forEach(function (p) { p.setAttribute("aria-current", p.dataset.port === port ? "true" : "false"); });
       store.set("port", port);
+      var pg = document.getElementById("ports-" + port), pt = anchor && anchor.closest(".ptab");
+      if (pt || !$(".ptab.on", pg)) subTab(pg, pt || $(".ptab", pg));
+      if (anchor === pt) { anchor = null; var nav = $(".subnav", pg), top = nav.previousElementSibling; if (moved === port) { scrollTo(0, Math.min(scrollY, top.getBoundingClientRect().bottom + scrollY - $(".topbar").offsetHeight)); keepScroll = true; } }
     }
     store.set("view", view);
     if (anchor) anchor.scrollIntoView({ block: "start" });
     else if (!keepScroll) window.scrollTo(0, 0);
+  }
+  function subTab(pg, tab) {
+    $$(".ptab", pg).forEach(function (x) { x.classList.toggle("on", x === tab); });
+    $$(".subnav a", pg).forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + tab.id ? "true" : "false"); });
   }
   function defaultPort() {
     var t = now();
@@ -271,6 +278,58 @@
     });
     upd();
   })();
+
+  /* ---------------- ideas: filter and save ---------------- */
+  $$(".ideas").forEach(function (box) {
+    var saved = store.get("ideas", {}), want = "", rows = $$(".ideaw", box), pills = $$(".filt .pill", box);
+    function keep(w) { return saved[$(".save", w).dataset.save]; }
+    function draw() {
+      var n = 0;
+      rows.forEach(function (w) {
+        var on = !want || (want === "saved" ? keep(w) : (" " + w.dataset.w + " ").indexOf(" " + want + " ") >= 0);
+        w.hidden = !on; n += on ? 1 : 0;
+        $(".save", w).setAttribute("aria-pressed", keep(w) ? "true" : "false");
+      });
+      pills.forEach(function (p) { var on = p.dataset.w === want; p.classList.toggle("on", on); p.setAttribute("aria-pressed", on); if (p.dataset.w === "saved") $(".n", p).textContent = rows.filter(keep).length; });
+      $("[data-count]", box).textContent = want ? n + " of " + rows.length + " ideas" : rows.length + " ideas. Tap one for details.";
+      $("[data-empty]", box).hidden = !(want === "saved" && !n);
+    }
+    box.addEventListener("click", function (e) {
+      var p = e.target.closest(".filt .pill"), s = e.target.closest(".save");
+      if (p) { want = p.dataset.w; draw(); }
+      if (s) { saved = store.get("ideas", {}); if (saved[s.dataset.save]) delete saved[s.dataset.save]; else saved[s.dataset.save] = 1; store.set("ideas", saved); draw(); }
+    });
+    draw();
+  });
+
+  /* ---------------- day plans: follow one ---------------- */
+  function planNow(pid, t) {
+    /* the plan being followed for a port, with the step under way: -1 before the first */
+    var P = D.portdays[pid], i = store.get("plans", {})[pid], plan = i == null ? null : P.plans[i];
+    if (!plan) return null;
+    var cur = -1, d = P.date.split("-").map(Number);
+    var at = plan.steps.map(function (s) { var x = s[0].split(":").map(Number); return Date.UTC(d[0], d[1] - 1, d[2], x[0], x[1]) - P.utc * HR; });
+    at.forEach(function (ms, k) { if (t >= ms) cur = k; });
+    return { i: i, plan: plan, at: at, cur: cur, live: new Date(t + P.utc * HR).toISOString().slice(0, 10) === P.date };
+  }
+  function drawPlans() {
+    var mine = store.get("plans", {});
+    $$(".plan").forEach(function (el) {
+      var k = el.dataset.plan.split("-"), on = mine[k[0]] === Number(k[1]), st = on ? planNow(k[0], now()) : null, b = $(".pick", el);
+      el.classList.toggle("mine", on);
+      b.textContent = on ? "Stop following" : "Follow this plan"; b.classList.toggle("primary", !on);
+      $$(".steps div", el).forEach(function (r, n) { r.classList.toggle("past", !!st && st.live && n < st.cur); r.classList.toggle("cur", !!st && st.live && n === st.cur); });
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pick]");
+    if (!b) return;
+    var k = b.dataset.pick.split("-"), mine = store.get("plans", {}), n = Number(k[1]);
+    if (mine[k[0]] === n) delete mine[k[0]]; else mine[k[0]] = n;
+    store.set("plans", mine); drawPlans(); if (window.KDG.today) window.KDG.today();
+  });
+  drawPlans();
+  setInterval(drawPlans, 60000);
 
   /* ---------------- port-day countdowns ---------------- */
   function portClock() {

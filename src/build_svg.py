@@ -174,7 +174,7 @@ def cabo_svg():
 
 # ---------------------------------------------------------------- Mazatlán schematic
 def mz_svg():
-    return """<svg class="map" viewBox="0 0 400 460" role="img" aria-label="Mazatlán schematic: the cruise terminal on the harbor channel, the blue line walking route about a mile to Plazuela Machado in the historic center, Olas Altas and the cliff divers on the Pacific shore, El Faro on Cerro del Crestón at the southern tip, and the Malecón running north. Deer Island and Stone Island are outside the advisory zone.">
+    return """<svg class="map" viewBox="0 0 400 460" role="img" aria-label="Mazatlán schematic: the cruise terminal on the harbor channel, the blue line walking route about a mile to Plazuela Machado in the historic center, Olas Altas and the cliff divers on the Pacific shore, El Faro at the southern tip, which isn't clearly inside the advisory zone, and the Malecón running north. Deer Island and Stone Island are outside the advisory zone.">
 <rect class="sea" width="400" height="460"/>
 <path class="land" d="M178,0 H400 V318 C370,322 340,330 318,340 C300,348 284,356 270,368 C258,378 250,388 238,396 C226,402 214,402 204,398 L198,396 C192,388 186,374 176,360 C168,348 160,336 156,322 C152,306 150,292 152,280 C154,262 160,246 164,232 C168,214 170,196 172,176 C174,150 174,110 176,70 C177,40 177,20 178,0 Z"/>
 <path class="land" d="M186,404 C182,410 180,420 184,430 C188,438 198,442 206,438 C214,432 214,420 208,410 C202,404 194,402 186,404 Z"/>
@@ -194,7 +194,7 @@ def mz_svg():
 <circle class="mk2" cx="222" cy="250" r="3.4"/><text class="halo" x="230" y="253">Mercado Pino Suárez</text>
 <circle class="mk2" cx="156" cy="300" r="3.4"/><text class="halo" x="148" y="296" text-anchor="end">Olas Altas</text>
 <circle class="mk2" cx="163" cy="246" r="3.4"/><text class="halo" x="155" y="243" text-anchor="end">Cliff divers</text>
-<circle class="mk" cx="196" cy="422" r="4"/><text class="halo" x="182" y="426" text-anchor="end" font-weight="700">El Faro</text><text class="s halo" x="182" y="437" text-anchor="end">Cerro del Crestón · 157 m</text>
+<circle class="mk2" cx="196" cy="422" r="3.4"/><text class="halo" x="182" y="420" text-anchor="end">El Faro</text><text class="s halo" x="182" y="431" text-anchor="end">not clearly in the zone</text>
 <circle class="mk2" cx="172" cy="182" r="3.4"/><text class="halo" x="164" y="180" text-anchor="end">Monumento al</text><text class="halo" x="164" y="192" text-anchor="end">Pescador</text>
 <text class="halo" x="210" y="80" font-weight="700" style="font-size:11px">Malecón ↑</text><text class="s halo" x="210" y="92">continues north to Route 503</text>
 <text class="s halo" x="210" y="16">Zona Dorada (Golden Zone) ↑</text>

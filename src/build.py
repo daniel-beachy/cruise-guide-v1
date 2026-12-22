@@ -13,6 +13,7 @@ from content_trivia import MORE as TRIVIA_MORE
 from content_cards import CARDS
 import sky as SKY
 from content_ports import PORTS, ZOO, MEXICO
+import content_ideas as IDEA
 from content_play import WILDLIFE, QUIZ, PACKING, DOWNLOADS, GAMES
 import build_svg as S
 import ship_build as SHIP
@@ -175,6 +176,75 @@ def vibe_cards(pid):
         out += (f'<article class="card vibe" style="--ec:{EFFORT[v["effort"]]}"><header><h3>{h(v["name"])}</h3><span class="effort">{h(v["effort"])}</span></header>'
                 f'<p class="pitch">{h(v["pitch"])}</p><dl class="steps">{blocks}</dl>{bring}{also}</article>')
     return out + "</div>"
+
+
+def mins(t):
+    hh, mm = map(int, t.split(":"))
+    return hh * 60 + mm
+
+
+def span_words(m):
+    hh, mm = divmod(m, 60)
+    return " ".join(x for x in (f"{hh} h" if hh else "", f"{mm} min" if mm else "") if x)
+
+
+def h3(t):
+    return f'<h3 class="sub">{h(t)}</h3>'
+
+
+def ticks(items):
+    return '<ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in items) + "</ul>"
+
+
+def first_list(pid):
+    crit = ' crit' if pid == "mz" else ""
+    return f'<div class="card first{crit}">' + "".join(f"<div><b>{h(a)}</b><p>{h(b)}</p></div>" for a, b in IDEA.FIRST[pid]) + "</div>"
+
+
+def plan_cards(pid):
+    """Timed day plans. One can be marked as the plan for the day; the Today page then follows it."""
+    port, out = PORTS[pid]["plan"], ""
+    for i, v in enumerate(IDEA.PLANS[pid]):
+        ts = [mins(t) for t, _, _ in v["steps"]]
+        assert ts == sorted(ts) and ts[0] >= mins(port["open"]) and ts[-1] <= mins(port["back"]), (pid, v["name"])
+        end, gap = v["steps"][-1][0], mins(port["aboard"]) - ts[-1]
+        steps = "".join(f'<div data-t="{t}"><dt>{ampm(t)}</dt><dd>{h(n)}{f"<small>{h(d)}</small>" if d else ""}</dd></div>' for t, n, d in v["steps"])
+        spare = f'In the tender line at {ampm(end)}' if pid == "cb" else f'Back at {ampm(end)}, {span_words(gap)} before all aboard'
+        bring = '<div class="bring"><span class="eyebrow">Bring</span>' + "".join(f"<span>{h(x)}</span>" for x in v["bring"]) + "</div>" if v["bring"] else ""
+        swap = f'<p class="note">{h(v["swap"])}</p>' if v["swap"] else ""
+        out += (f'<details class="card plan" data-plan="{pid}-{i}" id="{pid}-plan-{i}" style="--ec:{EFFORT[v["effort"]]}"><summary><span class="pl"><b>{h(v["name"])}</b><em>{h(v["pitch"])}</em>'
+                f'<small><i class="effort">{h(v["effort"])}</i>{h(v["cost"])}</small></span>{CHEV}</summary><div class="body"><p class="spare">{h(spare)}</p><dl class="steps">{steps}</dl>'
+                f'<p class="late"><b>Running late?</b> {h(v["late"])}</p>{swap}{bring}<button class="btn jsonly pick" type="button" data-pick="{pid}-{i}">Follow this plan</button></div></details>')
+    return f'<div class="plans">{out}</div>'
+
+
+SURE = {"checked": "Prices and times found on current pages, December 2026.", "estimate": "Prices or times here are estimates.", "varies": "Confirm this one: sources differ, or it depends on the day."}
+
+
+def idea_cards(pid):
+    ideas, out = IDEA.IDEAS[pid], ""
+    count = {w: sum(w in i["wants"] for i in ideas) for w in IDEA.WANTS}
+    pills = f'<button class="pill on" type="button" data-w="">All <span class="n">{len(ideas)}</span></button><button class="pill" type="button" data-w="saved">Saved <span class="n">0</span></button>'
+    pills += "".join(f'<button class="pill" type="button" data-w="{w}">{w} <span class="n">{count[w]}</span></button>' for w in IDEA.WANTS if count[w])
+    for n, i in enumerate(ideas):
+        link = f' <a href="{i["link"][1]}" target="_blank" rel="noopener">{h(i["link"][0])}</a>' if i["link"] else ""
+        rows = "".join(f"<div><dt>{t}</dt><dd>{h(x)}{link if t == 'Book' else ''}</dd></div>" for t, x in (("Getting there", i["how"]), ("Book", i["book"]), ("Know", i["know"])) if x)
+        key = f'{pid}:{i["name"]}'
+        out += (f'<div class="ideaw" data-w="{" ".join(i["wants"])}"><details class="card idea"><summary><b>{h(i["name"])}</b><small>{h(i["time"])} · {h(i["cost"])}</small><p>{h(i["what"])}</p></summary>'
+                f'<div class="body">{f"<dl class=kv>{rows}</dl>" if rows else ""}<p class="tags"><span>{h(i["effort"])}</span>' + "".join(f"<span>{w}</span>" for w in i["wants"] if w != i["effort"]) + f'</p><p class="small muted">{SURE[i["sure"]]}</p></div></details>'
+                f'<button class="save jsonly" type="button" data-save="{esc(key)}" aria-pressed="false" aria-label="Save {esc(i["name"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></div>')
+    return (f'<div class="ideas" data-ideas="{pid}"><div class="chips jsonly filt">{pills}</div><p class="small muted jsonly" aria-live="polite" data-count></p><div class="ideagrid">{out}</div>'
+            f'<p class="note" data-empty hidden>Nothing saved yet. Tap the bookmark on an idea to keep it here, on this phone.</p></div>')
+
+
+def fare_table(pid):
+    title, head, rows, notes = IDEA.FARES[pid]
+    body = "".join("<tr>" + "".join(f"<td>{h(c)}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="card">{h3(title)}<table class="fares"><thead><tr>{"".join(f"<th>{h(c)}</th>" for c in head)}</tr></thead><tbody>{body}</tbody></table>{ticks(notes)}</div>'
+
+
+def place_list(pid):
+    return '<div class="card places">' + "".join(f"<div><b>{h(n)}</b><small>{h(w)}</small><p>{h(o)}</p><small>{h(" · ".join(x for x in (c, t) if x))}</small></div>" for n, w, o, c, t in IDEA.PLACES[pid]) + "</div>"
 
 
 def port_bar(port):
@@ -367,84 +437,105 @@ def view_ship():
 </section>'''
 
 
+PORT_TABS = {k: [("plans", "Plans"), ("ideas", "Ideas"), ("food", "Food"), ("around", "Around"), ("about", "About")] for k in ("pv", "mz", "cb")}
+PORT_TABS["sd"] = [("sail", "Dec 26"), ("home", "Jan 2"), ("zoo", "The Zoo"), ("about", "About")]
+PORT_TABS["mx"] = [("safety", "Safety"), ("money", "Money"), ("spanish", "Spanish"), ("about", "About")]
+
+
+def port_tabs(pid, panels):
+    """The port's pages: one shown at a time (all of them without JavaScript)."""
+    tabs = PORT_TABS[pid]
+    nav = f'<nav class="subnav jsonly" aria-label="{esc(dict(PORT_NAV)[pid])} pages"><div>' + "".join(f'<a href="#{pid}-{k}" data-sub="{k}">{h(n)}</a>' for k, n in tabs) + "</div></nav>"
+    out = ""
+    for i, (k, n) in enumerate(tabs):
+        nxt = f'<a class="btn nextsub jsonly" href="#{pid}-{tabs[i + 1][0]}">Next: {h(tabs[i + 1][1])}</a>' if i + 1 < len(tabs) else ""
+        out += f'<div class="ptab" id="{pid}-{k}">{panels[k]}{nxt}</div>'
+    return nav + out
+
+
+def port_about(pid):
+    p = PORTS[pid]
+    pops = [("San Diego", 1.39), ("Mazatlán", 0.50), ("Los Cabos", 0.35), ("Puerto Vallarta", 0.29)]
+    hl = {"sd": "San Diego", "mz": "Mazatlán", "cb": "Los Cabos", "pv": "Puerto Vallarta"}[pid]
+    chart = S.hbar_svg(pops, {hl}, "Population of each port city or municipality, 2020 census", lambda v: f"{v:.2f} M", note="City (San Diego) or municipality (Mexico), 2020 census")
+    return "".join([
+        sec("Overview", "What it's known for", '<div class="card prose">' + "".join(f"<p>{h(x)}</p>" for x in p["overview"]) + '</div><div class="chips">' + "".join(f'<span class="chip">{h(x)}</span>' for x in p["known"]) + "</div>"),
+        sec("By the numbers", "At a glance", statgrid(p["stats"]) + f'<figure class="card"><div class="svgbox">{chart}</div></figure>'),
+        sec("History", "From first peoples to now", tl(p["history"]), "Tap an era to expand it."),
+        sec("Fun facts", f"{len(p['facts'])} things to know about {p['name']}", facts_list(p["facts"]))])
+
+
 def port_page(pid):
     p = PORTS[pid]
     meta = "".join(f"<span>{h(x)}</span>" for x in (p["when"], p["mode"], p["zone"]))
     head = f'<div class="porthead"><span class="coords">{h(p["coords"])} · {h(p["state"]).upper()}</span><h2>{h(p["name"])}</h2><p>{h(p["tagline"])}</p><div class="meta">{meta}</div></div>'
-    parts = [head]
-    flags = ""
-    if pid == "pv":
-        flags = '<div class="flag"><b>Note</b><span>This cruise\'s Puerto Vallarta day is a Tuesday. The Marietas Hidden Beach is closed Mondays and Tuesdays, so choose a snorkel-only Marietas trip or Los Arcos instead.</span></div>'
-    if pid == "mz":
-        flags = '<div class="flag crit"><b>Level 4</b><span>Sinaloa carries a U.S. "Do not travel" advisory. The cruise exception covers the historic center and the Malecón only. The ideas below stay inside it.</span></div>'
-    if pid == "cb":
-        flags = '<div class="flag"><b>Tender day</b><span>Ship tours board the tenders first, and lines can run 45 minutes. Be at the pier 45–60 minutes before the last tender.</span></div>'
+    panels = {"about": port_about(pid)}
     if pid == "sd":
-        parts.append(sec("Dec 26", "Embarkation day", '<div class="card"><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in SD_EMBARK) + "</ul></div>"))
-        parts.append(sec("Jan 2", "Getting off the ship", '<div class="card"><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in SD_DISEMBARK) + "</ul></div>"))
-        parts.append(sec("Jan 2", "Ways to spend the day", vibe_cards("sd"), "Nothing here is booked. Pick a vibe, mix them, or split up."))
+        panels["sail"] = sec("Sat Dec 26", "Getting on the ship", f'<div class="card">{ticks(SD_EMBARK)}</div>')
+        panels["home"] = (sec("Sat Jan 2", "Getting off the ship", f'<div class="card">{ticks(SD_DISEMBARK)}</div>')
+                          + sec("Sat Jan 2", "Ways to spend the day", vibe_cards("sd"), "Nothing here is booked. Mix them, or split up.")
+                          + sec("More San Diego", "Other good stops", '<div class="card">' + kv_list("dl", ZOO["more"]) + "</div>"))
+        panels["zoo"] = zoo_page()
     else:
-        parts.append(sec("Port day", f"{p['name']}: pick a vibe", flags + port_bar(p) + vibe_cards(pid), "A few loose ways to spend the day. Mix them, split up, or swap in a ship excursion."))
-    # map
-    if pid == "pv":
-        parts.append(sec("Map", "Banderas Bay", f'<figure class="card"><div class="svgbox">{S.pv_svg(M)}</div><figcaption>Coastline from OpenStreetMap-derived data, simplified. The terminal is 3 miles north of downtown; Boca de Tomatlán is 40–45 minutes south by road.</figcaption></figure>'))
-    if pid == "mz":
-        parts.append(sec("Map", "The old town and El Faro", f'<figure class="card"><div class="svgbox">{S.mz_svg()}</div><figcaption>Schematic. The shaded zone is an approximation of the advisory wording: the historic center from Avenida Gutiérrez Nájera to the ocean, and the Malecón north to Route 503.</figcaption></figure>'))
-    if pid == "cb":
-        parts.append(sec("Map", "Land's End", f'<figure class="card"><div class="svgbox">{S.cabo_svg()}</div><figcaption>Schematic. Lover\'s Beach and Divorce Beach share one strip of sand: calm bay on one side, Pacific surf on the other.</figcaption></figure>'))
-    # stats + chart
-    pops = [("San Diego", 1.39), ("Mazatlán", 0.50), ("Los Cabos", 0.35), ("Puerto Vallarta", 0.29)]
-    hl = {"sd": "San Diego", "mz": "Mazatlán", "cb": "Los Cabos", "pv": "Puerto Vallarta"}[pid]
-    chart = S.hbar_svg(pops, {hl}, "Population of each port city or municipality, 2020 census", lambda v: f"{v:.2f} M", note="City (San Diego) or municipality (Mexico), 2020 census")
-    parts.append(sec("By the numbers", "At a glance", f'<div style="--pc:var(--c-{pid})">{statgrid(p["stats"])}</div><figure class="card"><div class="svgbox">{chart}</div></figure>'))
-    parts.append(sec("Overview", "What it's known for", '<div class="card prose">' + "".join(f"<p>{h(x)}</p>" for x in p["overview"]) + '</div><div class="chips">' + "".join(f'<span class="chip">{h(x)}</span>' for x in p["known"]) + "</div>"))
-    parts.append(sec("History", "From first peoples to now", f'<div style="--pc:var(--c-{pid})">{tl(p["history"])}</div>', "Tap an era to expand it."))
-    parts.append(sec("Fun facts", f"{len(p['facts'])} things to know about {p['name']}", facts_list(p["facts"])))
-    if pid == "sd":
-        z = ZOO
-        zoo_stats = '<div class="statgrid" style="--pc:var(--c-sd)">' + "".join(f"<div><b>{h(v)}</b><span>{h(l)}</span></div>" for v, l in z["stats"]) + "</div>"
-        route = '<div class="card"><h3 style="font-size:1rem;margin-bottom:10px">Morning route</h3><dl class="zooroute">' + "".join(f"<div><dt>{ampm(t if len(t) == 5 else '0' + t)}</dt><i></i><dd><b>{h(n)}</b><small>{h(d)}</small></dd></div>" for t, n, d in z["route"]) + '</dl><p class="note">Stops in order, not a map. Grab the paper map at the gate or use the Zoo app for paths.</p></div>'
-        pandas = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">The pandas</h3><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in z["pandas"]) + "</ul></div>"
-        prac = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">Tickets, hours, parking</h3><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in z["practical"]) + "</ul></div>"
-        parts.append(sec("Jan 2", "San Diego Zoo", zoo_stats + f'<div class="grid2">{route}<div style="display:grid;gap:12px">{pandas}{prac}</div></div>' + facts_list(z["facts"], more_label="Zoo facts") + f'<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">Safari Park instead?</h3><p>{h(z["safari"])}</p></div>', "If you go: it opens at 9 am. See the pandas first, while they're active."))
-        parts.append(sec("More San Diego", "Other good stops on Jan 2", '<div class="card">' + kv_list("dl", z["more"]) + "</div>"))
-    # practical
-    prac = []
-    if p.get("getting"):
-        prac.append('<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">Getting ashore</h3><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in p["getting"]) + "</ul></div>")
-    if p.get("snorkel"):
-        prac.append('<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">Snorkeling & animals</h3><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in p["snorkel"]) + "</ul></div>")
-    if p.get("safety"):
-        prac.append('<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">Safety</h3><ul class="ticks">' + "".join(f"<li>{h(x)}</li>" for x in p["safety"]) + "</ul></div>")
-    if p.get("nye"):
-        prac.append(f'<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">New Year\'s Eve in Cabo</h3><p>{h(p["nye"])}</p></div>')
-    if prac:
-        parts.append(sec("Practical", "Know before you go ashore", '<div class="grid2">' + "".join(prac) + "</div>"))
-    if p.get("eat"):
-        parts.append(sec("Eat & drink", "What to order", '<div class="grid2"><div class="card">' + kv_list("eats", p["eat"]) + '</div><div class="card"><h3 style="font-size:1rem;margin-bottom:4px">Handy here</h3>' + kv_list("phr", p["phrases"]) + '<a class="small" href="#ports-mx">Full phrasebook on the Mexico page →</a></div></div>'))
-    return f'<article class="port" id="ports-{pid}" style="--pc:var(--c-{pid})">' + "".join(parts) + "</article>"
+        cb = pid == "cb"
+        landed = ""
+        if cb:
+            landed = f'<div class="card">{h3("Landed late? What still fits")}<dl class="kv">' + "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in IDEA.LANDED) + "</dl></div>"
+        nye = sec("Tonight", "New Year's Eve in Cabo", f'<div class="card"><p>{h(p["nye"])}</p></div>') if p.get("nye") else ""
+        n = len(IDEA.IDEAS[pid])
+        panels["plans"] = (sec("Read first", "What shapes the day", port_bar(p) + first_list(pid))
+                           + sec("Day plans", "Pick one, or borrow from two", plan_cards(pid) + landed, "Each fits the ship's hours with time to spare. Costs are per person with food, rides and tips. Tap Follow and your plan marks where you should be by the clock.") + nye)
+        panels["ideas"] = (sec("Ideas", f"{n} ways to spend the day", idea_cards(pid), "Filter by what you're in the mood for, and save the ones you like.")
+                           + sec("Think twice", "What to skip, and why", '<div class="card">' + kv_list("dl", IDEA.SKIP[pid]) + "</div>"))
+        panels["food"] = (sec("Food", "What to order", '<div class="card">' + kv_list("eats", p["eat"]) + "</div>")
+                          + sec("Food", "Where to eat", place_list(pid), "Prices are for a main dish and come from December menus and reviews. Holiday hours weren't posted, so check the door.")
+                          + sec("Spanish", "Handy here", '<div class="card">' + kv_list("phr", p["phrases"]) + '<p><a class="small" href="#mx-spanish">Full phrasebook</a></p></div>'))
+        maps = {
+            "pv": lambda: sec("Map", "Banderas Bay", f'<figure class="card"><div class="svgbox">{S.pv_svg(M)}</div><figcaption>Coastline from OpenStreetMap-derived data, simplified.</figcaption></figure>'),
+            "mz": lambda: sec("Map", "The old town and the seafront", f'<figure class="card"><div class="svgbox">{S.mz_svg()}</div><figcaption>A sketch, not to scale. The shaded area approximates the advisory\'s wording: the historic center from Avenida Gutiérrez Nájera to the ocean, and the Malecón north to Route 503.</figcaption></figure>'),
+            "cb": lambda: sec("Map", "Land's End", f'<figure class="card"><div class="svgbox">{S.cabo_svg()}</div><figcaption>A sketch, not to scale. Lover\'s Beach and Divorce Beach share one strip of sand: calm bay on one side, Pacific surf on the other.</figcaption></figure>'),
+        }
+        panels["around"] = (sec("Getting ashore", "From the ship to town", f'<div class="card">{ticks(p["getting"])}</div>' + fare_table(pid)) + maps[pid]()
+                            + sec("Sea life", "Snorkeling here", f'<div class="card">{ticks(p["snorkel"])}</div>')
+                            + sec("Safety", "Worth knowing", f'<div class="card">{ticks(p["safety"])}<p><a class="small" href="#mx-safety">The advisory, state by state</a></p></div>'))
+    return f'<article class="port" id="ports-{pid}" style="--pc:var(--c-{pid})">{head}{port_tabs(pid, panels)}</article>'
+
+
+def zoo_page():
+    z = ZOO
+    stats = '<div class="statgrid">' + "".join(f"<div><b>{h(v)}</b><span>{h(l)}</span></div>" for v, l in z["stats"]) + "</div>"
+    route = f'<div class="card">{h3("Morning route")}<dl class="zooroute">' + "".join(f"<div><dt>{ampm(t if len(t) == 5 else '0' + t)}</dt><i></i><dd><b>{h(n)}</b><small>{h(d)}</small></dd></div>" for t, n, d in z["route"]) + '</dl><p class="note">Stops in order, not a map. Grab the paper map at the gate or use the Zoo app for paths.</p></div>'
+    pandas = f'<div class="card">{h3("The pandas")}{ticks(z["pandas"])}</div>'
+    prac = f'<div class="card">{h3("Tickets, hours, parking")}{ticks(z["practical"])}</div>'
+    return (sec("Sat Jan 2", "San Diego Zoo", stats + prac + route + pandas + f'<div class="card">{h3("Safari Park instead?")}<p>{h(z["safari"])}</p></div>', "It opens at 9 am, and animals are most active in the first two hours.")
+            + sec("Fun facts", "About the Zoo", facts_list(z["facts"], more_label="Zoo facts")))
 
 
 def mexico_page():
     x = MEXICO
-    head = '<div class="porthead" style="--pc:var(--c-mx)"><span class="coords">ESTADOS UNIDOS MEXICANOS · 32 STATES</span><h2>Mexico briefing</h2><p>Country numbers, the three states you visit, money, manners, New Year\'s traditions and Spanish for the week.</p></div>'
+    head = '<div class="porthead"><span class="coords">ESTADOS UNIDOS MEXICANOS · 32 STATES</span><h2>Mexico</h2><p>Safety, money, manners and Spanish for the week.</p></div>'
     gdp = S.hbar_svg(x["gdp_share"], {"Jalisco", "Sinaloa", "Baja California Sur"}, "Share of Mexico's GDP by state, 2024", lambda v: f"{v:.2f}%", note="Preliminary 2024 figures, IIEG / INEGI. Your three states highlighted.", labw=136)
     pax = S.hbar_svg(x["cruise_pax"], {"Cabo San Lucas", "Puerto Vallarta", "Mazatlán"}, "Cruise passengers per year at Mexican Pacific ports", lambda v: f"{v:.2f} M", note="Years differ; Mazatlán's 2025 figure runs to Nov 4.", labw=136)
     adv = '<dl class="adv">' + "".join(f'<div><b>{h(a)}</b><em class="l{b[-1]}">{h(b)}</em><p>{h(c)}</p></div>' for a, b, c in x["advisory"]) + "</dl>"
-    tips = kv_list("dl", x["tipping"])
-    parts = [head,
-             sec("Country", "Mexico by the numbers", f'<div style="--pc:var(--c-mx)">{statgrid(x["stats"])}</div><div class="card"><h3 style="font-size:1rem;margin-bottom:6px">What Mexico sells</h3><ul class="ticks">' + "".join(f"<li>{h(e)}</li>" for e in x["exports"]) + "</ul></div>"),
-             sec("States", "Where your three states rank", f'<figure class="card"><div class="svgbox">{gdp}</div><figcaption>Jalisco is Mexico\'s fourth-largest state economy. Baja California Sur is one of the smallest but among the fastest-growing.</figcaption></figure><figure class="card"><div class="svgbox">{pax}</div><figcaption>Ensenada, which you pass on the first night, was Mexico\'s busiest Pacific cruise port in 2025.</figcaption></figure>'),
-             sec("Safety", "U.S. travel advisory by state", f'<div class="card">{adv}</div><div class="card"><h3 style="font-size:1rem;margin-bottom:4px">Why the levels are what they are</h3>' + kv_list("dl", x["advisory_why"]) + '</div><div class="card"><h3 style="font-size:1rem;margin-bottom:6px">If something flares up while you\'re ashore</h3><ul class="ticks">' + "".join(f"<li>{h(t)}</li>" for t in x["flare"]) + '</ul></div><p class="note">Advisory as reissued May 29, 2026; figures from Sinaloa state data reported in September 2026. Recheck travel.state.gov the week before you sail.</p>'),
-             sec("Manners & money", "Etiquette and tipping", '<div class="grid2"><div class="card"><ul class="ticks">' + "".join(f"<li>{h(e)}</li>" for e in x["etiquette"]) + f'</ul></div><div class="card"><h3 style="font-size:1rem;margin-bottom:4px">Tipping</h3>{tips}</div></div>'),
-             sec("Traditions", "Late December in Mexico", '<div class="card">' + kv_list("dl", x["traditions"]) + "</div>"),
-             sec("Phrasebook", "Spanish for the week", '<div class="card">' + kv_list("phr", x["phrases"]) + "</div>")]
-    return '<article class="port" id="ports-mx" style="--pc:var(--c-mx)">' + "".join(parts) + "</article>"
+    pesos = '<dl class="pesos">' + "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in x["pesos"]) + "</dl>"
+    panels = {
+        "safety": sec("Safety", "If something flares up while you're ashore", f'<div class="card">{ticks(x["flare"])}</div>')
+        + sec("Safety", "U.S. travel advisory by state", f'<div class="card">{adv}</div><div class="card">{h3("Why the levels are what they are")}{kv_list("dl", x["advisory_why"])}</div><p class="note">Advisory as reissued May 29, 2026, checked Dec 21 from search copies because the State Department\'s site couldn\'t be read directly. Sinaloa figures are from September 2026. Look at travel.state.gov before you sail.</p>'),
+        "money": sec("Money", "What a peso note is worth", f'<div class="card">{pesos}<p class="small muted">About 20 pesos to the dollar (20.09 on Dec 18, 2026). To convert, drop a zero and halve it: 300 pesos is $15.</p></div>' + f'<div class="card">{h3("Tipping")}{kv_list("dl", x["tipping"])}</div>')
+        + sec("Manners", "Small things that help", f'<div class="card">{ticks(x["etiquette"])}</div>'),
+        "spanish": sec("Phrasebook", "Spanish for the week", '<div class="card">' + kv_list("phr", x["phrases"]) + "</div>"),
+        "about": sec("Traditions", "Late December in Mexico", '<div class="card">' + kv_list("dl", x["traditions"]) + "</div>")
+        + sec("Country", "Mexico by the numbers", f'{statgrid(x["stats"])}<div class="card">{h3("What Mexico sells")}{ticks(x["exports"])}</div>')
+        + sec("States", "Where your three states rank", f'<figure class="card"><div class="svgbox">{gdp}</div><figcaption>Jalisco is Mexico\'s fourth-largest state economy. Baja California Sur is one of the smallest but among the fastest-growing.</figcaption></figure><figure class="card"><div class="svgbox">{pax}</div><figcaption>Ensenada, which you pass on the first night, was Mexico\'s busiest Pacific cruise port in 2025.</figcaption></figure>'),
+    }
+    return f'<article class="port" id="ports-mx" style="--pc:var(--c-mx)">{head}{port_tabs("mx", panels)}</article>'
+
+
+PORT_NAV = [("sd", "San Diego"), ("pv", "Vallarta"), ("mz", "Mazatlán"), ("cb", "Cabo"), ("mx", "Mexico")]
 
 
 def view_ports():
-    order = [("sd", "San Diego"), ("pv", "Vallarta"), ("mz", "Mazatlán"), ("cb", "Cabo"), ("mx", "Mexico")]
-    nav = '<nav class="portnav" aria-label="Ports"><div class="seg">' + "".join(f'<a class="pill" href="#ports-{k}" data-port="{k}" style="--dot:var(--c-{k})"><span class="dot"></span>{h(n)}</a>' for k, n in order) + "</div></nav>"
+    nav = '<nav class="portnav" aria-label="Ports"><div class="seg">' + "".join(f'<a class="pill" href="#ports-{k}" data-port="{k}" style="--dot:var(--c-{k})"><span class="dot"></span>{h(n)}</a>' for k, n in PORT_NAV) + "</div></nav>"
     pages = "".join(port_page(k) for k in ("sd", "pv", "mz", "cb")) + mexico_page()
     return f'<section class="view" id="ports" aria-label="Ports">{nav}{pages}</section>'
 
@@ -514,6 +605,8 @@ DATA = {
     "quiz": [{"c": c, "q": q, "o": o, "a": a, "x": x} for c, q, o, a, x in QUIZ],
     "facts": facts_pool, "ship": SHIP_DATA,
     "dep": "2026-12-27T01:00:00Z",
+    "portdays": {k: {"date": next(d["date"] for d in DAYS if d.get("port") == k), **PORTS[k]["plan"],
+                     "plans": [{"name": v["name"], "late": v["late"], "steps": [list(x) for x in v["steps"]]} for v in IDEA.PLANS[k]]} for k in IDEA.PLANS},
 }
 
 def font_face():

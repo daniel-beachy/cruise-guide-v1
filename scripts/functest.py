@@ -51,6 +51,20 @@ async def main():
             print('  back closes the map:', await page.evaluate("document.getElementById('shipmap').hidden + ' ' + location.hash"))
             await page.fill('#cabNum0', '6131')
             print('  cabin:', await page.text_content('#cabInfo0'))
+            # port pages: every sub-tab opens, a plan can be followed, an idea saved
+            res = await page.evaluate("""async () => {
+              const out = [], wait = ms => new Promise(r => setTimeout(r, ms)), tabs = [...document.querySelectorAll('.subnav a')];
+              for (const a of tabs) {
+                location.hash = a.getAttribute('href'); await wait(60);
+                const t = document.querySelector(a.getAttribute('href'));
+                if (!t || !t.offsetHeight) out.push(a.getAttribute('href'));
+              }
+              document.querySelector('[data-pick="pv-1"]').click();
+              document.querySelector('#pv-ideas .save').click();
+              return [tabs.length, out, localStorage.getItem('kdg:plans'), localStorage.getItem('kdg:ideas')];
+            }""")
+            print('sub-tabs:', res[0], 'empty:', res[1], '| plan', res[2], '| saved', res[3])
+            assert not res[1], res[1]
             # quiz click
             await page.evaluate("location.hash='#play'")
             await page.click("#qOpts .opt >> nth=0")

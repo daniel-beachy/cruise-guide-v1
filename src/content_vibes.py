@@ -1,65 +1,12 @@
-# Day "vibes": loose options for each port, for anyone in the group. Nothing here is booked.
+# Loose ways to spend the last day in San Diego. Port days live in content_ideas.py. Nothing here is booked.
 # Each vibe: name, one-line pitch, effort level, what to bring, and loose blocks (when, idea, detail).
 
 VIBES = {
-    "pv": [
-        {"name": "Easy & scenic", "effort": "Easy", "pitch": "Old town, the seafront and a long beach lunch.",
-         "bring": ["Walking shoes", "Hat", "Pesos for the market"],
-         "blocks": [("Morning", "Malecón sculpture walk", "Taxi or Uber 15–20 min to El Centro, then stroll the seafront up to the crowned church."),
-                    ("Midday", "Isla Río Cuale market and lunch on the sand", "Crafts and Huichol art on the river island, then pescado embarado at Los Muertos Beach."),
-                    ("Afternoon", "Tequila tasting or a whale-watching boat", "Licensed whale boats leave from Los Muertos pier. Back at the terminal by about 4.")]},
-        {"name": "Sea life & trails", "effort": "Active", "pitch": "A jungle cliff trail, then snorkeling at Los Arcos.",
-         "bring": ["Masks and snorkels", "Trail shoes", "Swimsuit under clothes", "Dry bag"],
-         "blocks": [("Morning", "Coast trail from Boca de Tomatlán", "Taxi 40–45 min south, then 1.5–2 h of trail via Colomitos cove to Las Ánimas beach."),
-                    ("Midday", "Panga to Los Arcos to snorkel", "Reef fish, morays and sometimes rays in the marine park."),
-                    ("Afternoon", "Aguachile in the Zona Romántica", "Then a 25–30 min taxi back to the terminal.")],
-         "also": "Or a ship excursion: a dolphin or sea-lion encounter, a canopy zip-line, a countryside horseback ride, or a Marietas snorkel tour (6+ h; pick one with a guaranteed return time)."},
-        {"name": "Ship day", "effort": "Chill", "pitch": "Most people go ashore, so the ship is at its quietest.",
-         "bring": ["A book", "Sunscreen"],
-         "blocks": [("Morning", "Pool, spa or a quiet deck", "The Lido pool and loungers are easy to get on a port day."),
-                    ("Midday", "Lunch at Marina Vallarta", "Waterfront restaurants are a short taxi ride from the terminal."),
-                    ("Afternoon", "Sail-away from the top deck", "Banderas Bay and the Sierra Madre at 5 pm, with a chance of humpbacks.")]},
-    ],
-    "mz": [
-        {"name": "Old town stroll", "effort": "Easy", "pitch": "Plazas, the cathedral, cliff divers and a pulmonía ride.",
-         "bring": ["Walking shoes", "Cash for the pulmonía"],
-         "blocks": [("Morning", "Into the Centro Histórico", "Free tram to the gate, then a pulmonía or the 1-mile blue line."),
-                    ("Midday", "Cathedral, market and Plazuela Machado", "Mercado Pino Suárez for snacks, then the theater plaza cafés."),
-                    ("Afternoon", "Olas Altas and a Malecón ride", "Cliff divers, a seafood lunch and an open-air pulmonía along the seafront.")]},
-        {"name": "Climb & explore", "effort": "Active", "pitch": "El Faro's stairs first, then the old town on foot.",
-         "bring": ["Water", "Trail or walking shoes", "Sunscreen"],
-         "blocks": [("Morning", "Climb El Faro", "A steep 30–45 min stair climb. Go early, before the heat; you look down on the ship."),
-                    ("Midday", "Old town and the cliff divers", "Cathedral, market and Plazuela Machado, then Olas Altas."),
-                    ("Afternoon", "Walk the Malecón north", "To the Monumento al Pescador, then a pulmonía back. Stay on the Malecón.")]},
-        {"name": "Taste of Mazatlán", "effort": "Easy", "pitch": "A food crawl through the city that invented aguachile.",
-         "bring": ["Appetite", "Pesos in small bills"],
-         "blocks": [("Morning", "Mercado Pino Suárez", "Tamales barbones (shrimp tamales), fresh juice and the shrimp stalls."),
-                    ("Midday", "Aguachile and zarandeado", "A seafood lunch at Olas Altas; split a 950 ml Pacífico ballena."),
-                    ("Afternoon", "Raspados and a plaza coffee", "Shaved ice from a cart, then back to the ship.")]},
-    ],
-    "cb": [
-        {"name": "Arch & beach", "effort": "Easy", "pitch": "El Arco up close and a calm beach.",
-         "bring": ["Swimsuit", "Water shoes", "Cash for the boat"],
-         "blocks": [("Morning", "Glass-bottom boat loop", "El Arco, the sea lions and Pelican Rock in 60–75 min."),
-                    ("Late morning", "Lover's Beach drop-off", "Arrange the pickup time with the same boat. Swim only on the bay side."),
-                    ("Midday", "Marina boardwalk and fish tacos", "Stay close to the tender dock.")]},
-        {"name": "Snorkel & whales", "effort": "Active", "pitch": "Pelican Rock's fish, then humpbacks off the arch.",
-         "bring": ["Masks and snorkels", "Sunscreen", "Dry bag"],
-         "blocks": [("Early", "First tenders ashore", "Ship-tour guests board first, then everyone else."),
-                    ("Morning", "Snorkel from Lover's Beach toward Pelican Rock", "Water taxi past the arch; bay side only."),
-                    ("Late morning", "Small-boat whale watch", "Humpbacks breach off Land's End in December.")],
-         "also": "Or the ship's sea kayak & snorkel tour, a beach horseback ride, a dolphin encounter, half-day sportfishing, or a taxi to Santa María or Chileno Bay for clearer water."},
-        {"name": "Short & sweet", "effort": "Chill", "pitch": "Skip the early tender rush and save energy for New Year's Eve.",
-         "bring": ["A tote for shopping"],
-         "blocks": [("Mid-morning", "Tender once the lines ease", "Usually after the first couple of hours."),
-                    ("Late morning", "Stroll the marina", "Shops, a margarita and 12 grapes for midnight."),
-                    ("Midday", "Back aboard early", "Watch El Arco from the deck as the ship sails at 2.")]},
-    ],
     "sd": [
         {"name": "Zoo morning", "effort": "Moderate", "pitch": "Pandas at opening, then lunch in the park.",
          "bring": ["Zoo tickets bought ahead", "Walking shoes"],
          "blocks": [("7–8:30", "Walk off and get to the car", "Self-assist walk-off gets you off first if you carry your own bags."),
-                    ("9:00", "San Diego Zoo opens", "Pandas first, then the route on this page. Parking is $16."),
+                    ("9:00", "San Diego Zoo opens", "Check the Zoo app for when the panda line opens, then follow the route on this page. Parking is $16."),
                     ("Afternoon", "Optional: La Jolla Cove", "Sea lions and seals from the seawall, then fish tacos.")]},
         {"name": "Coast & sea lions", "effort": "Easy", "pitch": "The coast north of the city with sea lions and cliffs.",
          "bring": ["Layers (cool morning)", "Binoculars"],
@@ -75,18 +22,21 @@ VIBES = {
 }
 
 SD_EMBARK = [
-    "Terminal: B Street Pier (1140 N. Harbor Dr.) or the neighboring Broadway Pier. Your Holland America documents say which.",
-    "From LA it's about 120 miles, 2–2.5 hours. Aim to arrive within your check-in window; all aboard is about an hour before the 5 pm sailing.",
-    "Port-run parking lots sit beside the terminal. Reserve ahead if you can and check current rates.",
-    "Drop people and bags at the curb first, then park. Porters take checked bags; about $2 a bag is customary.",
-    "Keep passports, medications, swimsuits and chargers in your carry-on. Checked bags may not reach the cabin until evening.",
+    "The ship is at the B Street Cruise Terminal, 1140 N. Harbor Drive. Boarding starts at noon and everyone must be checked in by 3:30 pm. Go at the arrival time on your boarding pass.",
+    "Expect crowds: Norwegian Star is swapping passengers at the same terminal that day, and again on Jan 2.",
+    "There's no cruise parking at the terminal. Nearby private lots advertise about $15 to $30 a day. Reserve one before you leave home.",
+    "Drop people and bags at the curb first, then park. You need ID and that day's cruise document to drive onto the pier.",
+    "Tip porters about $2 a bag, and tie on your luggage tags before you hand bags over.",
+    "Carry on passports, medicine, swimsuits and chargers. Checked bags may not reach the cabin until evening.",
+    "Very high tides, about 8 feet, are forecast through Dec 26. Low spots along the waterfront can flood in the morning.",
 ]
 
 SD_DISEMBARK = [
-    "Self-assist walk-off: carry all your own bags and leave first, usually from about 7:30 am.",
+    "Self-assist walk-off: carry all your own bags and leave first. The ship arrives at 7; getting off usually starts a while after that.",
     "Tagged luggage: put bags out the night before, leave later in the morning by your assigned group, and collect them in the terminal.",
-    "Customs (CBP) is quick for U.S. citizens. Have passports ready.",
+    "Have passports ready for customs. Each person can bring back $800 of goods and 1 liter of alcohol duty-free if they're 21 or over. Don't bring fresh fruit or meat ashore.",
     "The Zoo is about 2.5 miles from the pier, roughly 10 minutes by car. Keep luggage out of sight in the trunk anywhere you park.",
+    "There's no luggage storage at the pier, so your car or a storage shop downtown has to hold the bags.",
 ]
 
 SKY_TARGETS = [
