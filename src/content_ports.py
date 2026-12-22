@@ -59,7 +59,8 @@ PORTS["pv"] = {
         'Allow about 15 minutes from the ship to the street, and up to 40 when everyone gets off at once.',
     ],
     "snorkel": [
-        'Modest. Los Arcos, by boat, has 20 to 50 feet of visibility on an average day, and tours supply the gear. No need to pack fins.',
+        'From shore: fair at best. The spot is Conchas Chinas, the rocky coves just south of Los Muertos, on a calm morning near low tide. Never under a red flag.',
+        'The good spot needs a boat: Los Arcos, with 20 to 50 feet of visibility on an average day. Tours supply the gear.',
     ],
     "eat": [
         ("Aguachile", "Raw shrimp 'cooked' in lime and chile."),
@@ -141,7 +142,7 @@ PORTS["mz"] = {
         'From the gate, a painted blue line leads about a mile (15–20 minutes) to Plazuela Machado.',
     ],
     "snorkel": [
-        'Poor. Skip it here.',
+        'From shore: poor. Deer Island, by boat, is only fair. Skip it here.',
     ],
     "eat": [
         ("Aguachile", "Sinaloa's own. Order it verde (green chile) or negro (with soy and chiltepín)."),
@@ -223,8 +224,10 @@ PORTS["cb"] = {
         "If the swell is up, tenders can be delayed or the stop dropped. That's the captain's call.",
     ],
     "snorkel": [
-        'Fair. Boats go to Pelican Rock, with roughly 30 to 50 feet of visibility, and supply the gear. No need to pack fins.',
-        'A mask is enough for a look around at El Corsario beach. Santa María and Chileno bays are clearer, but only a ship tour fits the hours.',
+        'From shore: good, the best of the three ports. Chileno Bay is a calm cove with a reef you swim to from the sand, 20 to 25 minutes away by taxi. It fits if you are ashore by about 9.',
+        'El Corsario, seven minutes on foot, does for a quick look around.',
+        'By boat: Pelican Rock, with roughly 30 to 50 feet of visibility and gear supplied.',
+        'A mask and snorkel are enough. No need for fins.',
     ],
     "eat": [
         ("Baja fish tacos", "Battered, with cabbage and crema."),

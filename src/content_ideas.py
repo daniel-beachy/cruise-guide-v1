@@ -246,6 +246,8 @@ IDEAS["cb"] = [
       "2½–3 h", "Easy", "From about $25, back as food and drink", "Taxi or water taxi $10–15, or 30 minutes on foot.", "Message ahead. All three normally open by 8.", "New Year's Eve minimums may be higher.", sure="varies"),
     I("El Corsario beach", "Beach Free Easy", "A small public beach inside the bay, usually calm, near the ruins of the tuna cannery.",
       "1–2 h", "Easy", "Free", "Seven minutes' walk from the tender.", know="Bring your own mask for a look around. Boats pass close, so stay near shore."),
+    I("Snorkel from the sand at Chileno Bay", "Beach Snorkel Active", "A calm cove with a reef you can swim to from the beach. The best snorkeling from shore on this trip.",
+      "3 h", "Moderate", "Beach free; taxi about $20–40 a car each way", "20–25 minutes by taxi.", "Agree the fare and an 11:15 pickup with the driver before you go.", "Only if you're ashore by about 9. Bring your own mask and snorkel, and check the flag.", sure="varies"),
     I("The 45-minute Arch boat", "Views Wildlife Easy", "Land's End, the Arch and the sea lion colony.",
       "1¼ h", "Easy", "$16.99 plus tip", "Beside the tender pier.", "Shore Excursioneer, 9:40, with 10:50 as backup.", "No port, no pay.", link=("shoreexcursioneer.com", "https://www.shoreexcursioneer.com/cabo-san-lucas/lands-end-sightseeing-boat.html")),
     I("A private boat for six", "Views Wildlife Easy", "Your own small boat to the Arch and the sea lions.",
@@ -297,7 +299,7 @@ PLANS["cb"] = [
 ]
 
 SKIP["cb"] = [
-    ("Chileno and Santa María beaches", "20–25 minutes each way. Only with a ship tour."),
+    ("Santa María beach", "As far as Chileno, with no toilets or shade."),
     ("Boats at 8:00, 8:30, 10:30 or 11:00", "Too early to reach, or back too late. The 10:50 Arch boat is short enough."),
     ("Swimming at Divorce Beach", "Deadly surf."),
     ("San José, Todos Santos, Cabo Pulmo", "Too far for a short day."),

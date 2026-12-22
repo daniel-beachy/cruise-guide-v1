@@ -90,7 +90,7 @@ QUIZ = [
 PACKING = [
     ("Documents", ["Passport", "Driver's license or other photo ID", "Holland America boarding pass and luggage tags", "Flight or travel bookings", "Offline copies of everything"]),
     ("Money", ["Credit card with no foreign transaction fees", "Small-bill pesos from a bank ATM"]),
-    ("Beach", ["Swim mask", "Sunscreen", "Water shoes", "Dry bag and waterproof phone pouch"]),
+    ("Beach", ["Swim mask and snorkel (no fins needed)", "Sunscreen", "Water shoes", "Dry bag and waterproof phone pouch"]),
     ("Clothes", ["Swimsuits, clothes for seven days", "Sun hat and sunglasses", "Something dressy for the dining room and New Year's Eve", "Sandals, comfortable walking shoes", "Light jacket or rain coat"]),
     ("Gear & tech", ["Binoculars", "Power bank", "Charging cables", "Headphones"]),
     ("Health", ["Small first-aid kit and medications", "After-sun / aloe"]),
