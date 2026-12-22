@@ -7,7 +7,9 @@ from html import escape as esc
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content_trip import TRIP, CALLS, LEG_NAMES, POIS, WEATHER, DAYS, SHIP_SPECS, SHIP_FACTS, HAL_FACTS, CABINS, SITE_URL
+from content_trip import TRIP, CALLS, LEG_NAMES, POIS, SHIP_SPECS, SHIP_FACTS, HAL_FACTS, CABINS, SITE_URL
+from content_today import DAYS, PREP, NOW, OUTLOOK, SUN
+import content_onboard as ON
 from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK, SKY_TARGETS, SKY_TIPS, SKY_APPS
 from content_trivia import MORE as TRIVIA_MORE
 from content_cards import CARDS
@@ -19,6 +21,7 @@ import build_svg as S
 import ship_build as SHIP
 
 M = json.load(open(os.path.join(ROOT, "data", "build-maps.json")))
+FC = json.load(open(os.path.join(ROOT, "data", "forecast.json")))
 QUIZ = list(QUIZ) + list(TRIVIA_MORE)
 PHOTO_CREDITS = {
     'gray': ('José Eugenio Gómez Rodríguez', 'CC BY 3.0', 'Ballena_gris_adulta_con_su_ballenato.jpg'),
@@ -64,7 +67,8 @@ def inv(x, y):
 legs_out = {}
 leg_times = {"sd_pv": ("2026-12-27T01:00:00Z", "2026-12-29T14:00:00Z"), "pv_mz": ("2026-12-29T23:00:00Z", "2026-12-30T15:00:00Z"),
              "mz_cb": ("2026-12-31T00:00:00Z", "2026-12-31T14:00:00Z"), "cb_sd": ("2026-12-31T21:00:00Z", "2027-01-02T15:00:00Z")}
-zones = {"sd_pv": [[0, -8], [300, -7], [950, -6]], "pv_mz": [[0, -6], [30, -7]], "mz_cb": [[0, -7]], "cb_sd": [[0, -7], [455, -8]]}
+# Ship clocks change overnight, usually at 2 am: Dec 27 (+1 h), Dec 29 (+1 h), Dec 30 (-1 h), Jan 2 (-1 h). The nights at sea are estimates.
+zones = {"sd_pv": [[0, -8], [153, -7], [935, -6]], "pv_mz": [[0, -6], [104, -7]], "mz_cb": [[0, -7]], "cb_sd": [[0, -7], [646, -8]]}
 px_per_nm = []
 for leg, L in R["legs"].items():
     sm = [[s[0], s[1], s[2], *inv(s[0], s[1])] for s in L["samples"]]
@@ -319,11 +323,147 @@ def night_sky():
     return chart + targets + f'<div class="grid2">{tips}{apps}</div>'
 
 
+SHIP_DATA = SHIP.data()
+
+
+def ship_time(iso, hhmm, utc):
+    """UTC milliseconds for a clock time on that day aboard. 24:00 is midnight at the end of the day."""
+    hh, mm = map(int, hhmm.split(":"))
+    return int((parse(iso + "T00:00:00Z") + timedelta(hours=hh - utc, minutes=mm)).timestamp() * 1000)
+
+
+def clock(ms, utc):
+    t = datetime.fromtimestamp(ms / 1000, timezone.utc) + timedelta(hours=utc)
+    return "Midnight" if (t.hour, t.minute) == (0, 0) else f'{t.hour % 12 or 12}:{t.minute:02d} {"am" if t.hour < 12 else "pm"}'
+
+
+UTC_ON = {d["date"]: d["utc"] for d in DAYS}
+DOWS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+
+def md(iso):
+    return parse(iso + "T00:00:00Z").strftime("%b %-d")
+
+
+def dow(iso):
+    return DOWS[parse(iso + "T00:00:00Z").weekday()]
+
+
+def kickoff(iso, et):
+    """Kickoff in ship time: (ms, words). Eastern is UTC-5 all week."""
+    ms = ship_time(iso, et, -5)
+    return ms, clock(ms, UTC_ON[iso])
+
+
+def link(go, words, cls="small"):
+    if not go:
+        return ""
+    return f'<button type="button" class="linkbtn jsonly" data-map="{go[4:]}">{h(words)}</button>' if go.startswith("map:") else f'<a class="{cls}" href="{go}">{h(words)}</a>'
+
+
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.7-4.3 7-8 7-11a7 7 0 1 0-14 0c0 3 2.3 6.7 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+
+
+def go_btn(go, label):
+    """A small round button: a place on the ship map, or a page in the guide."""
+    if not go:
+        return ""
+    if go.startswith("map:"):
+        return f'<button type="button" class="go jsonly" data-map="{go[4:]}" aria-label="Show {esc(label)} on the ship map">{PIN}</button>'
+    return f'<a class="go" href="{go}" aria-label="More: {esc(label)}">{ARROW}</a>'
+
+
+def deck_of(vid):
+    return next(d["n"] for d in SHIP_DATA["decks"] if f'"{vid}"' in json.dumps(d))
+
+
+def rows(items):
+    """Heading and text, with a pin and the deck when it's a place on the ship."""
+    names = SHIP_DATA["venues"]
+
+    def where(a, v):
+        n = names[v]["name"]
+        return f'<small>{"" if n.lower() in a.lower() else h(n) + ", "}Deck {deck_of(v)}</small>'
+    return '<div class="card rows">' + "".join(
+        f'<div><div><b>{h(a)}</b><p>{h(b)}</p>{where(a, v) if v else ""}</div>{go_btn("map:" + v, names[v]["name"]) if v else ""}</div>' for a, b, v in items) + "</div>"
+
+
+def forecast_bits(d):
+    f = next(x for x in FC["days"] if x["date"] == d["date"])
+    seas = [w for x in f["hours"] if x["waves"] for w in x["waves"]]
+    out = [("Air", f'{f["lo"]}–{f["hi"]}°F')]
+    if "rain" in f:
+        out += [("Rain", f'{f["rain"]}%'), ("UV", str(f["uv"]))]
+    out.append(("Wind", f'to {max(f["wind"], max(x["wind"] for x in f["hours"]))} mph'))
+    if d.get("sea"):
+        out.append(("Seas", f"{min(seas)}–{max(seas)} ft"))
+    return out
+
+
+def football_on(iso):
+    """Lines for a day's games: playoff games first and marked."""
+    out = [(ms, t, f'{g["bowl"]}: {g["a"][1]} – {g["b"][1]}', g["tv"], 1) for g in ON.CFP if g["date"] == iso for ms, t in [kickoff(iso, g["et"])]]
+    out += [(ms, t, f"{n} Bowl: {who}", tv, 0) for d0, et, n, who, tv in ON.BOWLS if d0 == iso for ms, t in [kickoff(iso, et)]]
+    out += [(ms, t, f"NFL: {who}", tv, 0) for d0, et, _, who, tv in ON.NFL if d0 == iso for ms, t in [kickoff(iso, et)]]
+    return sorted(out)
+
+
+def day_panels():
+    pills = panels = ""
+    for n, d in enumerate(DAYS, 1):
+        iso, port = d["date"], d.get("port")
+        pc = f' style="--pc:var(--c-{port})"' if port else ""
+        pills += f'<button type="button" class="dayp{" port" if port else ""}" data-day="{iso}"{pc} aria-label="{dow(iso)} {md(iso)}, {h(d["title"])}"><span>{dow(iso)}</span><b>{int(iso[-2:])}</b><i></i></button>'
+        ev = ""
+        for t, exact, text, go in d["events"]:
+            ms = ship_time(iso, t, d["utc"])
+            ev += f'<div data-ms="{ms}"><dt data-t="{ms}" data-d="{iso}" data-x="{exact}">{"" if exact else "~"}{clock(ms, d["utc"])}</dt><dd>{h(text)}</dd>{go_btn(go, text.split(".")[0])}</div>'
+        fx = "".join(f"<div><dt>{a}</dt><dd>{h(b)}</dd></div>" for a, b in forecast_bits(d))
+        games = football_on(iso)
+        ball = ""
+        if games:
+            ball = '<div class="dayball"><h4>Football</h4>' + "".join(f'<p class="{"cfp" if big else ""}"><b data-t="{ms}" data-d="{iso}">{t}</b><span>{h(w)}<small>{h(tv)}</small></span></p>' for ms, t, w, tv, big in games) + '<a class="small" href="#on-football">All the games</a></div>'
+        mine = f'<p class="dayplan jsonly" data-planfor="{port}" hidden></p>' if port in IDEA.PLANS else ""
+        more = f'<a class="btn" href="#{port}-{"plans" if port in IDEA.PLANS else "sail" if n == 1 else "home"}">Open {h(PORTS[port]["name"])}</a>' if port else '<a class="btn" href="#ship-life">Ideas for a sea day</a>'
+        panels += (f'<article class="card dayc" id="day-{iso}" data-day="{iso}"{pc}><header><span class="eyebrow">Day {n} · {dow(iso)} {md(iso)}</span><h3>{h(d["title"])}</h3><p>{h(d["sub"])}</p></header>'
+                   f'<dl class="fx">{fx}</dl>{mine}<dl class="evs">{ev}</dl>' + (f'<p class="note">{h(d["note"])}</p>' if d["note"] else "") + f'{ball}<div class="btnrow">{more}</div><p class="small muted">Ship time. Times with ~ are estimates.</p></article>')
+    return f'<div class="daypick jsonly" role="group" aria-label="Pick a day">{pills}</div><div class="daycs">{panels}</div>'
+
+
+def tabs(name, items):
+    """Sub-pages: one shown at a time (all of them without JavaScript). items: (id, label, html)."""
+    nav = f'<nav class="subnav jsonly" aria-label="{name}"><div>' + "".join(f'<a href="#{i}">{h(n)}</a>' for i, n, _ in items) + "</div></nav>"
+    return nav + "".join(f'<div class="ptab" id="{i}">{body}</div>' for i, _, body in items)
+
+
+def made_on():
+    return md(FC["made"][:10])
+
+
+def weather_page():
+    water = {k: v["f"] for k, v in FC["water"].items()}
+    spots = [("2026-12-26", "La Jolla"), ("2026-12-29", "Puerto Vallarta"), ("2026-12-30", "Mazatlán"), ("2026-12-31", "Cabo"), ("2027-01-02", "La Jolla")]
+    by = {d["date"]: d for d in FC["days"]}
+    chart = S.weather_svg([{"place": by[i]["place"], "date": md(i), "hi": by[i]["hi"], "lo": by[i]["lo"], "water": water[w]} for i, w in spots])
+    fig = f'<figure class="card"><div class="svgbox">{chart}</div><figcaption>Air forecast from {made_on()}. Sea temperature is a satellite reading from {md(FC["water"]["Cabo"]["date"])}, off La Jolla for San Diego.</figcaption></figure>'
+    body = ""
+    for d in DAYS:
+        body += f'<div><div><b>{dow(d["date"])} {md(d["date"])}</b><small>{h(d["title"] if d.get("port") else by[d["date"]]["place"])}</small></div><dl>' + "".join(f"<div><dt>{a}</dt><dd>{h(b)}</dd></div>" for a, b in forecast_bits(d)) + "</dl></div>"
+    return (sec("Weather", "What to expect", f'<div class="card">{ticks(OUTLOOK)}</div>', f"Forecast made {made_on()}. Look again on board: wind and waves more than a few days out are rough guesses.")
+            + sec("Ports", "Air and water", fig) + sec("Every day", "Where the ship will be", f'<div class="card fxdays">{body}</div>', "Air, wind and seas at the ship's estimated position. Seas are wave heights in open water, from two models."))
+
+
 def view_trip():
-    k = lambda v, l, n="": f"<div class=\"kpi\"><b>{v}</b><span>{l}</span>{f'<small>{n}</small>' if n else ''}</div>"
-    hero = f'''<div class="hero"><span class="coords">32°43′N 117°10′W → 20°39′N 105°15′W → 23°12′N 106°25′W → 22°53′N 109°55′W → home</span>
-<h1>Mexican Riviera Holiday</h1><p class="lede">Seven nights on ms Koningsdam: down the Baja coast, three Mexican ports, and New Year's Eve at sea.</p>
-<div class="kpis">{k(f"{total_nm:,} nm", "total distance", f"≈ {round(total_nm * NM_TO_MI):,} statute miles")}{k("7", "nights", "Dec 26 – Jan 2")}{k("3", "time zones", "UTC−8, −7 and −6")}{k("2×", "Tropic of Cancer", "crossed Dec 28 and Dec 31")}</div></div>'''
+    pre = "".join(f'<label for="pr-{k}"><input type="checkbox" id="pr-{k}" data-prep="{k}"><span>{h(t)}</span></label>' + go_btn(go, t) for k, t, go in PREP)
+    prep = f'<section class="sec" id="prep"><header><span class="eyebrow">While you\'re online</span><h2>Before you lose signal</h2></header><div class="card prep">{pre}</div></section>'
+    now = f'''<div class="card nowcard"><div class="nowmap jsonly" id="nowMap" aria-hidden="true"></div>
+<div class="nowbody"><div class="nowtime jsonly"><b id="nClock"></b><span id="nDay"></span></div>
+<h1 id="nTitle">Mexican Riviera Holiday</h1><p id="nText">Seven nights on ms Koningsdam, Dec 26 to Jan 2: down the Baja coast, three Mexican ports, and New Year's Eve at sea.</p>
+<div class="trail jsonly" id="nTrail" aria-hidden="true"><i></i></div><dl class="nowstats jsonly" id="nStats"></dl>
+<p class="clockfix jsonly" id="nFix" hidden><span>Clock on board different?</span><button type="button" class="btn" data-clk="-1">1 h earlier</button><button type="button" class="btn" data-clk="1">1 h later</button></p></div></div>
+<section class="sec jsonly" id="nNextSec"><header><h2>Up next</h2></header><div class="card nextl" id="nNext"></div></section>
+<section class="sec jsonly" id="nGoodSec"><header><h2>Good right now</h2></header><div class="goodg" id="nGood"></div></section>'''
 
     legs = '<div class="legs card"><div class="row h"><span>Leg</span><span>nm</span><span>hours</span><span>avg kn</span></div>'
     tot_h = 0
@@ -338,34 +478,20 @@ def view_trip():
 <dl class="readout" id="voyageOut" aria-live="polite"><div><dt>Local time</dt><dd id="rTime">Sat Dec 26 · 5:00 pm</dd></div><div><dt>Status</dt><dd id="rStatus">Sailing from San Diego</dd></div><div><dt>Sailed</dt><dd id="rSailed">0 nm</dd></div><div><dt>Speed</dt><dd id="rSpeed">17.0 kn</dd></div><div class="wide"><dt>Nearby</dt><dd id="rNear">Point Loma and the lights of San Diego</dd></div></dl></div>
 <figcaption>Track drawn from port coordinates and offshore waypoints; distances are measured along it. Holland America doesn't publish leg distances, so treat them as close estimates. Times on the slider assume a steady speed on each leg.</figcaption></figure>{legs}</div>'''
 
-    days = '<div class="days">'
-    for d in DAYS:
-        port = d.get("port")
-        pc = f' data-port="{port}" style="--pc:var(--c-{port})"' if port else ""
-        items = "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in d["items"])
-        sun = f'<span class="sun">Sunrise {d["sun"][0]} · sunset {d["sun"][1]}</span>' if d.get("sun") else ""
-        link = f'<a href="#ports-{port}" class="small">Open the {h(PORTS[port]["name"])} page →</a>' if port else ""
-        day, num = d["md"].split()
-        days += f'''<details class="day" data-date="{d["date"]}"{pc}><summary><span class="date"><span>{d["dow"]}</span><b>{num}</b><span>{day}</span></span><span class="t"><small>{h(d["tag"])}</small><div>{h(d["title"])}</div></span>{CHEV}</summary>
-<div class="body"><span class="sun">{h(d["zone"])}</span><dl class="items">{items}</dl>{sun}<p class="note">{h(d["note"])}</p>{link}</div></details>'''
-    days += "</div>"
-
-    weather = f'<figure class="card"><div class="svgbox">{S.weather_svg(WEATHER)}</div><figcaption>Climate averages for late December, not forecasts. The water warms about 19°F between San Diego and Puerto Vallarta, which is why a wetsuit matters at La Jolla but not in Mexico.</figcaption></figure>'
-
     tect = f'''<figure class="card"><div class="svgbox">{S.tect_svg(M)}</div>
 <div class="jsonly" style="margin-top:12px"><div class="slider"><label class="eyebrow" for="tectR">Rewind time: <span id="tectOut">today</span></label><input type="range" id="tectR" min="0" max="60" step="1" value="0"><div class="ticks-row"><span>Today</span><span>2 Ma</span><span>4 Ma</span><span>6 Ma</span></div></div><div class="btnrow" style="margin-top:8px"><button class="btn" id="tectPlay" type="button">Play</button></div></div>
 <figcaption>Baja rides the Pacific plate, sliding northwest past mainland Mexico at roughly 5 cm a year, about as fast as fingernails grow. Rewind about 6 million years (about 300 km) and the Sea of Cortez nearly closes. This is a simplified straight-line rewind; the real opening also stretched and rotated the crust.</figcaption></figure>'''
 
-    return f'''<section class="view" id="trip" aria-label="Trip">{hero}
-{sec("Route", "The voyage on a chart", route, "Southbound along Baja's Pacific coast, across the mouth of the Sea of Cortez to Banderas Bay, then north to Mazatlán, across to Cabo and home.")}
-{sec("Day by day", "Eight days at a glance", days, "Tap a day for times. Today's card opens on its own during the trip.")}
-{sec("Weather", "Air and water along the way", weather)}
-{sec("Night sky", "Stargazing at sea", night_sky(), "Away from city lights the sky gets very dark. The moon was full on Dec 24, so each evening starts dark and the moon rises later every night.")}
-{sec("Geology", "Why the Sea of Cortez exists", tect, "The water you cross on Dec 28 and Dec 31 is a young sea, opened by plate tectonics.")}
-</section>'''
-
-
-SHIP_DATA = SHIP.data()
+    k = lambda v, l, n="": f'<div class="kpi"><b>{v}</b><span>{l}</span>{f"<small>{n}</small>" if n else ""}</div>'
+    kpis = f'''<div class="kpis">{k(f"{total_nm:,} nm", "total distance", f"about {round(total_nm * NM_TO_MI):,} statute miles")}{k("7", "nights", "Dec 26 – Jan 2")}{k("3", "time zones", "UTC−8, −7 and −6")}{k("2×", "Tropic of Cancer", "crossed Dec 28 and Dec 31")}</div>'''
+    pages = [
+        ("today-now", "Now", now + prep + sec("Day by day", "The week", day_panels())),
+        ("today-voyage", "Voyage", sec("Route", "The voyage on a chart", route + kpis, "Down Baja's Pacific coast, across the mouth of the Sea of Cortez to Banderas Bay, north to Mazatlán, across to Cabo, and home.")
+         + sec("Geology", "Why the Sea of Cortez exists", tect, "The water you cross on Dec 28 and Dec 30 is a young sea, opened by plate tectonics.")),
+        ("today-weather", "Weather", weather_page()),
+        ("today-sky", "Night sky", sec("Night sky", "Stargazing at sea", night_sky(), "Full moon is Dec 23. After that it rises later every night, so each evening stays dark longer than the last.")),
+    ]
+    return f'<section class="view" id="trip" aria-label="Today">{tabs("Today pages", pages)}</section>'
 
 
 def cabins_card():
@@ -423,18 +549,60 @@ def view_ship():
 
     size = f'<figure class="card"><div class="svgbox">{S.size_svg()}</div><div class="svgbox" style="margin-top:14px">{S.tonnage_svg()}</div><figcaption>Gross tonnage measures enclosed volume, not weight. Titanic\'s figure is in the older gross register tons, which are close but not identical.</figcaption></figure>'
 
-    wifi = '<div class="card" style="display:grid;gap:10px"><h3>Phones at sea</h3><ul class="ticks small"><li>Keep phones in airplane mode at sea. The ship\'s maritime cell network roams at high rates, even for texts.</li><li>The Navigator app runs on the ship\'s network without a paid Wi-Fi plan: daily program, deck plans and your account.</li><li>GPS still works in airplane mode, so offline maps and Sky Guide know where you are.</li><li>In port, check whether your phone plan includes Mexico, or set up a Mexico eSIM before you go.</li></ul></div>'
+    pages = [
+        ("ship-map", "Map", head + finder + sec("Cabins", "Where your cabin is", cabins_card(), sid="cabins") + sec("Deck by deck", "What's on each deck", deck, "Tap a name to see it on the map.")),
+        ("ship-life", "On board", life_page()),
+        ("on-football", "Football", football_page()),
+        ("ship-about", "The ship", sec("The ship", "Koningsdam in numbers", nameplate)
+         + sec("Power lab", "How a diesel-electric ship moves", power, "Four generators make electricity. Everything else, including the propellers, is an electrical load. Drag the speed and watch the plant respond.")
+         + sec("Scale", "How big is 300 meters?", size) + sec("The ship", f"{len(SHIP_FACTS)} facts about Koningsdam", facts_list(SHIP_FACTS))
+         + sec("The line", f"Holland America Line · {len(HAL_FACTS)} facts", facts_list(HAL_FACTS))),
+    ]
+    return f'<section class="view" id="ship" aria-label="Ship">{tabs("Ship pages", pages)}</section>'
 
-    return f'''<section class="view" id="ship" aria-label="Ship">{head}
-{finder}
-{sec("Cabins", "Where your cabin is", cabins_card())}
-{sec("Deck by deck", "What's on each deck", deck, "Tap a name to see it on the map.")}
-{sec("The ship", "Koningsdam in numbers", nameplate)}
-{sec("Power lab", "How a diesel-electric ship moves", power, "Four generators make electricity. Everything else, including the propellers, is an electrical load. Drag the speed and watch the plant respond.")}
-{sec("Scale", "How big is 300 meters?", size)}
-{sec("The ship", f"{len(SHIP_FACTS)} facts about Koningsdam", facts_list(SHIP_FACTS))}
-{sec("The line", f"Holland America Line · {len(HAL_FACTS)} facts", facts_list(HAL_FACTS) + wifi)}
-</section>'''
+
+def life_page():
+    jump = '<div class="chips jumps">' + "".join(f'<a class="pill" href="#{i}">{n}</a>' for i, n in (("on-seaday", "Sea day"), ("on-evening", "Evenings"), ("on-nye", "New Year\'s Eve"), ("on-cost", "What costs extra"), ("on-crowds", "Beat the crowds"), ("on-whales", "Whales"), ("on-stars", "Stars"), ("on-games", "Games for six"), ("on-know", "Good to know"))) + "</div>"
+    head = f'<div class="hero"><h1>Life on board</h1><p class="lede">How to spend the sea days and evenings. This week\'s program isn\'t published ahead, so times here are what past sailings on this ship did.</p></div>{jump}'
+    phones = ticks(["Airplane mode at sea. The ship's own cell network roams at high rates, even for texts.", "Turn Wi-Fi on for the Navigator app. It works without a paid plan.", "GPS still works in airplane mode, so offline maps and Sky Guide know where you are."])
+    cost = "".join(f"<tr><td>{h(a)}</td><td>{h(b)}</td></tr>" for a, b in ON.EXTRA)
+    nye = "".join(f'<div><dt>{h(t)}</dt><dd>{h(x)}</dd>{go_btn("map:" + v, SHIP_DATA["venues"][v]["name"]) if v else ""}</div>' for t, x, v in ON.NYE_PLAN)
+    return head + "".join([
+        sec("Dec 27, Dec 28, Jan 1", "A good sea day", rows(ON.SEA_DAY), "Take what you like and skip the rest.", "on-seaday"),
+        sec("Every night", "Evenings", rows(ON.EVENING), sid="on-evening"),
+        sec("Thursday, Dec 31", "New Year's Eve at sea", f'<div class="card">{h3("Announced")}{ticks(ON.NYE_SURE)}</div><div class="card">{h3("Usual on past sailings")}{ticks(ON.NYE_USUAL)}</div><div class="card">{h3("One way to do it")}<dl class="evs">{nye}</dl></div>', sid="on-nye"),
+        sec("Money", "Already included", rows(ON.INCLUDED), sid="on-cost"),
+        sec("Money", "What costs extra", f'<div class="card"><table class="fares"><tbody>{cost}</tbody></table><p class="small muted">{h(ON.EXTRA_NOTE)}</p></div>'),
+        sec("Timing", "Beat the crowds", rows(ON.CROWDS), "It's a holiday week, so expect a fuller ship and more children than usual.", "on-crowds"),
+        sec("Wildlife", "Whales from the ship", rows(ON.WHALES) + '<a class="btn" href="#w-gray">Which whale is that?</a>', sid="on-whales"),
+        sec("Night", "Stars from the ship", rows(ON.STARS) + '<a class="btn" href="#today-sky">Tonight\'s sky, hour by hour</a>', sid="on-stars"),
+        sec("Together", "Games for six", rows(ON.GAMES6), sid="on-games"),
+        sec("Practical", "Good to know", rows(ON.GOOD_TO_KNOW) + f'<div class="card">{h3("Phones at sea")}{phones}</div>', sid="on-know")])
+
+
+def football_page():
+    big = ""
+    for g in ON.CFP:
+        ms, t = kickoff(g["date"], g["et"])
+        team = lambda x: f'<div><i>{x[0]}</i><b>{h(x[1])}</b></div>'
+        hh, mm = map(int, g["et"].split(":"))
+        big += (f'<article class="card game6"><header><span class="eyebrow">{h(g["bowl"])} · playoff quarterfinal</span></header><div class="teams">{team(g["a"])}{team(g["b"])}</div>'
+                f'<p class="kick"><b data-t="{ms}" data-d="{g["date"]}">{t}</b> {dow(g["date"])} {md(g["date"])}, ship time</p><p class="small muted">{hh % 12 or 12}:{mm:02d} {"am" if hh < 12 else "pm"} Eastern · {h(g["tv"])} · {h(g["sky"])}</p><p class="small">{h(g["note"])}</p></article>')
+    mine = "".join(f'<div><div><b>{h(a)}</b><p>{h(b)}</p></div></div>' for a, b in ON.MY_TEAMS)
+
+    def table(items):
+        out, last = "", ""
+        for d0, et, n, who, tv in items:
+            out += f'<tr><td>{"" if d0 == last else dow(d0) + " " + md(d0)}</td><td data-t="{kickoff(d0, et)[0]}" data-d="{d0}">{kickoff(d0, et)[1]}</td><td>{f"<b>{h(n)}</b> " if n else ""}{h(who)}<small>{h(tv)}</small></td></tr>'
+            last = d0
+        return f'<table class="fares ball"><thead><tr><th>Day</th><th>Ship time</th><th>Game</th></tr></thead><tbody>{out}</tbody></table>'
+    return "".join([
+        '<div class="hero"><h1>Football</h1><p class="lede">Four playoff games fall during the cruise, three of them on New Year\'s Day.</p></div>',
+        f'<div class="games6">{big}</div><p class="note">On Jan 1 the ship\'s clock may already be on San Diego time. If so, all three games start an hour earlier than shown.</p>',
+        sec("Pro teams", "Broncos and Seahawks", f'<div class="card rows">{mine}</div>'),
+        sec("On the ship", "Where to watch", f'<div class="card">{ticks(ON.WATCH)}</div>'),
+        sec("More games", "Other bowls worth a look", f'<div class="card">{table(ON.BOWLS)}</div>'),
+        sec("More games", "NFL this week", f'<div class="card">{table(ON.NFL)}<p class="small muted">Schedules checked Dec 21.</p></div>')])
 
 
 PORT_TABS = {k: [("plans", "Plans"), ("ideas", "Ideas"), ("food", "Food"), ("around", "Around"), ("about", "About")] for k in ("pv", "mz", "cb")}
@@ -484,7 +652,7 @@ def port_page(pid):
         nye = sec("Tonight", "New Year's Eve in Cabo", f'<div class="card"><p>{h(p["nye"])}</p></div>') if p.get("nye") else ""
         n = len(IDEA.IDEAS[pid])
         panels["plans"] = (sec("Read first", "What shapes the day", port_bar(p) + first_list(pid))
-                           + sec("Day plans", "Pick one, or borrow from two", plan_cards(pid) + landed, "Each fits the ship's hours with time to spare. Costs are per person with food, rides and tips. Tap Follow and your plan marks where you should be by the clock.") + nye)
+                           + sec("Day plans", "Pick one, or borrow from two", plan_cards(pid) + landed, "Each fits the ship's hours with time to spare. Costs are per person with food, rides and tips. Tap Follow and the Today page keeps you on time.") + nye)
         panels["ideas"] = (sec("Ideas", f"{n} ways to spend the day", idea_cards(pid), "Filter by what you're in the mood for, and save the ones you like.")
                            + sec("Think twice", "What to skip, and why", '<div class="card">' + kv_list("dl", IDEA.SKIP[pid]) + "</div>"))
         panels["food"] = (sec("Food", "What to order", '<div class="card">' + kv_list("eats", p["eat"]) + "</div>")
@@ -562,7 +730,7 @@ def view_play():
                   f'<div><dt>Play</dt><dd><ul class="ticks">{steps}</ul></dd></div><div><dt>Scoring</dt><dd>{h(g["score"])}</dd></div></dl>'
                   f'<p class="note">{h(g["tip"])} · About {h(g["time"])}.</p></div></details>')
     cards += "</div>"
-    games = '<div class="card">' + kv_list("dl", GAMES) + '<p class="note" style="margin-top:8px">Ships usually stock games and puzzles near the Crow\'s Nest and Explorations Café, but the good ones go fast on sea days.</p></div>'
+    games = '<div class="card">' + kv_list("dl", GAMES) + '<p class="note" style="margin-top:8px">The ship\'s games and puzzles live in the Library on Deck 2 and get played up in the Crow\'s Nest. The good ones go fast on sea days.</p></div>'
     return f'''<section class="view" id="play" aria-label="Play">
 <div class="hero"><span class="coords">SEA DAYS · DEC 27 · DEC 28 · JAN 1</span><h1>Sea-day deck</h1><p class="lede">Trivia, a fact deck, a wildlife field guide and rules for card games, for whenever you have a quiet hour.</p></div>
 {sec("Sea days", "Trivia", quiz, f"{len(QUIZ)} questions on the ship, the ports, Mexico, Spanish, wildlife and the night sky. Pick a category or shuffle them all.")}
@@ -587,12 +755,12 @@ def view_pack():
 <li><span>Open it once from the home screen. From then on it works in airplane mode at sea.</span></li>
 <li><span>When the guide is updated, open it once with a connection and close it; the next launch shows the new version.</span></li></ol>
 <p class="note">Packing ticks and wildlife sightings are saved on each phone separately. Android: open the link in Chrome and choose Install app or Add to Home screen.</p></div>'''
-    colophon = '''<footer class="colophon"><span class="eyebrow">About this guide</span><p>Compiled October 2026 from Holland America, Fincantieri, the U.S. State Department, INEGI and IIEG, the San Diego Zoo Wildlife Alliance, the Congressional Research Service and port and tourism sources. Prices, hours and advisories change: recheck the week you sail. Distances, fuel and timing figures marked as estimates are calculations, not official numbers.</p><p>Coastlines from OpenStreetMap-derived data (© OpenStreetMap contributors, ODbL) and Natural Earth via geo-maps. Wildlife photos from Wikimedia Commons; each photo's author and license are on its card.</p></footer>'''
+    colophon = '''<footer class="colophon"><span class="eyebrow">About this guide</span><p>Compiled October 2026 and rechecked in December 2026, from Holland America, Fincantieri, the U.S. State Department, INEGI and IIEG, the San Diego Zoo Wildlife Alliance, the Congressional Research Service and port and tourism sources. Prices, hours and advisories change: check again before you rely on one. Distances, fuel and timing figures marked as estimates are calculations, not official numbers.</p><p>Coastlines from OpenStreetMap-derived data (© OpenStreetMap contributors, ODbL) and Natural Earth via geo-maps. Forecasts from Open-Meteo; sea temperature from NASA JPL and NOAA. Wildlife photos from Wikimedia Commons; each photo's author and license are on its card.</p></footer>'''
     return f'''<section class="view" id="pack" aria-label="Pack">
 <div class="hero"><span class="coords">ESSENTIALS · OFFLINE KIT</span><h1>Before you go</h1><p class="lede">Tick off the essentials as they go in the bag. Then download the offline kit while you still have a good connection at home.</p></div>
 {sec("Checklist", "Essentials", prog + checks)}
-{sec("Offline kit", "Download before you go", dls)}
-{sec("This guide", "How to carry it", how)}
+{sec("Offline kit", "Download before you go", dls, sid="pack-offline")}
+{sec("This guide", "How to carry it", how, sid="pack-home")}
 {colophon}
 </section>'''
 
@@ -603,7 +771,9 @@ DATA = {
     "legs": legs_out, "legOrder": ["sd_pv", "pv_mz", "mz_cb", "cb_sd"], "pois": poi_events, "tropic": tropic,
     "calls": CALLS, "start": "2026-12-27T01:00:00Z", "end": "2027-01-02T15:00:00Z",
     "quiz": [{"c": c, "q": q, "o": o, "a": a, "x": x} for c, q, o, a, x in QUIZ],
-    "facts": facts_pool, "ship": SHIP_DATA,
+    "facts": facts_pool, "ship": SHIP_DATA, "now": NOW,
+    "days": [{"date": d["date"], "utc": d["utc"], "title": d["title"], "sub": d["sub"], "port": d.get("port"), "sea": d.get("sea", 0), "ev": [[ship_time(d["date"], t, d["utc"]), x, w, go] for t, x, w, go in d["events"]]} for d in DAYS],
+    "sun": {d["date"]: [ship_time(d["date"], datetime.strptime(x.upper(), "%I:%M %p").strftime("%H:%M"), d["utc"]) for x in SUN[d["date"]]] for d in DAYS}, "games": [[kickoff(g["date"], g["et"])[0], f'{g["bowl"]}: {g["a"][1]} – {g["b"][1]}, {g["tv"]}', g["date"]] for g in ON.CFP],
     "dep": "2026-12-27T01:00:00Z",
     "portdays": {k: {"date": next(d["date"] for d in DAYS if d.get("port") == k), **PORTS[k]["plan"],
                      "plans": [{"name": v["name"], "late": v["late"], "steps": [list(x) for x in v["steps"]]} for v in IDEA.PLANS[k]]} for k in IDEA.PLANS},
@@ -624,8 +794,8 @@ def font_face():
 def body_html(pwa=False):
     css = open(os.path.join(HERE, "styles.css")).read()
     js = open(os.path.join(HERE, "app.js")).read()
-    tabs = [("trip", "Trip"), ("ship", "Ship"), ("ports", "Ports"), ("play", "Play"), ("pack", "Pack")]
-    tabbar = '<nav class="tabbar" aria-label="Sections"><div class="wrap">' + "".join(f'<a href="#{k}" data-tab="{k}">{icon(k)}<span>{n}</span></a>' for k, n in tabs) + "</div></nav>"
+    bar = [("trip", "Today"), ("ship", "Ship"), ("ports", "Ports"), ("play", "Play"), ("pack", "Pack")]
+    tabbar = '<nav class="tabbar" aria-label="Sections"><div class="wrap">' + "".join(f'<a href="#{k}" data-tab="{k}">{icon(k)}<span>{n}</span></a>' for k, n in bar) + "</div></nav>"
     top = '<header class="topbar"><div class="wrap"><div class="brand"><b>Koningsdam</b><span>Dec 26 – Jan 2</span></div><span class="status" id="status">7 nights · 3 ports</span></div></header>'
     main = '<main class="wrap">' + view_trip() + view_ship() + view_ports() + view_play() + view_pack() + "</main>" + ship_map()
     js += "\n" + open(os.path.join(HERE, "ship.js")).read() + "\nwindow.KDG.start();"

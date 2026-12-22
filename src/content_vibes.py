@@ -40,11 +40,11 @@ SD_DISEMBARK = [
 ]
 
 SKY_TARGETS = [
-    ("Saturn", "Evening, high in the south", "A steady, pale-gold point high in the south after sunset. It sets around 1 am. You need a telescope to see the rings."),
-    ("Jupiter and Regulus", "Rises about 10 pm in the east", "The brightest thing in the late-night sky, sitting about 3.5° (two finger-widths) from Regulus, the heart of Leo. Brace binoculars on the rail and look for up to four moons in a line."),
-    ("Mars", "Rises about 11 pm", "Orange-red, about 10° from Jupiter. It's brightening toward opposition in February 2027."),
-    ("Venus", "Before dawn, low in the southeast", "The 'morning star', far brighter than anything else in the sky. It rises around 4 am."),
-    ("Canopus", "Around midnight, low in the south", "The second-brightest star in the night sky. It never rises in Portland and barely clears San Diego's horizon, but off Mexico it climbs to about 15°."),
+    ("Saturn", "Evening, high in the south", "A steady, pale-gold point high in the south after sunset. It sets between midnight and 1 am. You need a telescope to see the rings."),
+    ("Jupiter and Regulus", "Rises between 8:45 and 10 pm, in the east", "The brightest thing in the late-night sky, sitting about 3.5° (two finger-widths) from Regulus, the heart of Leo. Brace binoculars on the rail and look for up to four moons in a line."),
+    ("Mars", "Rises about an hour after Jupiter", "Orange-red, about 10° from Jupiter. It's brightening toward opposition in February 2027."),
+    ("Venus", "Before dawn, low in the southeast", "The 'morning star', far brighter than anything else in the sky. It rises between 3 and 4 am."),
+    ("Canopus", "Around midnight, low in the south", "The second-brightest star in the night sky. It never rises north of about 37° N and barely clears San Diego's horizon, but off Mexico it climbs to about 15°."),
     ("Orion and Sirius", "Evening onward, east to south", "Orion is high by midnight; follow his belt down-left to Sirius, the brightest star."),
     ("Polaris drops", "Due north, all night", "Polaris sits at an altitude equal to your latitude: about 32° in San Diego and about 23° off Mazatlán. A fist at arm's length is roughly 10°."),
     ("Southern Cross (long shot)", "Just before dawn, due south", "On Dec 29–30 its top star, Gacrux, reaches about 10° in twilight. The rest of the cross stays too low to see."),
@@ -53,7 +53,7 @@ SKY_TARGETS = [
 ]
 
 SKY_TIPS = [
-    "Find the darkest open deck you can, often forward or aft on the upper decks, away from pool lights.",
+    "Find the darkest open deck you can, away from the pool lights. The Sun Deck on 11 is the best bet; parts of the ship stay lit all night.",
     "Give your eyes 15–20 minutes. Turn your phone to red night mode (Sky Guide has one) and dim the screen.",
     "Your phone's GPS works with no signal, so Sky Guide places the stars correctly at sea. Its support pages say it needs no internet.",
     "At 12× magnification the view shakes on a moving ship. Brace your elbows on the rail, or lean against a wall.",

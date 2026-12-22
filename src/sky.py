@@ -9,7 +9,7 @@ NIGHTS = [
     ("Tue", "Dec 29", "2026-12-29", 21.7, -106.3, -6, "Leaving Puerto Vallarta"),
     ("Wed", "Dec 30", "2026-12-30", 23.0, -108.0, -7, "Mazatlán to Cabo"),
     ("Thu", "Dec 31", "2026-12-31", 24.3, -112.3, -7, "New Year's Eve off Baja"),
-    ("Fri", "Jan 1", "2027-01-01", 29.5, -116.0, -8, "Heading home"),
+    ("Fri", "Jan 1", "2027-01-01", 29.5, -116.0, -7, "Heading home"),
 ]
 
 START_H = 16.0  # chart runs 4 pm to 8 am

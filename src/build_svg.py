@@ -287,7 +287,7 @@ def weather_svg(weather):
     lo_v, hi_v = 45, 90
     def y(v):
         return T + (hi_v - v) * (H - T - B) / (hi_v - lo_v)
-    o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Late-December temperatures: San Diego 65/49°F, Puerto Vallarta 84/63°F, Mazatlán 78/60°F, Cabo 79/60°F. Sea temperature climbs from 59°F at San Diego to 78°F at Puerto Vallarta.">']
+    o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Forecast highs, lows and sea temperature in °F. {esc("; ".join(f"{w['place']} {w['date']}: high {w['hi']}, low {w['lo']}, sea {w['water']}" for w in weather))}">']
     for v in (50, 60, 70, 80, 90):
         o.append(f'<line class="gridl" x1="{L}" y1="{fmt(y(v))}" x2="{W - R}" y2="{fmt(y(v))}"/><text class="a" x="{L - 6}" y="{fmt(y(v) + 3)}" text-anchor="end">{v}°</text>')
     band = " ".join(f"{fmt(x)},{fmt(y(w['hi']))}" for x, w in zip(xs, weather)) + " " + " ".join(f"{fmt(x)},{fmt(y(w['lo']))}" for x, w in reversed(list(zip(xs, weather))))
@@ -298,9 +298,9 @@ def weather_svg(weather):
     short = {"San Diego": "San Diego", "Puerto Vallarta": "P. Vallarta", "Mazatlán": "Mazatlán", "Cabo San Lucas": "Cabo"}
     for x, w in zip(xs, weather):
         o.append(f'<circle class="pt" cx="{fmt(x)}" cy="{fmt(y(w["hi"]))}" r="3.5" style="stroke:var(--accent)"/>')
-        o.append(f'<text class="v" x="{fmt(x)}" y="{fmt(y(w["hi"]) - 8)}" text-anchor="middle">{w["hi"]}°</text>')
+        o.append(f'<text class="v" x="{fmt(x)}" y="{fmt(y(w["hi"]) + (-8 if w["hi"] >= w["water"] else 16))}" text-anchor="middle">{w["hi"]}°</text>')
         o.append(f'<circle class="pt" cx="{fmt(x)}" cy="{fmt(y(w["water"]))}" r="3" style="stroke:var(--sea)"/>')
-        wy = y(w["water"]) + 15
+        wy = y(w["water"]) + 16 if w["water"] <= w["hi"] else y(w["water"]) - 8
         o.append(f'<text class="v" x="{fmt(x)}" y="{fmt(wy)}" text-anchor="middle" style="fill:var(--sea)">{w["water"]}°</text>')
         o.append(f'<text x="{fmt(x)}" y="{H - B + 18}" text-anchor="middle" font-weight="600">{short[w["place"]]}</text>')
         o.append(f'<text class="a" x="{fmt(x)}" y="{H - B + 30}" text-anchor="middle">{w["date"].upper()}</text>')

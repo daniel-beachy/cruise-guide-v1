@@ -37,50 +37,6 @@ POIS = {
     "marietas": ("Islas Marietas", "Guano-white islets at the mouth of Banderas Bay. Blue-footed boobies and humpbacks."),
 }
 
-# Climate averages and approximate sun times (local)
-WEATHER = [
-    {"place": "San Diego", "date": "Dec 26", "hi": 65, "lo": 49, "water": 59, "rise": "6:49 am", "set": "4:49 pm", "port": "sd"},
-    {"place": "Puerto Vallarta", "date": "Dec 29", "hi": 84, "lo": 63, "water": 78, "rise": "7:35 am", "set": "6:30 pm", "port": "pv"},
-    {"place": "Mazatlán", "date": "Dec 30", "hi": 78, "lo": 60, "water": 73, "rise": "6:48 am", "set": "5:30 pm", "port": "mz"},
-    {"place": "Cabo San Lucas", "date": "Dec 31", "hi": 79, "lo": 60, "water": 75, "rise": "7:01 am", "set": "5:45 pm", "port": "cb"},
-    {"place": "San Diego", "date": "Jan 2", "hi": 65, "lo": 49, "water": 58, "rise": "6:51 am", "set": "4:54 pm", "port": "sd"},
-]
-
-DAYS = [
-    {"date": "2026-12-26", "dow": "Sat", "md": "Dec 26", "tag": "Day 1", "title": "San Diego · sail away 5 pm", "port": "sd",
-     "zone": "PST · UTC−8", "sun": ("6:49 am", "4:49 pm"),
-     "items": [("Midday", "Check in at the cruise terminal during your boarding window"), ("~4 pm", "All aboard (about an hour before sailing; check your boarding pass)"), ("5:00 pm", "Sail past Point Loma at dusk"), ("6–9 pm", "Islas Coronado, then the lights of Ensenada to port (left)")],
-     "note": "Sunset is 4:49 pm, so you sail out just after dark. Go aft or to an open deck for the city lights and the Coronado Bridge."},
-    {"date": "2026-12-27", "dow": "Sun", "md": "Dec 27", "tag": "Day 2", "title": "At sea off Baja's Pacific coast",
-     "zone": "Ship time may move +1 h overnight",
-     "items": [("Morning", "Passing Isla Cedros and Bahía Sebastián Vizcaíno"), ("Afternoon", "Abeam of Ojo de Liebre, the biggest gray-whale nursery"), ("All day", "Watch for southbound gray whales: low heart-shaped blows, no dorsal fin")],
-     "note": "First full sea day. Claim a table in the Crow's Nest early if you want a puzzle going."},
-    {"date": "2026-12-28", "dow": "Mon", "md": "Dec 28", "tag": "Day 3", "title": "At sea · Tropic of Cancer · Land's End",
-     "zone": "Ship time should reach UTC−6 by tomorrow",
-     "items": [("~Mid-morning", "Cross the Tropic of Cancer (23.44° N) southbound"), ("~Early afternoon", "Pass Land's End and El Arco, then cross the mouth of the Sea of Cortez"), ("All day", "Día de los Santos Inocentes, Mexico's April Fools' Day")],
-     "note": "Clocks must gain two hours between San Diego and Puerto Vallarta, usually one hour per night. The daily program has the official change."},
-    {"date": "2026-12-29", "dow": "Tue", "md": "Dec 29", "tag": "Day 4", "title": "Puerto Vallarta · 8 am – 5 pm", "port": "pv",
-     "zone": "CST · UTC−6", "sun": ("7:35 am", "6:30 pm"),
-     "items": [("~7 am", "Enter Banderas Bay past the Marietas at first light"), ("8:00 am", "Docked at Marina Vallarta, 3 miles north of the Malecón"), ("4:30 pm", "Aim to be back aboard (all aboard is normally 30 min before sailing)"), ("5:00 pm", "Sail")],
-     "note": "Tuesday: the Marietas Hidden Beach is closed Mondays and Tuesdays, so don't pay extra for it."},
-    {"date": "2026-12-30", "dow": "Wed", "md": "Dec 30", "tag": "Day 5", "title": "Mazatlán · 8 am – 5 pm", "port": "mz",
-     "zone": "MST · UTC−7 (clocks back 1 h overnight)", "sun": ("6:48 am", "5:30 pm"),
-     "items": [("Overnight", "Pass the Islas Marías, a prison colony until 2019"), ("8:00 am", "Docked in the commercial port; free tram to the gate"), ("4:30 pm", "Aim to be back aboard"), ("5:00 pm", "Sail")],
-     "note": "Stay inside the U.S. advisory zone: the historic center and the Malecón."},
-    {"date": "2026-12-31", "dow": "Thu", "md": "Dec 31", "tag": "Day 6", "title": "Cabo San Lucas · 7 am – 2 pm · New Year's Eve", "port": "cb",
-     "zone": "MST · UTC−7", "sun": ("7:01 am", "5:45 pm"),
-     "items": [("7:00 am", "Anchor off El Arco; tenders run into the marina"), ("~1:15–1:30 pm", "Last tender (check the daily program)"), ("2:00 pm", "Sail"), ("~6 pm", "Cross the Tropic of Cancer northbound at dusk"), ("Midnight", "Ring in 2027 at sea. Bring 12 grapes aboard")],
-     "note": "Tender days run tight. Be in the tender line 45–60 min before the last boat."},
-    {"date": "2027-01-01", "dow": "Fri", "md": "Jan 1", "tag": "Day 7", "title": "At sea · New Year's Day",
-     "zone": "Clocks back to UTC−8 tonight or tomorrow",
-     "items": [("Daytime", "Northbound past the San Ignacio and Ojo de Liebre whale lagoons, then Isla Cedros"), ("Afternoon", "Pack and check your onboard account in the Navigator app"), ("Tonight", "Checked bags go out in the corridor (unless you walk off with them)")],
-     "note": "Last whale-watching window. Gray whales are heading the other way to the lagoons you passed on Sunday."},
-    {"date": "2027-01-02", "dow": "Sat", "md": "Jan 2", "tag": "Day 8", "title": "San Diego · arrive 7 am", "port": "sd",
-     "zone": "PST · UTC−8", "sun": ("6:51 am", "4:54 pm"),
-     "items": [("7:00 am", "Arrive San Diego"), ("From ~7:30 am", "Disembarkation; walk-off guests leave first"), ("9:00 am", "San Diego Zoo opens, if you're going"), ("Afternoon", "La Jolla, the USS Midway, or the drive north")],
-     "note": "See the San Diego page for a few ways to spend the day."},
-]
-
 SHIP_SPECS = [
     ("Gross tonnage", "99,863 GT"),
     ("Length overall", "299.65 m · 983 ft"),
@@ -115,10 +71,10 @@ SHIP_FACTS = [
     "At delivery it was the largest ship Holland America had ever commissioned. Royal Caribbean's Icon class is about 2.5 times its gross tonnage.",
     "It is about 30 m longer than Titanic and has more than twice Titanic's enclosed volume.",
     "Six tenders built by Hatecke ferry guests ashore at anchor ports. One of them takes you into Cabo.",
-    "The whole design is music-themed, down to the deck names: Beethoven, Gershwin, Schubert.",
+    "The whole design is music-themed, down to the deck names: Beethoven, Gershwin, Mozart, Schubert.",
     "World Stage is a two-deck theater seating 667, with a 270° wall of LED screens.",
-    "Lincoln Center Stage seats 330 for chamber music. Later in the evening the same room becomes B.B. King's Blues Club.",
-    "BLEND by Chateau Ste. Michelle was the first wine-blending venue at sea. Ten guests at a time blend their own bottle from barrels.",
+    "In March 2026 the ship spent two weeks in dry dock at Freeport, Bahamas. It came out with five new cabins, a bigger casino and an opened-up music lounge.",
+    "It opened with BLEND, the first wine-blending room at sea, where ten guests at a time mixed their own bottle. The room is gone now.",
     "The Lido pool sits under a magrodome, a retractable glass roof, so it works in any weather.",
     "The ship's IT systems were supplied by Lufthansa Systems.",
     "It was designed to meet Safe Return to Port rules: redundant engine rooms and systems so it can sail home on its own after a fire or flooding in one zone.",
@@ -126,31 +82,6 @@ SHIP_FACTS = [
     "Cabins have both U.S. 110 V and European 220 V outlets. Surge protectors are banned, so bring a plain multi-USB charger.",
     "In December 2021, a crew COVID outbreak stopped guests from going ashore in Puerto Vallarta. You'll get the day your predecessors missed.",
 ]
-
-# Deck plan: venues by deck and section (Fwd / Mid / Aft per Holland America's deck pages)
-DECKS = [
-    {"n": 12, "name": "Observation", "venues": {"Fwd": ["Crow's Nest", "Explorations Café"], "Mid": ["The Retreat (cabanas, extra cost)"]},
-     "tip": "Best seat for whales at first light. Games, puzzles and books live up here."},
-    {"n": 11, "name": "Sun", "venues": {"": ["Sun Deck", "Sports court (pickleball)", "Sun Bar"]},
-     "tip": "Open-air laps and the widest sky for sunset."},
-    {"n": 10, "name": "", "venues": {"Mid": ["New York Deli & Pizza", "Club HAL"], "Aft": ["Tamarind (Pan-Asian, extra cost)", "Tamarind Bar", "Nami Sushi"]},
-     "tip": "Late-night pizza is mid-ship on this deck."},
-    {"n": 9, "name": "Lido", "venues": {"Fwd": ["Greenhouse Spa & Salon", "Fitness Center", "Hydro Pool"], "Mid": ["Lido Pool under the glass magrodome", "Lido Market (buffet)", "Dive-In (burgers)", "Gelato", "Lido Bar"], "Aft": ["Sea View Pool & Bar"]},
-     "tip": "Take breakfast aft at the Sea View Pool and watch the wake."},
-    {"n": 8, "name": "Navigation", "venues": {"Fwd": ["The Bridge (crew only)"], "": ["Staterooms"]},
-     "tip": "The same deck as the bridge, directly below the Lido."},
-    {"n": 7, "name": "Schubert", "venues": {"": ["Staterooms", "Neptune Lounge (suite guests)"]}, "tip": ""},
-    {"n": 6, "name": "", "venues": {"": ["Staterooms"]}, "tip": ""},
-    {"n": 5, "name": "Gershwin", "venues": {"": ["Staterooms"]}, "tip": ""},
-    {"n": 4, "name": "Beethoven", "venues": {"": ["Staterooms"]}, "tip": "One deck above the casino and the top of World Stage."},
-    {"n": 3, "name": "Promenade", "venues": {"Fwd": ["World Stage (upper level)", "Casino", "Art Gallery"], "Mid": ["Atrium", "Guest Services", "Grand Dutch Café", "The Shops"], "Aft": ["The Dining Room (upper level)"]},
-     "tip": "Grand Dutch Café serves bitterballen and Dutch coffee all day."},
-    {"n": 2, "name": "Plaza", "venues": {"Fwd": ["World Stage (lower level)", "Billboard Onboard", "Rolling Stone Rock Room"], "Mid": ["Pinnacle Grill", "Lincoln Center Stage / B.B. King's Blues Club", "Music Walk"], "Aft": ["The Dining Room (lower level)"]},
-     "tip": "Music Walk runs mid to fore. Dueling pianos, a rock band and blues all play here on the same evening."},
-    {"n": 1, "name": "Main", "venues": {"Mid": ["Meeting rooms"], "": ["Staterooms"]},
-     "tip": "Lowest guest deck and the least motion in a swell."},
-]
-ELSEWHERE = ["Rudi's Sel de Mer (French seafood)", "Canaletto (Italian, on the Lido)", "BLEND wine studio", "Digital Workshop"]
 
 HAL_FACTS = [
     "Founded April 18, 1873 in Rotterdam as the Nederlandsch-Amerikaansche Stoomvaart Maatschappij, the Netherlands-America Steamship Company. The line still marks April 18.",
@@ -172,16 +103,9 @@ HAL_FACTS = [
     "Members of the Dutch royal family have christened its ships many times.",
     "Much of the crew is Indonesian and Filipino. The crew show, if your sailing has one, is often the best night of the week.",
     "In 1912, ice warnings from its ship Noordam were relayed to Titanic.",
-    "Music partners aboard include B.B. King's, Billboard, Lincoln Center and Rolling Stone.",
+    "B.B. King's Blues Club and Rolling Stone magazine lend their names to the music rooms aboard.",
     "It has no new ships on order. It is refitting its fleet and taking over Arcadia instead.",
 ]
-
-WIFI = [
-    ("Surf", "Web, email, messaging. No calls or video."),
-    ("Premium", "Adds audio and video messaging. About US$26/day on a 7-day plan."),
-    ("Stream", "Adds Netflix, Disney+ and Wi-Fi calling. About US$38/day on a 7-day plan."),
-]
-
 
 SITE_URL = "daniel-beachy.github.io/cruise-guide-v1"
 

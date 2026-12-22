@@ -119,7 +119,7 @@ MORE = [
     # --- Sky
     ("Sky", "Polaris sits at an altitude equal to what?", ["Your latitude", "Your longitude", "The moon's age", "Always 45°"], 0, "About 32° in San Diego, 23° off Mazatlán."),
     ("Sky", "What's the brightest star in the night sky?", ["Sirius", "Polaris", "Vega", "Betelgeuse"], 0, "In Canis Major, below and left of Orion's belt."),
-    ("Sky", "What's the second-brightest star, visible off Mexico but never from Portland?", ["Canopus", "Rigel", "Arcturus", "Capella"], 0, "It's too far south to rise at Portland's latitude."),
+    ("Sky", "What's the second-brightest star, visible off Mexico but never from Canada?", ["Canopus", "Rigel", "Arcturus", "Capella"], 0, "It's too far south to rise north of about 37° N."),
     ("Sky", "Who discovered Jupiter's four large moons?", ["Galileo", "Copernicus", "Kepler", "Newton"], 0, "In 1610, with one of the first telescopes."),
     ("Sky", "Which planet is the bright 'morning star' before dawn on this trip?", ["Venus", "Mars", "Saturn", "Mercury"], 0, "Far brighter than any star."),
     ("Sky", "The Southern Cross constellation's official name is…", ["Crux", "Centaurus", "Carina", "Orion"], 0, "The smallest of the 88 constellations."),

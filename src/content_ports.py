@@ -236,7 +236,7 @@ PORTS["cb"] = {
         "If the swell is up, tenders can be delayed or the stop dropped. That's the captain's call on the day.",
     ],
     "snorkel": [
-        "Go by boat to the roped-off snorkel area near Pelican Rock. Late-December water is about 75°F.",
+        "Go by boat to the roped-off snorkel area near Pelican Rock. The water is unusually warm this year, about 80°F on Dec 20.",
         "For a free look from shore, El Corsario beach is calm and seven minutes' walk. Bring your own mask.",
         "Santa María and Chileno bays are clearer, but only the ship's tour makes them safe on the clock.",
     ],
@@ -362,7 +362,7 @@ ZOO = {
     ],
     "safari": "The Safari Park (15500 San Pasqual Valley Rd., Escondido) is 35 miles from the Zoo, 45–60 minutes. It's open 9–5 with $20 parking: giraffes, rhinos and antelope in open savanna. It sits on I-15, so you could keep going to LA afterward. You can't do both parks well in one day, so pick the Zoo for the pandas.",
     "more": [
-        ("La Jolla Cove", "Sea lions and seals from the seawall (Children's Pool is closed for pupping). The water is about 57–60°F, so snorkeling for garibaldi needs a rented 5–7 mm wetsuit from a La Jolla Shores shop."),
+        ("La Jolla Cove", "Sea lions and seals from the seawall (Children's Pool is closed for pupping). The water was about 70°F on Dec 20, some 10 degrees above normal, so snorkeling for garibaldi is realistic with a thin rented wetsuit from a La Jolla Shores shop. Swells were large in late December: go only on a calm day."),
         ("Birch Aquarium", "Scripps' aquarium, about 1.5–2 hours."),
         ("Torrey Pines Reserve", "Clifftop trails above the beach. Watch for gray whales offshore."),
         ("USS Midway Museum", "Next to the cruise terminal. Allow 2–3 hours; the engineering spaces are the draw."),

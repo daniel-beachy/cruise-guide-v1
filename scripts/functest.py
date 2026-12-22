@@ -65,6 +65,21 @@ async def main():
             }""")
             print('sub-tabs:', res[0], 'empty:', res[1], '| plan', res[2], '| saved', res[3])
             assert not res[1], res[1]
+            # the live page at different moments of the trip: headline, next event, suggestions
+            for iso, want in (("2026-12-23T20:00:00Z", "3 days to go"), ("2026-12-26T07:30:00Z", "Tomorrow"), ("2026-12-26T21:00:00Z", "Boarding day"), ("2026-12-27T21:00:00Z", "At sea"), ("2026-12-28T20:40:00Z", "At sea"),
+                              ("2026-12-29T17:00:00Z", "Puerto Vallarta"), ("2026-12-30T21:00:00Z", "Mazatlán"), ("2026-12-31T20:00:00Z", "Cabo San Lucas"), ("2027-01-01T07:30:00Z", "At sea"), ("2027-01-01T20:00:00Z", "At sea"),
+                              ("2027-01-02T17:00:00Z", "Home again"), ("2027-01-04T17:00:00Z", "Welcome home")):
+                r = await page.evaluate("""iso => { const real = Date.now; Date.now = () => Date.parse(iso); location.hash = '#trip'; KDG.today(); Date.now = real;
+                    const t = s => [...document.querySelectorAll(s)].map(e => e.textContent), bad = [...document.querySelectorAll('#nGood [href^="#"], #nNext [href^="#"]')].filter(a => !document.querySelector(a.getAttribute('href'))).map(a => a.getAttribute('href'));
+                    const badMap = [...document.querySelectorAll('#nGood [data-map], #nNext [data-map]')].filter(b => b.dataset.map !== 'ship' && !KDG.map.find(b.dataset.map)).map(b => b.dataset.map);
+                    return [document.getElementById('nTitle').textContent, document.getElementById('nClock').textContent, t('#nNext .nx > b')[0] || '', t('#nGood b').join(', '), bad.concat(badMap)]; }""", iso)
+                print("  today", iso, "->", r)
+                assert r[0] == want and not r[4], r
+            # every link and map pin in the guide goes somewhere
+            dead = await page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && !document.querySelector(a.getAttribute('href').replace(/^#ports-(\\w+)$/, '#ports-$1'))).map(a => a.getAttribute('href'))
+                .concat([...document.querySelectorAll('[data-map]')].map(b => b.dataset.map).filter(m => !/^(deck-|want-|q-|ship|\\d+$)/.test(m) && !KDG.map.find(m)))""")
+            print("dead links:", dead)
+            assert not dead, dead
             # quiz click
             await page.evaluate("location.hash='#play'")
             await page.click("#qOpts .opt >> nth=0")
@@ -75,7 +90,7 @@ async def main():
             print('service worker:', sw)
             await ctx.set_offline(True)
             await page.reload(); await page.wait_for_timeout(800)
-            print('offline title:', await page.title(), '| h1:', await page.text_content('#trip h1'))
+            print('offline title:', await page.title(), '| h1:', await page.text_content('#nTitle'))
             print('errors:', errs)
             await b.close()
     finally:

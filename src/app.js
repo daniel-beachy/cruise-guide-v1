@@ -25,7 +25,7 @@
   /* ---------------- routing ---------------- */
   var VIEWS = ["trip", "ship", "ports", "play", "pack"];
   function show(hash, keepScroll) {
-    var h = (hash || "").replace(/^#/, ""), view = null, port = null, anchor = null, shown = $("#ports.active .port:not([hidden])"), moved = shown && shown.id.slice(6);
+    var h = (hash || "").replace(/^#/, ""), view = null, port = null, anchor = null, shown = $("#ports.active .port:not([hidden])"), moved = shown && shown.id.slice(6), was = ($(".view.active") || {}).id;
     if (h.indexOf("ports-") === 0) { view = "ports"; port = h.slice(6); }
     else if (VIEWS.indexOf(h) >= 0) view = h;
     else if (h) {
@@ -40,11 +40,24 @@
       $$("#ports .port").forEach(function (p) { p.hidden = p.id !== "ports-" + port; });
       $$(".portnav .pill").forEach(function (p) { p.setAttribute("aria-current", p.dataset.port === port ? "true" : "false"); });
       store.set("port", port);
-      var pg = document.getElementById("ports-" + port), pt = anchor && anchor.closest(".ptab");
-      if (pt || !$(".ptab.on", pg)) subTab(pg, pt || $(".ptab", pg));
-      if (anchor === pt) { anchor = null; var nav = $(".subnav", pg), top = nav.previousElementSibling; if (moved === port) { scrollTo(0, Math.min(scrollY, top.getBoundingClientRect().bottom + scrollY - $(".topbar").offsetHeight)); keepScroll = true; } }
     }
-    store.set("view", view);
+    /* a page with sub-tabs: a port, or Today and Ship */
+    var pg = view === "ports" ? document.getElementById("ports-" + port) : document.getElementById(view);
+    if ($(".subnav", pg)) {
+      var pt = anchor && anchor.closest(".ptab"), first = $(".ptab", pg);
+      if (!pt && view === "trip" && !keepScroll) pt = first;
+      if (!pt && was === view && h === view && !keepScroll) pt = first;
+      if (pt || !$(".ptab.on", pg)) subTab(pg, pt || first);
+      if (anchor && anchor === pt) {
+        anchor = null;
+        if (view === "ports" ? moved === port : was === view) {
+          var top = $(".subnav", pg).previousElementSibling, y = (top ? top.getBoundingClientRect().bottom : pg.getBoundingClientRect().top) + scrollY - $(".topbar").offsetHeight;
+          scrollTo(0, Math.max(0, Math.min(scrollY, y))); keepScroll = true;
+        }
+      }
+    }
+    store.set("view", view); store.set("viewAt", now());
+    if (view === "trip" && window.KDG.today) window.KDG.today();
     if (anchor) anchor.scrollIntoView({ block: "start" });
     else if (!keepScroll) window.scrollTo(0, 0);
   }
@@ -178,9 +191,9 @@
   function status() {
     var t = now(), el = $("#status"), c2 = $("#countdown2");
     if (t < START) {
-      var days = Math.ceil((START - t) / DAY);
-      el.textContent = days + (days === 1 ? " day" : " days") + " to sail";
-      if (c2) c2.textContent = days + " days until you sail";
+      var days = Math.floor((START - 8 * HR - Math.floor((t - 8 * HR) / DAY) * DAY) / DAY);
+      el.textContent = days < 1 ? "Sailing today" : days + (days === 1 ? " day" : " days") + " to go";
+      if (c2) c2.textContent = days < 1 ? "You sail today" : days + (days === 1 ? " day" : " days") + " until you sail";
     } else if (t <= END) {
       var st = stateAt(t), dayN = Math.floor((t - 8 * HR - Date.parse("2026-12-26T00:00:00Z")) / DAY) + 1;
       el.textContent = "Day " + dayN + " · " + (st.mode === "sea" ? "At sea" : (SHORT[st.place] || st.place));
@@ -189,15 +202,6 @@
   }
   status();
   setInterval(status, 60000);
-
-  /* ---------------- days ---------------- */
-  (function () {
-    var t = now();
-    $$("details.day").forEach(function (d) {
-      var iso = new Date(t - 8 * HR).toISOString().slice(0, 10);
-      if (d.dataset.date === iso) { d.classList.add("today"); d.open = true; }
-    });
-  })();
 
   /* ---------------- power lab ---------------- */
   (function () {
@@ -331,6 +335,171 @@
   drawPlans();
   setInterval(drawPlans, 60000);
 
+  /* ---------------- today ---------------- */
+  (function () {
+    var box = $("#today-now");
+    if (!box) return;
+    var byDate = {}, picked = null, IN_PORT = {};
+    D.days.forEach(function (d) { byDate[d.date] = d; });
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function isoAt(ms, off) { return new Date(ms + off * HR).toISOString().slice(0, 10); }
+    function fix(iso) { return store.get("clock", {})[iso] || 0; }
+    function utcOn(iso) { return byDate[iso] ? byDate[iso].utc + fix(iso) : -8; }
+    function clock(ms, iso) { var t = fmtLocal(ms, utcOn(iso), false); return t === "12:00 am" ? "Midnight" : t; }
+    function onDay(iso, hhmm, utc) { var d = iso.split("-").map(Number), x = hhmm.split(":").map(Number); return Date.UTC(d[0], d[1] - 1, d[2], x[0], x[1]) - utc * HR; }
+    function span(ms) { var m = Math.max(0, Math.round(ms / 6e4)), d = Math.floor(m / 1440), hh = Math.floor(m / 60); return d >= 2 ? d + " days" : hh ? hh + " h" + (hh < 12 && m % 60 ? " " + m % 60 + " min" : "") : m + " min"; }
+    Object.keys(D.portdays).forEach(function (k) { var P = D.portdays[k]; IN_PORT[P.date] = { id: k, open: onDay(P.date, P.open, P.utc), aboard: onDay(P.date, P.aboard, P.utc), close: onDay(P.date, P.close, P.utc) }; });
+
+    /* a small chart cut from the big one */
+    var big = $("#routeSvg"), mini = big.cloneNode(true), box0 = big.viewBox.baseVal;
+    mini.removeAttribute("id"); mini.removeAttribute("role"); mini.removeAttribute("aria-label");
+    $$("[id]", mini).forEach(function (n) { if (n.id === "shipMk") n.setAttribute("class", "mk0"); n.removeAttribute("id"); });
+    $$("g > rect", mini).forEach(function (n) { n.parentNode.remove(); });
+    mini.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    $("#nowMap").appendChild(mini);
+    function chart(st) {
+      var w = 150, hh = 78, x = Math.max(0, Math.min(box0.width - w, st.x - w / 2)), y = Math.max(0, Math.min(box0.height - hh, st.y - hh / 2));
+      mini.setAttribute("viewBox", [x, y, w, hh].map(function (n) { return n.toFixed(1); }).join(" "));
+      $(".mk0", mini).setAttribute("transform", "translate(" + st.x.toFixed(1) + "," + st.y.toFixed(1) + ") rotate(" + st.hd.toFixed(0) + ") scale(.62)");
+    }
+
+    function stats(list) { $("#nStats").innerHTML = list.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join(""); }
+    function opener(go, cls, inner) {
+      if (!go) return '<div class="' + cls + '">' + inner + "</div>";
+      return go.indexOf("map:") === 0 ? '<button type="button" class="' + cls + '" data-map="' + go.slice(4) + '">' + inner + "</button>" : '<a class="' + cls + '" href="' + go + '">' + inner + "</a>";
+    }
+
+    function upNext(t, iso) {
+      var list = [];
+      D.days.forEach(function (d) { d.ev.forEach(function (e) { if (e[0] > t) list.push({ ms: e[0], iso: d.date, about: !e[1], text: e[2], go: e[3] }); }); });
+      D.games.forEach(function (g) { if (g[0] > t) list.push({ ms: g[0], iso: g[2], text: g[1], go: "#on-football" }); });
+      var P = IN_PORT[iso], mine = P && planNow(P.id, t);
+      if (mine) mine.at.forEach(function (ms, k) {
+        if (ms > t || k === mine.cur) list.push({ ms: ms, iso: iso, text: mine.plan.steps[k][1], go: "#" + P.id + "-plans", plan: 1, live: k === mine.cur });
+      });
+      list.sort(function (a, b) { return (b.live ? 1 : 0) - (a.live ? 1 : 0) || a.ms - b.ms; });
+      return list.slice(0, mine ? 5 : 4);
+    }
+
+    function goodNow(t, off, iso, st) {
+      var d = byDate[iso], P = IN_PORT[iso], x = new Date(t + off * HR), hh = x.getUTCHours() + x.getUTCMinutes() / 60, before = isoAt(t - DAY, off);
+      var out = !!P && t >= P.open && t < P.aboard, aboard = !!P && !out, evening = t > START && t < END - 6 * HR && (hh >= 19 || hh < 5);
+      return D.now.filter(function (r) {
+        if (r[5] === "plans" && P && planNow(P.id, t)) return false;
+        var on = hh >= r[1] && hh < r[2];
+        if (r[0] === iso) return on;
+        if (r[0] === before) return r[2] > 24 && hh + 24 < r[2];
+        return on && (r[0] === "sea" ? !!(d && d.sea) : r[0] === "out" ? out : r[0] === "aboard" ? aboard : r[0] === "eve" ? evening : false);
+      }).slice(0, 4).map(function (r) {
+        var go = r[5];
+        if (go.indexOf("#") < 0 && go.indexOf("map:") < 0) go = P ? "#" + P.id + "-" + go : "";
+        return opener(go, "card good", "<b>" + esc(r[3]) + "</b><span>" + esc(r[4]) + "</span>");
+      }).join("");
+    }
+
+    function pick(iso) {
+      picked = iso;
+      $$(".dayp").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.day === iso ? "true" : "false"); });
+      $$(".dayc").forEach(function (c) { c.classList.toggle("on", c.dataset.day === iso); });
+      var b = $('.dayp[data-day="' + iso + '"]'), row = b.parentNode;
+      row.scrollLeft = b.offsetLeft - row.clientWidth / 2 + b.offsetWidth / 2;
+    }
+    $$(".dayp").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.day); }); });
+    $$("[data-clk]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var iso = $("#nFix").dataset.day, all = store.get("clock", {});
+        all[iso] = Math.max(-1, Math.min(1, (all[iso] || 0) + Number(b.dataset.clk)));
+        if (!all[iso]) delete all[iso];
+        store.set("clock", all); draw();
+      });
+    });
+
+    var prep = $$("[data-prep]");
+    prep.forEach(function (b) {
+      b.checked = !!store.get("prep", {})[b.dataset.prep];
+      b.addEventListener("change", function () { var p = store.get("prep", {}); p[b.dataset.prep] = b.checked ? 1 : 0; store.set("prep", p); });
+    });
+
+    var auto = null;
+    function draw() {
+      var t = now(), st = stateAt(t), iso = isoAt(t, st.zone), off = byDate[iso] ? utcOn(iso) : st.zone, d = byDate[iso], P = IN_PORT[iso];
+      if (d && d.sea === 0 && st.mode === "sea") off = st.zone;
+      var boarding = iso === "2026-12-26" && t < START, before = t < START && !boarding, after = t > END && iso !== "2027-01-02";
+      var clockOff = d && d.sea ? off : st.zone, trail = null;
+      chart(st);
+      box.classList.toggle("before", before);
+      $("#nClock").textContent = fmtLocal(t, clockOff, false);
+      if (before) {
+        var days = Math.round((Date.parse("2026-12-26T00:00:00Z") - Date.parse(isoAt(t, -8) + "T00:00:00Z")) / DAY);
+        $("#nTitle").textContent = days === 1 ? "Tomorrow" : days + " days to go";
+        $("#nText").textContent = "ms Koningsdam sails from San Diego at 5 pm on Saturday, Dec 26. Seven nights, three Mexican ports, and New Year's Eve at sea.";
+        stats([]);
+      } else if (after) {
+        $("#nTitle").textContent = "Welcome home";
+        $("#nText").textContent = "Seven nights, three ports and " + nf(st.sailed) + " nautical miles.";
+        stats([]);
+      } else {
+        var sunLine = null;
+        D.days.forEach(function (x) { [0, 1].forEach(function (k) { if (!sunLine && D.sun[x.date][k] > t) sunLine = [k ? "Sunset" : "Sunrise", clock(D.sun[x.date][k], x.date)]; }); });
+        var list = [];
+        $("#nDay").textContent = "Day " + (D.days.indexOf(d) + 1) + " of 8 · " + DOW[new Date(iso + "T00:00:00Z").getUTCDay()] + " " + MON[Number(iso.slice(5, 7)) - 1] + " " + Number(iso.slice(8));
+        if (st.mode === "sea") {
+          var to = names[st.leg.k][1], left = st.leg.arr - t;
+          $("#nTitle").textContent = "At sea";
+          $("#nText").textContent = nearby(st);
+          list.push([(to === "San Diego" ? "Home" : SHORT[to] || to), "in " + span(left)]);
+          list.push(["Position", Math.abs(st.lat).toFixed(1) + "° N, " + Math.abs(st.lon).toFixed(1) + "° W"]);
+          list.push(["Speed", "about " + Math.round(st.speed) + " knots"]);
+          trail = st.along / st.leg.nm;
+        } else if (st.mode === "home") {
+          $("#nTitle").textContent = "Home again";
+          $("#nText").textContent = "San Diego. Seven nights and " + nf(st.sailed) + " nautical miles.";
+        } else if (boarding) {
+          var open = byDate[iso].ev[0][0], shut = byDate[iso].ev[1][0];
+          $("#nTitle").textContent = "Boarding day";
+          $("#nText").textContent = t < open ? "Boarding starts around noon. Go at the time on your boarding pass." : t < shut ? "Check-in closes at 3:30 pm. The ship sails at 5." : "The ship sails at 5 pm.";
+          list.push(t < shut ? ["Check-in closes", "in " + span(shut - t)] : ["Sailing", "in " + span(START - t)]);
+        } else {
+          $("#nTitle").textContent = st.place;
+          $("#nText").textContent = nearby(st);
+          list.push(t < P.aboard ? ["All aboard", fmtLocal(P.aboard, st.zone, false)] : ["Sailing", fmtLocal(P.close, st.zone, false)]);
+          list.push(["Time left", t < P.aboard ? span(P.aboard - t) : "Be aboard now"]);
+          trail = Math.max(0, Math.min(1, (t - P.open) / (P.aboard - P.open)));
+        }
+        if (sunLine) list.push(sunLine);
+        stats(list);
+      }
+      var tr = $("#nTrail"); tr.hidden = trail == null; tr.classList.toggle("off", trail == null); if (trail != null) tr.firstChild.style.width = (trail * 100).toFixed(1) + "%";
+      var fx = $("#nFix"), sea = !!(d && d.sea) && t > START; fx.classList.toggle("off", !sea); fx.hidden = !sea; fx.dataset.day = iso;
+
+      var next = before || after ? [] : upNext(t, iso);
+      $("#nNextSec").classList.toggle("off", !next.length);
+      $("#nNext").innerHTML = next.map(function (e) {
+        var other = e.iso !== iso ? DOW[new Date(e.iso + "T00:00:00Z").getUTCDay()] + "<br>" : "";
+        return opener(e.go, "nx" + (e.live ? " live" : ""), "<b>" + other + (e.about ? "~" : "") + clock(e.ms, e.iso) + "</b><span>" + esc(e.text) + "<small>" + (e.plan ? "Your plan · " : "") + (e.live ? "now" : "in " + span(e.ms - t)) + "</small></span>");
+      }).join("");
+      var good = before || after ? "" : goodNow(t, clockOff, iso, st);
+      $("#nGoodSec").classList.toggle("off", !good); $("#nGood").innerHTML = good;
+      $("#prep").classList.toggle("off", t > START);
+
+      /* the week */
+      $$("[data-t]").forEach(function (n) { n.textContent = (n.dataset.x === "0" ? "~" : "") + clock(Number(n.dataset.t), n.dataset.d); });
+      $$(".evs [data-ms]").forEach(function (r) { r.classList.toggle("past", Number(r.dataset.ms) < t); });
+      $$("[data-planfor]").forEach(function (p) {
+        var k = p.dataset.planfor, m = planNow(k, t);
+        p.hidden = false;
+        p.innerHTML = m ? '<a href="#' + k + '-plans">Your plan: ' + esc(m.plan.name) + "</a>" : '<a href="#' + k + '-plans">Pick a plan for the day</a>';
+      });
+      $$(".dayp").forEach(function (b) { b.classList.toggle("today", b.dataset.day === iso); b.classList.toggle("past", b.dataset.day < iso); });
+      var want = d ? iso : t < START ? D.days[0].date : D.days[7].date;
+      if (auto !== want) { auto = want; pick(want); }
+    }
+    window.KDG.today = draw;
+    draw();
+    setInterval(draw, 30000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { draw(); status(); drawPlans(); portClock(); } });
+  })();
+
   /* ---------------- port-day countdowns ---------------- */
   function portClock() {
     var t = now();
@@ -461,5 +630,10 @@
     prog();
   })();
 
-  window.KDG.start = function () { cabins(); show(location.hash || "#" + store.get("view", "trip"), true); };
+  window.KDG.start = function () {
+    cabins();
+    /* back to where you were if that was minutes ago, otherwise to Today */
+    show(location.hash || "#" + (now() - store.get("viewAt", 0) < 18e5 ? store.get("view", "trip") : "trip"), true);
+    window.KDG.today();
+  };
 })();

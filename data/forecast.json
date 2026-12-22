@@ -1,0 +1,508 @@
+{
+ "made": "2026-12-21 17:35 PST",
+ "days": [
+  {
+   "date": "2026-12-26",
+   "place": "San Diego",
+   "hours": [
+    {
+     "h": 12,
+     "temp": 61,
+     "wind": 4,
+     "from": 306,
+     "cloud": 10,
+     "waves": [
+      0,
+      4
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    },
+    {
+     "h": 17,
+     "temp": 62,
+     "wind": 10,
+     "from": 311,
+     "cloud": 0,
+     "waves": [
+      0,
+      4
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    },
+    {
+     "h": 21,
+     "temp": 63,
+     "wind": 16,
+     "from": 343,
+     "cloud": 0,
+     "waves": [
+      6,
+      8
+     ],
+     "period": 15.35,
+     "wavefrom": 294
+    }
+   ],
+   "hi": 64,
+   "lo": 57,
+   "rain": 4,
+   "inches": 0.0,
+   "uv": 4,
+   "cloud": 32,
+   "wind": 9
+  },
+  {
+   "date": "2026-12-27",
+   "place": "Off northern Baja",
+   "hours": [
+    {
+     "h": 9,
+     "temp": 65,
+     "wind": 20,
+     "from": 343,
+     "cloud": 0,
+     "waves": [
+      8,
+      8
+     ],
+     "period": 15.35,
+     "wavefrom": 303
+    },
+    {
+     "h": 13,
+     "temp": 67,
+     "wind": 18,
+     "from": 344,
+     "cloud": 0,
+     "waves": [
+      6,
+      7
+     ],
+     "period": 15.3,
+     "wavefrom": 299
+    },
+    {
+     "h": 17,
+     "temp": 69,
+     "wind": 14,
+     "from": 326,
+     "cloud": 0,
+     "waves": [
+      6,
+      8
+     ],
+     "period": 15.3,
+     "wavefrom": 304
+    },
+    {
+     "h": 21,
+     "temp": 71,
+     "wind": 9,
+     "from": 329,
+     "cloud": 0,
+     "waves": [
+      7,
+      7
+     ],
+     "period": 15.3,
+     "wavefrom": 303
+    }
+   ],
+   "hi": 71,
+   "lo": 65,
+   "cloud": 0,
+   "wind": 20
+  },
+  {
+   "date": "2026-12-28",
+   "place": "Off southern Baja",
+   "hours": [
+    {
+     "h": 8,
+     "temp": 73,
+     "wind": 4,
+     "from": 208,
+     "cloud": 0,
+     "waves": [
+      5,
+      7
+     ],
+     "period": 15.2,
+     "wavefrom": 302
+    },
+    {
+     "h": 12,
+     "temp": 78,
+     "wind": 4,
+     "from": 325,
+     "cloud": 0,
+     "waves": [
+      4,
+      6
+     ],
+     "period": 15.2,
+     "wavefrom": 302
+    },
+    {
+     "h": 16,
+     "temp": 78,
+     "wind": 15,
+     "from": 25,
+     "cloud": 0,
+     "waves": [
+      3,
+      6
+     ],
+     "period": 15.25,
+     "wavefrom": 301
+    },
+    {
+     "h": 21,
+     "temp": 80,
+     "wind": 13,
+     "from": 342,
+     "cloud": 1,
+     "waves": [
+      3,
+      5
+     ],
+     "period": 15.3,
+     "wavefrom": 296
+    }
+   ],
+   "hi": 80,
+   "lo": 73,
+   "cloud": 0,
+   "wind": 15
+  },
+  {
+   "date": "2026-12-29",
+   "place": "Puerto Vallarta",
+   "hours": [
+    {
+     "h": 8,
+     "temp": 74,
+     "wind": 2,
+     "from": 76,
+     "cloud": 12,
+     "waves": [
+      2,
+      3
+     ],
+     "period": 15.9,
+     "wavefrom": 287
+    },
+    {
+     "h": 12,
+     "temp": 81,
+     "wind": 2,
+     "from": 218,
+     "cloud": 1,
+     "waves": [
+      0,
+      0
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    },
+    {
+     "h": 16,
+     "temp": 82,
+     "wind": 5,
+     "from": 218,
+     "cloud": 20,
+     "waves": [
+      0,
+      0
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    },
+    {
+     "h": 20,
+     "temp": 81,
+     "wind": 11,
+     "from": 350,
+     "cloud": 13,
+     "waves": [
+      3,
+      4
+     ],
+     "period": 14.65,
+     "wavefrom": 293
+    }
+   ],
+   "hi": 85,
+   "lo": 68,
+   "rain": 4,
+   "inches": 0.0,
+   "uv": 6,
+   "cloud": 27,
+   "wind": 7
+  },
+  {
+   "date": "2026-12-30",
+   "place": "Mazatlán",
+   "hours": [
+    {
+     "h": 8,
+     "temp": 74,
+     "wind": 8,
+     "from": 337,
+     "cloud": 4,
+     "waves": [
+      2,
+      2
+     ],
+     "period": 4.3,
+     "wavefrom": 296
+    },
+    {
+     "h": 12,
+     "temp": 76,
+     "wind": 9,
+     "from": 322,
+     "cloud": 0,
+     "waves": [
+      2,
+      2
+     ],
+     "period": 6.6,
+     "wavefrom": 294
+    },
+    {
+     "h": 16,
+     "temp": 78,
+     "wind": 15,
+     "from": 312,
+     "cloud": 0,
+     "waves": [
+      2,
+      2
+     ],
+     "period": 12.05,
+     "wavefrom": 291
+    },
+    {
+     "h": 21,
+     "temp": 78,
+     "wind": 16,
+     "from": 325,
+     "cloud": 0,
+     "waves": [
+      3,
+      4
+     ],
+     "period": 8.8,
+     "wavefrom": 317
+    }
+   ],
+   "hi": 82,
+   "lo": 62,
+   "rain": 3,
+   "inches": 0.0,
+   "uv": 5,
+   "cloud": 4,
+   "wind": 9
+  },
+  {
+   "date": "2026-12-31",
+   "place": "Cabo San Lucas",
+   "hours": [
+    {
+     "h": 8,
+     "temp": 72,
+     "wind": 2,
+     "from": 87,
+     "cloud": 0,
+     "waves": [
+      5,
+      9
+     ],
+     "period": 16.1,
+     "wavefrom": 301
+    },
+    {
+     "h": 12,
+     "temp": 75,
+     "wind": 6,
+     "from": 201,
+     "cloud": 3,
+     "waves": [
+      5,
+      9
+     ],
+     "period": 15.75,
+     "wavefrom": 300
+    },
+    {
+     "h": 17,
+     "temp": 76,
+     "wind": 16,
+     "from": 287,
+     "cloud": 0,
+     "waves": [
+      5,
+      9
+     ],
+     "period": 14.85,
+     "wavefrom": 297
+    },
+    {
+     "h": 22,
+     "temp": 74,
+     "wind": 6,
+     "from": 306,
+     "cloud": 0,
+     "waves": [
+      6,
+      7
+     ],
+     "period": 13.8,
+     "wavefrom": 300
+    }
+   ],
+   "hi": 81,
+   "lo": 65,
+   "rain": 0,
+   "inches": 0.0,
+   "uv": 6,
+   "cloud": 2,
+   "wind": 10
+  },
+  {
+   "date": "2027-01-01",
+   "place": "Off northern Baja",
+   "hours": [
+    {
+     "h": 9,
+     "temp": 71,
+     "wind": 8,
+     "from": 342,
+     "cloud": 0,
+     "waves": [
+      7,
+      8
+     ],
+     "period": 13.6,
+     "wavefrom": 302
+    },
+    {
+     "h": 13,
+     "temp": 69,
+     "wind": 13,
+     "from": 334,
+     "cloud": 0,
+     "waves": [
+      7,
+      10
+     ],
+     "period": 13.95,
+     "wavefrom": 308
+    },
+    {
+     "h": 17,
+     "temp": 68,
+     "wind": 20,
+     "from": 327,
+     "cloud": 2,
+     "waves": [
+      9,
+      12
+     ],
+     "period": 16.55,
+     "wavefrom": 310
+    },
+    {
+     "h": 21,
+     "temp": 67,
+     "wind": 24,
+     "from": 325,
+     "cloud": 26,
+     "waves": [
+      9,
+      13
+     ],
+     "period": 16.25,
+     "wavefrom": 303
+    }
+   ],
+   "hi": 71,
+   "lo": 67,
+   "cloud": 7,
+   "wind": 24
+  },
+  {
+   "date": "2027-01-02",
+   "place": "San Diego",
+   "hours": [
+    {
+     "h": 9,
+     "temp": 62,
+     "wind": 13,
+     "from": 323,
+     "cloud": 48,
+     "waves": [
+      0,
+      10
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    },
+    {
+     "h": 12,
+     "temp": 63,
+     "wind": 14,
+     "from": 312,
+     "cloud": 92,
+     "waves": [
+      0,
+      10
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    },
+    {
+     "h": 16,
+     "temp": 64,
+     "wind": 12,
+     "from": 308,
+     "cloud": 42,
+     "waves": [
+      0,
+      11
+     ],
+     "period": 0.0,
+     "wavefrom": 0
+    }
+   ],
+   "hi": 65,
+   "lo": 60,
+   "rain": 16,
+   "inches": 0.071,
+   "uv": 3,
+   "cloud": 44,
+   "wind": 13
+  }
+ ],
+ "water": {
+  "La Jolla": {
+   "f": 70,
+   "date": "2026-12-20"
+  },
+  "Puerto Vallarta": {
+   "f": 84,
+   "date": "2026-12-20"
+  },
+  "Mazatlán": {
+   "f": 81,
+   "date": "2026-12-20"
+  },
+  "Cabo": {
+   "f": 82,
+   "date": "2026-12-20"
+  }
+ }
+}
