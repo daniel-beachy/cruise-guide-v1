@@ -15,7 +15,10 @@ personal goes in the source: cabin numbers are typed in on each phone and saved 
 
 | What | Where |
 | --- | --- |
-| Trip days, weather, ship specs and facts, deck plan, Holland America facts, cabin-card labels, site URL | `src/content_trip.py` |
+| Trip days, weather, ship specs and facts, Holland America facts, cabin-card labels, site URL | `src/content_trip.py` |
+| Ship map: hulls, rooms, corridors, stairs, elevators of every deck, drawn for this guide (units of 0.4 m, bow at the top) | `src/ship_plan.py`, cabins in `data/ship-cabins.json` |
+| Ship map: what each place is, hours, prices, search answers, quick picks | `src/content_ship.py` |
+| Ship map: data for the page; the map itself (canvas, search, directions, 3D view) | `src/ship_build.py`, `src/ship.js` |
 | Ports (overview, stats, facts, history, getting around, snorkeling, food, phrases, safety), Zoo, Mexico briefing incl. advisory | `src/content_ports.py` |
 | Port-day "vibes" (loose plans), San Diego embark/disembark, night-sky targets and tips | `src/content_vibes.py` |
 | Wildlife, base trivia, packing list, downloads, small games | `src/content_play.py` |
@@ -36,11 +39,15 @@ python3 src/build.py                # writes docs/ (the Pages site) and dist/ (s
 `docs/sw.js` gets a cache name derived from the page's hash, so phones pick up a new version the
 next time they open the guide online.
 
+The official deck-plan PDFs live in `TMP_PDFs/` (gitignored). They are Holland America's: check the drawing
+against them, but never commit them or copy their artwork. `ship_build.py` prints one expected warning:
+Deck A's midship tender platform is reached only by the midship elevators.
+
 ## Checks before pushing
 
 ```bash
 pip install playwright              # if not present; uses an installed Chromium
-CHROME_PATH=/path/to/chrome python3 scripts/functest.py        # slider, power lab, ticks, trivia, offline reload
+CHROME_PATH=/path/to/chrome python3 scripts/functest.py        # slider, power lab, ticks, ship map and directions, trivia, offline reload; PORT=8792 if 8765 is taken
 CHROME_PATH=/path/to/chrome python3 scripts/shoot.py "trip" "ports-mz" "play@#quiz"  # phone-width screenshots, light + dark
 ```
 

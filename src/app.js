@@ -20,6 +20,8 @@
   function nf(n, d) { return Number(n).toLocaleString("en-US", { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
   function dur(ms) { var m = Math.max(0, Math.round(ms / 6e4)), h = Math.floor(m / 60); return (h ? h + " h " : "") + (m % 60) + " m"; }
 
+  window.KDG = { D: D, store: store, reduce: reduce, now: now };
+
   /* ---------------- routing ---------------- */
   var VIEWS = ["trip", "ship", "ports", "play", "pack"];
   function show(hash, keepScroll) {
@@ -190,20 +192,6 @@
     });
   })();
 
-  /* ---------------- deck explorer ---------------- */
-  (function () {
-    var bands = $$("#deckSvg .band");
-    if (!bands.length) return;
-    function select(n, scroll) {
-      $$("#deckSvg [data-deck]").forEach(function (b) { b.classList.toggle("on", b.dataset.deck === String(n)); });
-      $$("details.deck").forEach(function (d) { var on = d.dataset.deck === String(n); d.classList.toggle("on", on); if (on) d.open = true; });
-      if (scroll) { var d = document.getElementById("deck" + n); if (d) d.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); }
-    }
-    bands.forEach(function (b) { b.addEventListener("click", function () { select(b.dataset.deck, true); }); });
-    $$("details.deck").forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) select(d.dataset.deck, false); }); });
-    select(12, false);
-  })();
-
   /* ---------------- power lab ---------------- */
   (function () {
     var sp = $("#spd");
@@ -304,43 +292,23 @@
   portClock();
   setInterval(portClock, 30000);
 
-  /* ---------------- cabins ---------------- */
-  (function () {
-    var nums = $$(".cabnum");
-    if (!nums.length) return;
+  /* ---------------- cabins (typed here, kept on this phone) ---------------- */
+  function cabins() {
+    var nums = $$(".cabnum"), map = window.KDG.map;
+    if (!nums.length || !map) return;
     var saved = store.get("cabins", []);
-    function deckOf(v) { var n = parseInt(v, 10); return n >= 1000 && n < 13000 ? Math.floor(n / 1000) : null; }
     function render() {
-      var data = [];
+      store.set("cabins", nums.map(function (inp, i) { return [$("#cabWho" + i).value.trim(), inp.value.trim()]; }));
       nums.forEach(function (inp, i) {
-        var who = $("#cabWho" + i).value.trim(), num = inp.value.trim(), d = deckOf(num);
-        $("#cabDeck" + i).textContent = d ? "Deck " + d : "";
-        data.push([who, num]);
+        var o = map.cabin(parseInt(inp.value, 10)), out = $("#cabInfo" + i), n = inp.value.trim();
+        out.hidden = !n; out.innerHTML = "";
+        if (!n) return;
+        if (!o) { out.textContent = n.length < 4 ? "" : "No cabin " + n + " on this ship's plan. Check the number."; return; }
+        var nb = map.near(o), b = document.createElement("button");
+        out.appendChild(document.createTextNode(map.where(o) + ". " + map.type(o) + ". Nearest elevators: " + map.banks[nb.k].name + ", " + map.meters(nb.m) + ". "));
+        b.type = "button"; b.className = "linkbtn"; b.dataset.map = String(o.n); b.textContent = "Show on the map"; out.appendChild(b);
       });
-      store.set("cabins", data);
-      $$("[data-deckcab]").forEach(function (p) {
-        var list = data.filter(function (x) { return deckOf(x[1]) === Number(p.dataset.deckcab); });
-        p.hidden = !list.length;
-        p.textContent = list.map(function (x) { return "Cabin " + x[1] + ": " + x[0]; }).join(" · ");
-      });
-      var g = $("#cabDots");
-      if (g) {
-        var cy = JSON.parse(g.dataset.cy);
-        g.innerHTML = "";
-        data.forEach(function (x, i) {
-          var d = deckOf(x[1]);
-          if (!d) return;
-          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          c.setAttribute("class", "cabdot cab" + i);
-          c.setAttribute("cx", 190 + 15 * i);
-          c.setAttribute("cy", cy[d]);
-          c.setAttribute("r", 5);
-          var t = document.createElementNS("http://www.w3.org/2000/svg", "title");
-          t.textContent = (x[0] || "Cabin") + " · " + x[1];
-          c.appendChild(t);
-          g.appendChild(c);
-        });
-      }
+      map.redraw();
     }
     nums.forEach(function (inp, i) {
       var w = $("#cabWho" + i);
@@ -348,7 +316,7 @@
       inp.addEventListener("input", render); w.addEventListener("input", render);
     });
     render();
-  })();
+  }
 
   /* ---------------- trivia ---------------- */
   (function () {
@@ -434,5 +402,5 @@
     prog();
   })();
 
-  show(location.hash || "#" + store.get("view", "trip"), true);
+  window.KDG.start = function () { cabins(); show(location.hash || "#" + store.get("view", "trip"), true); };
 })();

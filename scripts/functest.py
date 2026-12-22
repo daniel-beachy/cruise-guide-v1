@@ -1,9 +1,10 @@
 import os
+PORT = os.environ.get("PORT", "8765")
 import asyncio, subprocess, time
 from playwright.async_api import async_playwright
 
 async def main():
-    srv = subprocess.Popen(["python3", "-m", "http.server", "8765", "--bind", "127.0.0.1"], cwd=str(__import__("pathlib").Path(__file__).resolve().parent.parent / "docs"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    srv = subprocess.Popen(["python3", "-m", "http.server", PORT, "--bind", "127.0.0.1"], cwd=str(__import__("pathlib").Path(__file__).resolve().parent.parent / "docs"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     try:
         async with async_playwright() as p:
@@ -12,7 +13,7 @@ async def main():
             page = await ctx.new_page()
             errs = []
             page.on("pageerror", lambda e: errs.append(str(e)))
-            await page.goto("http://localhost:8765/")
+            await page.goto(f"http://localhost:{PORT}/")
             await page.wait_for_timeout(1500)
             # slider at Dec 28 1:48 pm MST = 20:48Z -> minutes from Dec 27 01:00Z
             for label, iso in (("Land's End southbound", "2026-12-28T20:48:00Z"), ("Tropic south", "2026-12-28T16:48:00Z"), ("In PV", "2026-12-29T18:00:00Z"), ("Ojo Jan1", "2027-01-01T18:26:00Z"), ("NYE midnight", "2027-01-01T07:00:00Z")):
@@ -31,6 +32,25 @@ async def main():
             await page.check("#pk2-0")
             await page.reload(); await page.wait_for_timeout(800)
             print('pack after reload:', await page.text_content('#packCount'))
+            # ship map: every place and cabin can be reached, search, taps, back button
+            await page.evaluate("location.hash='#ship'")
+            await page.wait_for_timeout(600)
+            print('ship routes:', await page.evaluate("""() => { const m = KDG.map, bad = []; let n = 0, worst = 0;
+                const from = [m.cabin(6131), m.find('dining2'), m.find('crow')], all = m.spots.concat(Object.values(m.cabins));
+                for (const a of from) for (const b of all) for (const s of [false, true]) { n++; const r = m.route(a, b, s); if (!r || !r.legs.length || !(r.min >= 1)) bad.push([a.n || a.id, b.n || b.id, s]); else worst = Math.max(worst, r.min); }
+                return n + ' tried, failed ' + JSON.stringify(bad.slice(0, 5)) + ', longest ' + worst + ' min'; }"""))
+            await page.click('[data-map="deck-9"]')
+            await page.wait_for_timeout(500)
+            for q in ("coffee", "quiet", "gym", "laundry", "pizza", "7101", "9999", "zzz", "doctor", "sunset", "bathroom", "movie", "ice cream", "smoking"):
+                await page.fill('#mapQ', q)
+                print('  search', q, '->', await page.evaluate("[...document.querySelectorAll('#mapResults .maprow b, #mapResults .mapans h3, #mapResults .mapans b, #mapResults .maplist > p')].slice(0,4).map(e=>e.textContent).join(', ')"))
+            await page.fill('#mapQ', 'pizza'); await page.keyboard.press('Enter'); await page.wait_for_timeout(700)
+            print('  opened:', await page.text_content('#mapSheet h3'))
+            await page.mouse.click(60, 400); await page.wait_for_timeout(500)
+            await page.go_back(); await page.wait_for_timeout(300)
+            print('  back closes the map:', await page.evaluate("document.getElementById('shipmap').hidden + ' ' + location.hash"))
+            await page.fill('#cabNum0', '6131')
+            print('  cabin:', await page.text_content('#cabInfo0'))
             # quiz click
             await page.evaluate("location.hash='#play'")
             await page.click("#qOpts .opt >> nth=0")

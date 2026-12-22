@@ -208,46 +208,6 @@ def mz_svg():
 </svg>"""
 
 
-# ---------------------------------------------------------------- deck profile
-# Outline and deck bands traced from Holland America's deck plan (scripts/profile.py).
-PROFILE = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "ship-profile.json")))
-
-
-def deck_svg(decks):
-    P = PROFILE
-    W, X0 = 400, 26
-    k = (W - X0 - 6) / P["w"]
-    top, bot = P["decks"]["12"]["y0"], P["decks"]["1"]["y1"]
-    # Decks are about 3 px tall at true scale, too thin to tap, so the deck zone is
-    # stretched more than the funnel above it and the hull below it.
-    s_out, s_deck = 1.5 * k, 13.0 * 12 / (bot - top)
-    Y0 = 6
-    def Y(y):
-        if y <= top:
-            return Y0 + y * s_out
-        if y <= bot:
-            return Y0 + top * s_out + (y - top) * s_deck
-        return Y0 + top * s_out + (bot - top) * s_deck + (y - bot) * s_out
-    def path(d):
-        return re.sub(r"(-?[\d.]+),(-?[\d.]+)", lambda m: f"{X0 + float(m[1]) * k:.1f},{Y(float(m[2])):.1f}", d)
-    H = Y(P["h"]) + 18
-    o = [f'<svg class="deck-svg" id="deckSvg" viewBox="0 0 {W} {H:.0f}" role="img" aria-label="Side profile of Koningsdam, bow to the right, with decks 1 to 12 stacked. Tap a deck to see what is on it.">']
-    o.append(f'<path class="sil" d="{path(P["outline"])}"/>')
-    cy = {}
-    for d in decks:
-        n = d["n"]
-        b = P["decks"][str(n)]
-        y0, y1 = Y(b["y0"]), Y(b["y1"])
-        cy[n] = round((y0 + y1) / 2, 1)
-        o.append(f'<path class="dk" data-deck="{n}" d="{path(b["d"])}"/>')
-        o.append(f'<rect class="band" data-deck="{n}" x="{X0 - 4}" y="{y0:.1f}" width="{W - X0}" height="{y1 - y0:.1f}"><title>Deck {n}</title></rect>')
-        o.append(f'<text class="dl" x="19" y="{cy[n] + 3.5:.1f}" text-anchor="end">{n}</text>')
-    for x, lab in ((0.12, "AFT"), (0.5, "MID"), (0.82, "FWD")):
-        o.append(f'<text class="ax" x="{X0 + x * P["w"] * k:.0f}" y="{H - 4:.0f}" text-anchor="middle">{lab}</text>')
-    o.append(f'<text class="ax" x="{W - 4}" y="{H - 4:.0f}" text-anchor="end">BOW →</text>')
-    o.append(f"<g id=\"cabDots\" data-cy='{json.dumps(cy)}'></g>")
-    o.append("</svg>")
-    return "".join(o)
 
 
 # ---------------------------------------------------------------- power plant

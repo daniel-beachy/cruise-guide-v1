@@ -7,7 +7,7 @@ from html import escape as esc
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from content_trip import TRIP, CALLS, LEG_NAMES, POIS, WEATHER, DAYS, SHIP_SPECS, SHIP_FACTS, DECKS, ELSEWHERE, HAL_FACTS, CABINS, SITE_URL
+from content_trip import TRIP, CALLS, LEG_NAMES, POIS, WEATHER, DAYS, SHIP_SPECS, SHIP_FACTS, HAL_FACTS, CABINS, SITE_URL
 from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK, SKY_TARGETS, SKY_TIPS, SKY_APPS
 from content_trivia import MORE as TRIVIA_MORE
 from content_cards import CARDS
@@ -15,6 +15,7 @@ import sky as SKY
 from content_ports import PORTS, ZOO, MEXICO
 from content_play import WILDLIFE, QUIZ, PACKING, DOWNLOADS, GAMES
 import build_svg as S
+import ship_build as SHIP
 
 M = json.load(open(os.path.join(ROOT, "data", "build-maps.json")))
 QUIZ = list(QUIZ) + list(TRIVIA_MORE)
@@ -294,43 +295,55 @@ def view_trip():
 </section>'''
 
 
-def cabin_deck(num):
-    try:
-        n = int(str(num).strip())
-    except (TypeError, ValueError):
-        return None
-    return n // 1000 if 1000 <= n < 13000 else None
+SHIP_DATA = SHIP.data()
 
 
 def cabins_card():
     rows = ""
     for i, c in enumerate(CABINS):
-        rows += (f'<div class="cabrow"><input id="cabWho{i}" class="cabwho" type="text" value="{h(c["who"])}" maxlength="24" aria-label="Who">'
+        rows += (f'<div class="cabrow"><i class="cabdot cab{i}"></i><input id="cabWho{i}" class="cabwho" type="text" value="{h(c["who"])}" maxlength="24" aria-label="Who">'
                  f'<input id="cabNum{i}" class="cabnum" type="text" inputmode="numeric" placeholder="Cabin #" maxlength="5" aria-label="Cabin number for {h(c["who"])}">'
-                 f'<span class="cabdeck"><i class="cabdot cab{i}"></i><span id="cabDeck{i}"></span></span></div>')
-    return (f'<div class="card"><div class="cabins">{rows}</div><p class="note">Type each cabin number once; it\'s saved on this phone, even after you close the app. '
-            f'Cabin numbers start with the deck number (6123 is on deck 6), and each cabin gets its colored dot on the deck profile below. The dots show the deck only, not where on the deck the cabin is.</p></div>')
+                 f'<p class="cabinfo" id="cabInfo{i}" hidden></p></div>')
+    return (f'<div class="card"><div class="cabins">{rows}</div><p class="note">Type a cabin number once you have it. It stays on this phone only. '
+            f'You\'ll see where the cabin is, the nearest elevators, and what is above and below it.</p></div>')
+
+
+def ship_map():
+    """The full-screen map. It stays hidden until something with data-map is tapped."""
+    decks = "".join(f'<button type="button" data-deck="{d["n"]}" aria-label="Deck {d["n"]}, {h(d["name"])}">{d["n"]}</button>' for d in reversed(SHIP_DATA["decks"]))
+    x = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+    return (f'<div id="shipmap" role="dialog" aria-modal="true" aria-label="Ship map" hidden><div class="maptop"><button type="button" id="mapClose" class="mapicon" aria-label="Close the map">{x}</button>'
+            '<form role="search"><input id="mapQ" type="search" placeholder="Find coffee, a cabin…" aria-label="Search the ship" autocomplete="off" autocorrect="off" enterkeyhint="search">'
+            '<button type="button" id="mapClear" hidden>Cancel</button></form><button type="button" id="mapMode" class="btn">Whole ship</button></div>'
+            '<div class="mapbody"><canvas id="mapCv" role="img" aria-label="Deck plan. Everything on it is also in the list below and in search."></canvas>'
+            f'<div id="mapDecks" role="group" aria-label="Decks">{decks}</div><div id="mapResults" hidden></div>'
+            '<div id="mapSheet" class="mapsheet peek"><button type="button" id="mapGrip" aria-label="Show more or less"><i></i></button><div id="mapSheetBody" aria-live="polite"></div></div></div></div>')
 
 
 def view_ship():
     plate = '<dl class="plate">' + "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in SHIP_SPECS) + "</dl>"
-    head = f'''<div class="hero"><span class="coords">IMO 9692557 · CALL SIGN PBGJ · PORT OF REGISTRY ROTTERDAM</span><h1>ms Koningsdam</h1><p class="lede">The first of Holland America's Pinnacle class, built in Venice in 2016 and christened by Queen Máxima.</p>{plate}</div>'''
-
-    decklist = '<div class="decklist" id="deckList">'
-    for d in DECKS:
-        name = f'Deck {d["n"]}'
-        sections = ""
-        for sname, vs in d["venues"].items():
-            sections += f'<div class="sect"><span>{h(sname) if sname else "·"}</span><span>{h(", ".join(vs))}</span></div>'
-        tip = f'<p class="note">{h(d["tip"])}</p>' if d["tip"] else ""
-        tip += f'<p class="ourcab" data-deckcab="{d["n"]}" hidden></p>'
-        summary_v = ", ".join(v for vs in d["venues"].values() for v in vs)
-        if len(summary_v) > 36:
-            summary_v = summary_v[:36].rsplit(",", 1)[0] + "…"
-        dname = f'<span>{h(d["name"])}</span>' if d["name"] else ""
-        decklist += f'<details class="deck" id="deck{d["n"]}" data-deck="{d["n"]}"><summary><b>{name}</b><span class="dk">{dname}<em>{h(summary_v)}</em></span></summary><div class="body">{sections}{tip}</div></details>'
-    decklist += "</div>"
-    deck = f'''<figure class="card"><div class="svgbox">{S.deck_svg(DECKS)}</div><figcaption>Outline traced from Holland America's deck plan, with heights stretched so each deck is easy to tap. Venue positions (fore, mid, aft) follow Holland America's deck pages. Also aboard: {h(", ".join(ELSEWHERE))}; check the deck plan in the Navigator app for exact spots.</figcaption></figure>{decklist}'''
+    head = '<div class="hero"><span class="coords">13 DECKS · 1,349 CABINS ON THE PLAN</span><h1>Find your way around</h1><p class="lede">Every deck of ms Koningsdam, drawn to scale. Search for a place or a cabin and get walking directions, with no signal needed.</p></div>'
+    wants = "".join(f'<button type="button" class="pill" data-map="want-{i}">{h(w[0])}</button>' for i, w in enumerate(SHIP_DATA["wants"])) + '<button type="button" class="pill" data-map="want-wc">Restrooms</button>'
+    finder = f'''<div class="card shipfind jsonly"><button type="button" class="shipcard" data-map="ship" aria-label="Open the whole ship"><canvas id="shipCard" role="img" aria-label="The ship's 13 decks pulled apart, colored by what is on them"></canvas></button>
+<form id="shipFind" role="search"><input name="q" type="search" placeholder="Coffee, quiet, pizza, 6131…" aria-label="Search the ship" autocomplete="off"><button class="btn primary" type="submit">Find</button></form>
+<div class="chips">{wants}</div><div class="btnrow"><button type="button" class="btn" data-map="deck-9">Open the deck plans</button></div></div>'''
+    by_id = SHIP_DATA["venues"]
+    guide = ""
+    for d in reversed(SHIP_DATA["decks"]):
+        seen, rows = set(), ""
+        for z in d["z"]:
+            if z[0] == "wc" or z[0] in seen:
+                continue
+            seen.add(z[0])
+            v = by_id[z[0]]
+            when = f'<small>{h(" ".join(x for x in (v.get("when"), v.get("cost")) if x))}</small>' if v.get("when") or v.get("cost") else ""
+            rows += f'<div><dt><a href="#ship" data-map="{z[0]}">{h(v["name"])}</a></dt><dd>{h(v["what"])}{when}</dd></div>'
+        n = len(seen)
+        sub = (f'{n} place{"s" if n != 1 else ""}' if n else "") + (" · " if n and d["cab"] else "") + (f'{len(d["cab"])} cabins' if d["cab"] else "")
+        guide += (f'<details class="deck"><summary><b>{d["n"]}</b><span class="dk"><span>{h(d["name"])}</span><em>{sub}</em></span>{CHEV}</summary><div class="body"><p>{h(SHIP_DATA["tips"][d["n"]])}</p>'
+                  + (f'<dl class="dl">{rows}</dl>' if rows else "") + f'<div class="btnrow jsonly"><button type="button" class="btn" data-map="deck-{d["n"]}">Open this deck</button></div></div></details>')
+    deck = f'<div class="decklist">{guide}</div><p class="note">Drawn for this guide from Holland America\'s deck plan for sailings after March 29, 2026. Prices come from menus and passenger reports up to December 2026, and can change. Distances and walking times are estimates.</p>'
+    nameplate = f'<div class="card"><p class="small muted" style="margin-bottom:10px">The first of Holland America\'s Pinnacle class, built in Venice in 2016 and christened by Queen Máxima. IMO 9692557, call sign PBGJ, registered in Rotterdam.</p>{plate}</div>'
 
     power = f'''<div class="card" style="display:grid;gap:12px"><div class="svgbox">{S.power_svg()}</div>
 <div class="jsonly"><div class="speedbig"><b id="spdOut">18.0</b><span>knots</span></div><div class="slider"><label class="eyebrow" for="spd">Ship speed</label><input type="range" id="spd" min="0" max="22.2" step="0.1" value="18"><div class="ticks-row"><span>In port</span><span>11</span><span>18 service</span><span>22.2 max</span></div></div>
@@ -343,8 +356,10 @@ def view_ship():
     wifi = '<div class="card" style="display:grid;gap:10px"><h3>Phones at sea</h3><ul class="ticks small"><li>Keep phones in airplane mode at sea. The ship\'s maritime cell network roams at high rates, even for texts.</li><li>The Navigator app runs on the ship\'s network without a paid Wi-Fi plan: daily program, deck plans and your account.</li><li>GPS still works in airplane mode, so offline maps and Sky Guide know where you are.</li><li>In port, check whether your phone plan includes Mexico, or set up a Mexico eSIM before you go.</li></ul></div>'
 
     return f'''<section class="view" id="ship" aria-label="Ship">{head}
-{sec("Our group", "Cabins", cabins_card())}
-{sec("Deck explorer", "Twelve decks, bow to stern", deck, "Tap a deck on the profile, or open one below.")}
+{finder}
+{sec("Cabins", "Where your cabin is", cabins_card())}
+{sec("Deck by deck", "What's on each deck", deck, "Tap a name to see it on the map.")}
+{sec("The ship", "Koningsdam in numbers", nameplate)}
 {sec("Power lab", "How a diesel-electric ship moves", power, "Four generators make electricity. Everything else, including the propellers, is an electrical load. Drag the speed and watch the plant respond.")}
 {sec("Scale", "How big is 300 meters?", size)}
 {sec("The ship", f"{len(SHIP_FACTS)} facts about Koningsdam", facts_list(SHIP_FACTS))}
@@ -497,7 +512,7 @@ DATA = {
     "legs": legs_out, "legOrder": ["sd_pv", "pv_mz", "mz_cb", "cb_sd"], "pois": poi_events, "tropic": tropic,
     "calls": CALLS, "start": "2026-12-27T01:00:00Z", "end": "2027-01-02T15:00:00Z",
     "quiz": [{"c": c, "q": q, "o": o, "a": a, "x": x} for c, q, o, a, x in QUIZ],
-    "facts": facts_pool, "decks": [d["n"] for d in DECKS],
+    "facts": facts_pool, "ship": SHIP_DATA,
     "dep": "2026-12-27T01:00:00Z",
 }
 
@@ -519,7 +534,8 @@ def body_html(pwa=False):
     tabs = [("trip", "Trip"), ("ship", "Ship"), ("ports", "Ports"), ("play", "Play"), ("pack", "Pack")]
     tabbar = '<nav class="tabbar" aria-label="Sections"><div class="wrap">' + "".join(f'<a href="#{k}" data-tab="{k}">{icon(k)}<span>{n}</span></a>' for k, n in tabs) + "</div></nav>"
     top = '<header class="topbar"><div class="wrap"><div class="brand"><b>Koningsdam</b><span>Dec 26 – Jan 2</span></div><span class="status" id="status">7 nights · 3 ports</span></div></header>'
-    main = '<main class="wrap">' + view_trip() + view_ship() + view_ports() + view_play() + view_pack() + "</main>"
+    main = '<main class="wrap">' + view_trip() + view_ship() + view_ports() + view_play() + view_pack() + "</main>" + ship_map()
+    js += "\n" + open(os.path.join(HERE, "ship.js")).read() + "\nwindow.KDG.start();"
     data = json.dumps(DATA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sw = "<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>" if pwa else ""
     return f'''<title>Koningsdam Voyage Guide</title>
