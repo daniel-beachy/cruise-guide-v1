@@ -306,17 +306,17 @@ def night_sky():
             d1 = min(r["moonrise"], r["dawn"])
             o.append(f'<rect class="s-dark" x="{x(r["dusk"]):.1f}" y="{y - 1}" width="{x(d1) - x(r["dusk"]):.1f}" height="{bh + 2}" rx="3"/>')
             wpx = x(d1) - x(r["dusk"])
-            lab = f'{r["dark"]:.1f} h dark' if wpx > 84 else f'{r["dark"]:.1f} h'
+            lab = f'{r["dark"]:.1f} h dark' if wpx > 84 else f'{r["dark"]:.1f}h'
             o.append(f'<text class="v s-lab" x="{(x(r["dusk"]) + x(d1)) / 2 - (6 if wpx < 84 else 3):.1f}" y="{y + 12.5}" text-anchor="middle">{lab}</text>')
         # moon icon at moonrise
         mx = x(r["moonrise"])
         k = r["illum"] / 100.0
         o.append(f'<g transform="translate({mx:.1f},{y + bh / 2})"><circle r="6" class="s-moondisc"/><path d="M0,-6 A6,6 0 0 1 0,6 A{abs(6 * (1 - 2 * k)):.2f},6 0 0 {1 if k < .5 else 0} 0,-6 Z" class="s-moonshade"/></g>')
         right = mx + 168 > W - R
-        o.append(f'<text class="a" x="{(mx - 9) if right else (mx + 9):.1f}" y="{y + bh + 9}" text-anchor="{"end" if right else "start"}">moonrise {SKY.clock(r["moonrise"])} · {r["illum"]}% lit</text>')
+        o.append(f'<text class="a" x="{(W - R) if right else (mx + 9):.1f}" y="{y + bh + 9}" text-anchor="{"end" if right else "start"}">rises {SKY.clock(r["moonrise"])} · {r["illum"]}% lit</text>')
     o.append(f'<g transform="translate({L},10)" class="legend"><rect class="s-night" width="12" height="9" rx="2"/><text x="16" y="8">Dark sky</text><rect class="s-moon" x="72" width="12" height="9" rx="2"/><text x="88" y="8">Moon up</text><rect class="s-twi" x="142" width="12" height="9" rx="2"/><text x="158" y="8">Twilight</text><rect class="s-day" x="212" width="12" height="9" rx="2" style="stroke:var(--rule)"/><text x="228" y="8">Day</text></g>')
     o.append("</svg>")
-    chart = f'<figure class="card"><div class="svgbox">{"".join(o)}</div><figcaption>Ship time at approximate positions along the route. "Dark" means after astronomical twilight and before moonrise: the best window for the Milky Way and faint stars. Last quarter moon is Dec 30.</figcaption></figure>'
+    chart = f'<figure class="card"><div class="svgbox">{"".join(o)}</div><figcaption>Ship time at approximate positions along the route. "Dark" means after astronomical twilight and before moonrise: the best window for the Milky Way and faint stars. The line under each bar says when the moon rises and how much of it is lit. Last quarter moon is Dec 30.</figcaption></figure>'
     targets = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">What to look for</h3><dl class="dl">' + "".join(f"<div><dt>{h(n)} <span class=\"when\">{h(w)}</span></dt><dd>{h(d)}</dd></div>" for n, w, d in SKY_TARGETS) + "</dl></div>"
     tips = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">How to stargaze from the ship</h3><ul class="ticks">' + "".join(f"<li>{h(t)}</li>" for t in SKY_TIPS) + "</ul></div>"
     apps = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">Apps</h3>' + kv_list("dl", SKY_APPS) + "</div>"
@@ -409,6 +409,8 @@ def football_on(iso):
     return sorted(out)
 
 
+CATS = {"PV": "Vallarta", "MZT": "Mazatlán", "CSL": "Cabo"}
+
 def day_panels():
     pills = panels = ""
     for n, d in enumerate(DAYS, 1):
@@ -418,12 +420,13 @@ def day_panels():
         ev = ""
         for t, exact, text, go in d["events"]:
             ms = ship_time(iso, t, d["utc"])
-            ev += f'<div data-ms="{ms}"><dt data-t="{ms}" data-d="{iso}" data-x="{exact}">{"" if exact else "~"}{clock(ms, d["utc"])}</dt><dd>{h(text)}</dd>{go_btn(go, text.split(".")[0])}</div>'
+            stamp = "" if exact == 2 else f' data-t="{ms}" data-d="{iso}" data-x="{exact}"'
+            ev += f'<div data-ms="{ms}"><dt{stamp}>{"" if exact == 1 else "~"}{clock(ms, d["utc"])}</dt><dd>{h(text)}</dd>{go_btn(go, text.split(".")[0])}</div>'
         fx = "".join(f"<div><dt>{a}</dt><dd>{h(b)}</dd></div>" for a, b in forecast_bits(d))
         games = football_on(iso)
         ball = ""
         if games:
-            ball = '<div class="dayball"><h4>Football</h4>' + "".join(f'<p class="{"cfp" if big else ""}"><b data-t="{ms}" data-d="{iso}">{t}</b><span>{h(w)}<small>{h(tv)}</small></span></p>' for ms, t, w, tv, big in games) + '<a class="small" href="#on-football">All the games</a></div>'
+            ball = '<div class="dayball"><h4>Football</h4>' + "".join(f'<p class="{"cfp" if big else ""}"><b data-t="{ms}" data-d="{iso}">{t}</b><span>{h(w)}<small>{h(tv)}</small></span></p>' for ms, t, w, tv, big in games) + '<a class="small tapl" href="#on-football">All the games</a></div>'
         mine = f'<p class="dayplan jsonly" data-planfor="{port}" hidden></p>' if port in IDEA.PLANS else ""
         more = f'<a class="btn" href="#{port}-{"plans" if port in IDEA.PLANS else "sail" if n == 1 else "home"}">Open {h(PORTS[port]["name"])}</a>' if port else '<a class="btn" href="#ship-life">Ideas for a sea day</a>'
         panels += (f'<article class="card dayc" id="day-{iso}" data-day="{iso}"{pc}><header><span class="eyebrow">Day {n} · {dow(iso)} {md(iso)}</span><h3>{h(d["title"])}</h3><p>{h(d["sub"])}</p></header>'
@@ -461,11 +464,11 @@ def view_trip():
 <div class="nowbody"><div class="nowtime jsonly"><b id="nClock"></b><span id="nDay"></span></div>
 <h1 id="nTitle">Mexican Riviera Holiday</h1><p id="nText">Seven nights on ms Koningsdam, Dec 26 to Jan 2: down the Baja coast, three Mexican ports, and New Year's Eve at sea.</p>
 <div class="trail jsonly" id="nTrail" aria-hidden="true"><i></i></div><dl class="nowstats jsonly" id="nStats"></dl>
-<p class="clockfix jsonly" id="nFix" hidden><span>Clock on board different?</span><button type="button" class="btn" data-clk="-1">1 h earlier</button><button type="button" class="btn" data-clk="1">1 h later</button></p></div></div>
+<p class="clockfix jsonly" id="nFix" hidden><span id="nFixT">Clock on board different?</span><button type="button" class="btn" data-clk="-1">1 h earlier</button><button type="button" class="btn" data-clk="1">1 h later</button><button type="button" class="btn" data-clk="0" hidden>Reset</button></p></div></div>
 <section class="sec jsonly" id="nNextSec"><header><h2>Up next</h2></header><div class="card nextl" id="nNext"></div></section>
 <section class="sec jsonly" id="nGoodSec"><header><h2>Good right now</h2></header><div class="goodg" id="nGood"></div></section>'''
 
-    legs = '<div class="legs card"><div class="row h"><span>Leg</span><span>nm</span><span>hours</span><span>avg kn</span></div>'
+    legs = '<div class="legs card"><div class="row h"><span>Leg</span><span>nm</span><span>hrs</span><span>knots</span></div>'
     tot_h = 0
     for leg, (a, b, hrs) in LEG_NAMES.items():
         nm = legs_out[leg]["nm"]
@@ -657,7 +660,7 @@ def port_page(pid):
                            + sec("Think twice", "What to skip, and why", '<div class="card">' + kv_list("dl", IDEA.SKIP[pid]) + "</div>"))
         panels["food"] = (sec("Food", "What to order", '<div class="card">' + kv_list("eats", p["eat"]) + "</div>")
                           + sec("Food", "Where to eat", place_list(pid), "Prices are for a main dish and come from December menus and reviews. Holiday hours weren't posted, so check the door.")
-                          + sec("Spanish", "Handy here", '<div class="card">' + kv_list("phr", p["phrases"]) + '<p><a class="small" href="#mx-spanish">Full phrasebook</a></p></div>'))
+                          + sec("Spanish", "Handy here", '<div class="card">' + kv_list("phr", p["phrases"]) + '<p><a class="small tapl" href="#mx-spanish">Full phrasebook</a></p></div>'))
         maps = {
             "pv": lambda: sec("Map", "Banderas Bay", f'<figure class="card"><div class="svgbox">{S.pv_svg(M)}</div><figcaption>Coastline from OpenStreetMap-derived data, simplified.</figcaption></figure>'),
             "mz": lambda: sec("Map", "The old town and the seafront", f'<figure class="card"><div class="svgbox">{S.mz_svg()}</div><figcaption>A sketch, not to scale. The shaded area approximates the advisory\'s wording: the historic center from Avenida Gutiérrez Nájera to the ocean, and the Malecón north to Route 503.</figcaption></figure>'),
@@ -665,7 +668,7 @@ def port_page(pid):
         }
         panels["around"] = (sec("Getting ashore", "From the ship to town", f'<div class="card">{ticks(p["getting"])}</div>' + fare_table(pid)) + maps[pid]()
                             + sec("Sea life", "Snorkeling here", f'<div class="card">{ticks(p["snorkel"])}</div>')
-                            + sec("Safety", "Worth knowing", f'<div class="card">{ticks(p["safety"])}<p><a class="small" href="#mx-safety">The advisory, state by state</a></p></div>'))
+                            + sec("Safety", "Worth knowing", f'<div class="card">{ticks(p["safety"])}<p><a class="small tapl" href="#mx-safety">The advisory, state by state</a></p></div>'))
     return f'<article class="port" id="ports-{pid}" style="--pc:var(--c-{pid})">{head}{port_tabs(pid, panels)}</article>'
 
 
@@ -712,7 +715,7 @@ def view_play():
     order = ["Ship", "Line", "Route", "PV", "MZT", "CSL", "Mexico", "Spanish", "Food", "San Diego", "Animals", "Sky"]
     cats = sorted({q[0] for q in QUIZ}, key=lambda c: order.index(c))
     counts = {c: sum(1 for q in QUIZ if q[0] == c) for c in cats}
-    quiz = f'''<div class="card quiz jsonly" id="quiz"><div class="seg" id="qCats"><button class="pill on" data-c="all" type="button">All</button>{"".join(f'<button class="pill" data-c="{h(c)}" type="button">{h(c)} <span class="n">{counts[c]}</span></button>' for c in cats)}</div>
+    quiz = f'''<div class="card quiz jsonly" id="quiz"><div class="seg" id="qCats"><button class="pill on" data-c="all" type="button">All</button>{"".join(f'<button class="pill" data-c="{h(CATS.get(c, c))}" type="button">{h(CATS.get(c, c))} <span class="n">{counts[c]}</span></button>' for c in cats)}</div>
 <div class="meta"><span id="qProg">Question 1</span></div><p class="q" id="qText">…</p><div class="opts" id="qOpts"></div><p class="ex" id="qEx"></p>
 <div class="btnrow"><button class="btn primary" id="qNext" type="button">Next question</button><button class="btn" id="qRestart" type="button">Shuffle</button></div></div>'''
     shuffle = '<div class="card factcard jsonly" id="factCard"><span class="eyebrow" id="fcSrc">Random fact</span><p class="f" id="fcText">…</p><div class="btnrow"><button class="btn primary" id="fcNext" type="button">Another fact</button></div></div>'
@@ -770,7 +773,7 @@ facts_pool = [("Koningsdam", f) for f in SHIP_FACTS] + [("Holland America", f) f
 DATA = {
     "legs": legs_out, "legOrder": ["sd_pv", "pv_mz", "mz_cb", "cb_sd"], "pois": poi_events, "tropic": tropic,
     "calls": CALLS, "start": "2026-12-27T01:00:00Z", "end": "2027-01-02T15:00:00Z",
-    "quiz": [{"c": c, "q": q, "o": o, "a": a, "x": x} for c, q, o, a, x in QUIZ],
+    "quiz": [{"c": CATS.get(c, c), "q": q, "o": o, "a": a, "x": x} for c, q, o, a, x in QUIZ],
     "facts": facts_pool, "ship": SHIP_DATA, "now": NOW,
     "days": [{"date": d["date"], "utc": d["utc"], "title": d["title"], "sub": d["sub"], "port": d.get("port"), "sea": d.get("sea", 0), "ev": [[ship_time(d["date"], t, d["utc"]), x, w, go] for t, x, w, go in d["events"]]} for d in DAYS],
     "sun": {d["date"]: [ship_time(d["date"], datetime.strptime(x.upper(), "%I:%M %p").strftime("%H:%M"), d["utc"]) for x in SUN[d["date"]]] for d in DAYS}, "games": [[kickoff(g["date"], g["et"])[0], f'{g["bowl"]}: {g["a"][1]} – {g["b"][1]}, {g["tv"]}', g["date"]] for g in ON.CFP],

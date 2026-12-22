@@ -58,7 +58,7 @@
     }
     store.set("view", view); store.set("viewAt", now());
     if (view === "trip" && window.KDG.today) window.KDG.today();
-    if (anchor) anchor.scrollIntoView({ block: "start" });
+    if (anchor && !anchor.classList.contains("port")) anchor.scrollIntoView({ block: "start" });
     else if (!keepScroll) window.scrollTo(0, 0);
   }
   function subTab(pg, tab) {
@@ -225,7 +225,7 @@
         var on = i < eng;
         document.getElementById("gen" + i).classList.toggle("off", !on);
         document.getElementById("genT" + i).classList.toggle("off", !on);
-        $("#genV" + i).textContent = on ? each.toFixed(1) + " MW · " + Math.round(each / GEN * 100) + "%" : "standby";
+        $("#genV" + i).textContent = on ? each.toFixed(1) + " MW " + Math.round(each / GEN * 100) + "%" : "standby";
         setFlow("genF" + i, on ? each : 0);
       }
       ["pod0", "pod1"].forEach(function (p) {
@@ -371,7 +371,7 @@
 
     function upNext(t, iso) {
       var list = [];
-      D.days.forEach(function (d) { d.ev.forEach(function (e) { if (e[0] > t) list.push({ ms: e[0], iso: d.date, about: !e[1], text: e[2], go: e[3] }); }); });
+      D.days.forEach(function (d) { d.ev.forEach(function (e) { var ms = e[0] - (e[1] === 2 ? fix(d.date) * HR : 0); if (ms > t) list.push({ ms: ms, iso: d.date, about: e[1] !== 1, text: e[2], go: e[3] }); }); });
       D.games.forEach(function (g) { if (g[0] > t) list.push({ ms: g[0], iso: g[2], text: g[1], go: "#on-football" }); });
       var P = IN_PORT[iso], mine = P && planNow(P.id, t);
       if (mine) mine.at.forEach(function (ms, k) {
@@ -408,8 +408,7 @@
     $$("[data-clk]").forEach(function (b) {
       b.addEventListener("click", function () {
         var iso = $("#nFix").dataset.day, all = store.get("clock", {});
-        all[iso] = Math.max(-1, Math.min(1, (all[iso] || 0) + Number(b.dataset.clk)));
-        if (!all[iso]) delete all[iso];
+        if (b.dataset.clk === "0") all[iso] = 0; else all[iso] = Number(b.dataset.clk);
         store.set("clock", all); draw();
       });
     });
@@ -471,12 +470,15 @@
       }
       var tr = $("#nTrail"); tr.hidden = trail == null; tr.classList.toggle("off", trail == null); if (trail != null) tr.firstChild.style.width = (trail * 100).toFixed(1) + "%";
       var fx = $("#nFix"), sea = !!(d && d.sea) && t > START; fx.classList.toggle("off", !sea); fx.hidden = !sea; fx.dataset.day = iso;
+      var corr = fix(iso);
+      $("#nFixT").textContent = corr ? "Showing times 1 h " + (corr > 0 ? "later" : "earlier") : "Clock on board different?";
+      $$("[data-clk]", fx).forEach(function (b) { b.hidden = (b.dataset.clk === "0") === !corr; });
 
       var next = before || after ? [] : upNext(t, iso);
       $("#nNextSec").classList.toggle("off", !next.length);
       $("#nNext").innerHTML = next.map(function (e) {
-        var other = e.iso !== iso ? DOW[new Date(e.iso + "T00:00:00Z").getUTCDay()] + "<br>" : "";
-        return opener(e.go, "nx" + (e.live ? " live" : ""), "<b>" + other + (e.about ? "~" : "") + clock(e.ms, e.iso) + "</b><span>" + esc(e.text) + "<small>" + (e.plan ? "Your plan · " : "") + (e.live ? "now" : "in " + span(e.ms - t)) + "</small></span>");
+        var at = clock(e.ms, e.iso), other = e.iso === iso ? "" : at === "Midnight" && e.ms - t < 0.5 * DAY ? "Tonight<br>" : DOW[new Date(e.iso + "T00:00:00Z").getUTCDay()] + "<br>";
+        return opener(e.go, "nx" + (e.live ? " live" : ""), "<b>" + other + (e.about ? "~" : "") + at + "</b><span>" + esc(e.text) + "<small>" + (e.plan ? "Your plan · " : "") + (e.live ? "now" : "in " + span(e.ms - t)) + "</small></span>");
       }).join("");
       var good = before || after ? "" : goodNow(t, clockOff, iso, st);
       $("#nGoodSec").classList.toggle("off", !good); $("#nGood").innerHTML = good;
@@ -634,6 +636,8 @@
     cabins();
     /* back to where you were if that was minutes ago, otherwise to Today */
     show(location.hash || "#" + (now() - store.get("viewAt", 0) < 18e5 ? store.get("view", "trip") : "trip"), true);
+    /* the browser scrolls to #ports-xx by itself, under the header: a port opens at its top */
+    if (location.hash.indexOf("#ports-") === 0) addEventListener("load", function () { requestAnimationFrame(function () { scrollTo(0, 0); }); });
     window.KDG.today();
   };
 })();

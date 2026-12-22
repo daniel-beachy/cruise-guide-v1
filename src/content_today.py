@@ -1,7 +1,8 @@
 """The Today page: what happens each day, by the ship's clock, and what's good to do at each hour.
 
 Each event is (time, exact?, text, link). Times are ship time on that day. Times that depend on the ship's position are
-this guide's estimates, so exact is 0 and the page shows "about". A link is a page anchor ("#pv-plans") or a place on the
+this guide's estimates, so exact is 0 and the page shows "about".
+2 means about that time by the ship's clock, whatever the clock correction says. A link is a page anchor ("#pv-plans") or a place on the
 ship map ("map:crow")."""
 
 DAYS = [
@@ -67,7 +68,7 @@ DAYS = [
          ("11:30", 0, "Level with Ojo de Liebre lagoon", "#w-gray"),
          ("15:15", 0, "Isla Cedros, on the right", ""),
          ("17:57", 0, "Last sunset at sea", "map:sundeck"),
-         ("21:00", 0, "Bags out in the corridor tonight, unless you're carrying your own off", "#sd-home")],
+         ("21:00", 2, "Bags out in the corridor tonight, unless you're carrying your own off", "#sd-home")],
      "note": "Clocks go back to San Diego time by tomorrow morning, probably tonight."},
     {"date": "2027-01-02", "utc": -8, "title": "San Diego", "sub": "Home at 7 am", "port": "sd",
      "events": [
@@ -111,7 +112,7 @@ NOW = [
     ("2026-12-31", 14, 16, "Stay out for the sail past the arch", "Whales are often about in the first hour.", "map:crow"),
     ("2026-12-31", 14, 24, "Tonight's plan", "Where to be at midnight, and what to wear.", "#on-evening"),
     ("2026-12-31", 17, 20, "Eat early", "Then the late evening is free.", "map:dining2"),
-    ("2026-12-31", 21, 25, "Party or view?", "Countdown by the Lido Pool, or the calmer Crow's Nest.", "map:lidopool"),
+    ("2026-12-31", 21, 24, "Party or view?", "Countdown by the Lido Pool, or the calmer Crow's Nest.", "map:lidopool"),
     ("2027-01-01", 6, 10, "Last whale morning", "The lagoons are to the right on the way north.", "map:crow"),
     ("2027-01-01", 9, 22, "Three playoff games today", "From 10 am, or 9 if the clocks already went back. Try your cabin TV first.", "#on-football"),
     ("2027-01-01", 16, 22, "Check your account and pack", "It's in the Navigator app. Better tonight than in tomorrow's line.", "map:guest"),
@@ -122,7 +123,7 @@ NOW = [
     ("out", 10, 15, "Where to eat", "Dishes to order, and places that do them well.", "food"),
     ("out", 0, 24, "Taxi fares and the way back", "What a ride should cost.", "around"),
     ("aboard", 5, 9, "Breakfast before you go", "The Lido is quicker than the Dining Room.", "map:lidomarket"),
-    ("aboard", 5, 9, "Today's plans", "Look once more before you leave the Wi-Fi.", "plans"),
+    ("aboard", 5, 9, "Today's plans", "Look once more before you go ashore.", "plans"),
     ("aboard", 15, 18, "A late lunch", "Burgers at Dive-In, or snacks at the Dutch café.", "map:divein"),
     ("aboard", 16, 19, "Sail away outside", "Sun Deck, or the stern for the wake.", "map:sundeck"),
     ("sea", 5, 8, "First light in the Crow's Nest", "Coffee, and the best view on the ship.", "map:crow"),

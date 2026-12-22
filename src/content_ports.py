@@ -72,7 +72,7 @@ PORTS["pv"] = {
         ("Birria", "Jalisco's slow-cooked goat or beef stew. Tacos de birria come with broth for dipping."),
         ("Tejuino", "A cold fermented-corn drink with lime and salt."),
         ("Raicilla & tequila", "Try them side by side at a tasting."),
-        ("Street tacos", "About 25–40 MXN each. Malecón cocktails run 150–250 MXN."),
+        ("Street tacos", "About 25–40 pesos each. Malecón cocktails run 150–250 pesos."),
     ],
     "phrases": [("¿Dónde está el muelle?", "Where's the pier?"), ("Sin popote, por favor", "No straw, please"), ("¿Nos lleva al Malecón?", "Can you take us to the Malecón?")],
     "safety": [
@@ -163,7 +163,7 @@ PORTS["mz"] = {
     "phrases": [("¿Cuánto por la pulmonía?", "How much for the open-air taxi?"), ("Una ballena, por favor", "A 'whale' beer, please"), ("¿Está picoso?", "Is it spicy?")],
     "safety": [
         "Sinaloa is U.S. Level 4, Do not travel, for terrorism and crime. U.S. government staff may visit only two parts of Mazatlán: the historic center, from Avenida Gutiérrez Nájera to the ocean, and the Malecón as far as Route 503. Nothing in the wording is specific to cruise guests, but it's a sensible line to follow, and the ideas here do.",
-        "Why: the Sinaloa Cartel split into warring factions in September 2024, after its co-founder Ismael 'El Mayo' Zambada ended up in U.S. custody. He says El Chapo's son lured him onto a plane to Texas. Since then Los Chapitos (El Chapo's sons) and Los Mayos (Zambada's faction) have fought for control of the state.",
+        "Why: the Sinaloa Cartel split into warring factions in September 2024, after its co-founder Ismael 'El Mayo' Zambada ended up in U.S. custody. He says El Chapo's son kidnapped him and flew him to Texas. Since then Los Chapitos (El Chapo's sons) and Los Mayos (Zambada's faction) have fought for control of the state.",
         "Two years in, state figures count about 3,700 homicides and about 4,000 people missing statewide, and roughly 7,000 businesses have closed. Most of the violence is in and around Culiacán, the state capital, about 200 km north.",
         "Mazatlán has had spillover. After killings peaked in July 2026, the Navy sent more than 1,700 personnel to the city in August. The U.S. Embassy has also warned of armed carjackings and roadblocks on Highway 15 between Culiacán and Mazatlán.",
         "December 2026 has been violent. Four people were killed across the city on Dec 19, one of them shot in the old town near Paseo Claussen. On the night of Dec 20 a restaurant worker was shot dead on the Malecón, on Avenida del Mar. We found no reports of visitors hurt, and cruise ships were still calling.",

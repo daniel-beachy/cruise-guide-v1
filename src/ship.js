@@ -463,7 +463,7 @@
   function sizeSheet(m) {
     st.sheet = m; sheet.className = "mapsheet " + m;
     var room = sheet.parentNode.offsetHeight - (window.innerWidth >= 900 ? 0 : sheet.offsetHeight) - 14, on = $('[aria-pressed="true"]', panel);
-    panel.style.maxHeight = Math.max(room, 150) + "px"; panel.style.setProperty("--dh", Math.max(28, Math.min(42, (room - 2) / S.decks.length)) + "px");
+    panel.style.maxHeight = Math.max(room, 150) + "px"; panel.style.setProperty("--dh", Math.max(40, Math.min(42, (room - 2) / S.decks.length)) + "px");
     if (on) panel.scrollTop = on.offsetTop - panel.clientHeight / 2 + 20;
     size(); draw();
   }
@@ -529,7 +529,7 @@
     st.sel = o; st.route = null; st.picking = false; st.deck = o.deck;
     if (st.mode === "ship") setMode("deck");
     setSheet(detail(o), "mid"); deckButtons();
-    requestAnimationFrame(function () { var k = stay ? st.k : Math.max(st.k, fitK()), b = o.b; fly(stay && st.k > fitK() ? o.l[0] : 0, o.l[1], b && !stay ? Math.max(k, fitK()) : k); });
+    requestAnimationFrame(function () { var k = stay ? st.k : fitK(), b = o.b; fly(stay && st.k > fitK() ? o.l[0] : 0, o.l[1], b && !stay ? Math.max(k, fitK()) : k); });
   }
 
   /* ---------- directions ---------- */

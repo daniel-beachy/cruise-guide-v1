@@ -30,12 +30,12 @@ def route_svg(m, pois_along):
     out.append(f'<line class="tropic" x1="0" y1="{ty}" x2="{W}" y2="{ty}"/>')
     out.append(f'<text class="d halo" x="4" y="{ty - 4}">TROPIC OF CANCER 23°26′N</text>')
     # graticule labels
-    for k, lab in (("t_lat20", "20°N"), ("t_lat25", "25°N"), ("t_lat30", "30°N")):
+    for k, lab in (("t_lat25", "25°N"), ("t_lat30", "30°N")):
         x, y = p[k]
         out.append(f'<text class="d" x="3" y="{y - 3}">{lab}</text>')
     for k, lab in (("t_lon115", "115°W"), ("t_lon110", "110°W"), ("t_lon105", "105°W")):
         x, y = p[k]
-        out.append(f'<text class="d" x="{x - 3}" y="9" text-anchor="end">{lab}</text>')
+        out.append(f'<text class="d" x="{x - 3 if "105" in lab else x + 3}" y="10" text-anchor="{"end" if "105" in lab else "start"}">{lab}</text>')
     # routes
     for leg, cls in (("sd_pv", "route"), ("pv_mz", "route"), ("mz_cb", "route"), ("cb_sd", "route back")):
         pts = " ".join(f"{s[0]},{s[1]}" for s in r["legs"][leg]["samples"])
@@ -51,15 +51,16 @@ def route_svg(m, pois_along):
         out.append(f'<text class="d" x="{x}" y="{y}" text-anchor="{anchor}" style="fill:var(--ink-3)">{lab}</text>')
     for k, lab, rot in (("W_pac", "Pacific Ocean", 0), ("W_cortez", "Sea of Cortez", 55)):
         x, y = p[k]
+        x, y = (x + 13, y - 11) if k == "W_cortez" else (x - 8, y - 34)
         out.append(f'<text class="w" x="{x}" y="{y}" text-anchor="middle" transform="rotate({rot} {x} {y})">{lab}</text>')
     # pois
-    poi_lab = {"coronado": ("Islas Coronado", 6, 3, "start"), "ens": ("Ensenada", 6, 3, "start"), "cedros": ("Isla Cedros", -6, 3, "end"),
+    poi_lab = {"coronado": ("Islas Coronado", 6, 6, "start"), "ens": ("Ensenada", 6, 3, "start"), "cedros": ("Isla Cedros", -6, 3, "end"),
                "ojo": ("Ojo de Liebre", 8, 3, "start"), "sanig": ("San Ignacio", 8, 4, "start"), "mag": ("Magdalena Bay", -8, 3, "end"),
                "marias": ("Islas Marías", -6, 4, "end"), "lapaz": ("La Paz", 6, 3, "start")}
     for k, (lab, dx, dy, an) in poi_lab.items():
         x, y = p[k]
         out.append(f'<circle class="poi" cx="{x}" cy="{y}" r="1.8"/><text class="s halo" x="{x + dx}" y="{y + dy}" text-anchor="{an}">{lab}</text>')
-    ports = {"sd": ("San Diego", 6, -2, "start"), "pv": ("Puerto Vallarta", -8, 14, "end"), "mz": ("Mazatlán", 8, 3, "start"), "cb": ("Cabo San Lucas", -9, 14, "end")}
+    ports = {"sd": ("San Diego", 7, 3, "start"), "pv": ("Puerto Vallarta", -8, 14, "end"), "mz": ("Mazatlán", 2, -9, "middle"), "cb": ("Cabo San Lucas", -9, 14, "end")}
     for k, (lab, dx, dy, an) in ports.items():
         x, y = p[k]
         out.append(f'<circle class="pmark" cx="{x}" cy="{y}" r="4"/><text class="halo" x="{x + dx}" y="{y + dy}" text-anchor="{an}" font-weight="700">{lab}</text>')
@@ -68,7 +69,7 @@ def route_svg(m, pois_along):
     out.append(f'<g transform="translate(12,{H - 44})"><rect width="128" height="36" rx="5" fill="var(--card)" opacity=".92"/>'
                f'<line x1="8" y1="11" x2="28" y2="11" class="route"/><text class="s" x="34" y="14">Southbound legs</text>'
                f'<line x1="8" y1="25" x2="28" y2="25" class="route back"/><text class="s" x="34" y="28">Home via Baja</text></g>')
-    out.append(f'<g transform="translate(150,{H - 44})"><rect width="104" height="36" rx="5" fill="var(--card)" opacity=".92"/>'
+    out.append(f'<g transform="translate(150,{H - 44})"><rect width="118" height="36" rx="5" fill="var(--card)" opacity=".92"/>'
                f'<circle cx="14" cy="18" r="8" class="whale" style="opacity:.35"/><text class="s" x="28" y="15">Whale nurseries</text><text class="s" x="28" y="27">&amp; hot spots</text></g>')
     out.append("</svg>")
     return "".join(out)
@@ -167,7 +168,7 @@ def cabo_svg():
 <text class="w halo" x="80" y="230" text-anchor="middle" style="font-size:14px">Pacific Ocean</text>
 <text class="halo" x="100" y="40" font-weight="700" style="font-size:12px">Cabo San Lucas</text><text class="s halo" x="100" y="53">town &amp; marina boardwalk</text>
 <text class="s halo" x="396" y="64" text-anchor="end">Santa María &amp; Chileno bays →</text><text class="s halo" x="396" y="74" text-anchor="end">20–25 min by car</text>
-<text class="d" x="6" y="264">SCHEMATIC · NOT TO SCALE</text>
+<text class="d" x="6" y="14">SCHEMATIC · NOT TO SCALE</text>
 <g transform="translate(380,20)"><path d="M0,-12 L5,4 L0,1 L-5,4 Z" fill="var(--ink)"/><text class="d" x="0" y="15" text-anchor="middle">N</text></g>
 </svg>"""
 
@@ -217,13 +218,13 @@ def power_svg():
     gy = [44, 96, 148, 200]
     for i, y in enumerate(gy):
         o.append(f'<rect class="gen" id="gen{i}" x="8" y="{y}" width="96" height="42" rx="6"/>')
-        o.append(f'<text id="genT{i}" x="16" y="{y + 16}" font-weight="700">G{i + 1}</text><text class="k" x="38" y="{y + 16}">MaK 12V43C</text>')
+        o.append(f'<text id="genT{i}" x="16" y="{y + 16}" font-weight="700">G{i + 1}</text><text class="k" x="38" y="{y + 16}">12V43C</text>')
         o.append(f'<text class="v" id="genV{i}" x="16" y="{y + 32}">0 MW</text>')
         o.append(f'<path class="flow" id="genF{i}" d="M104,{y + 21} H146" stroke-width="3"/>')
     o.append('<rect class="bus" x="146" y="44" width="9" height="198" rx="2"/>')
-    o.append('<text class="k" x="150" y="258" text-anchor="middle">MAIN</text><text class="k" x="150" y="268" text-anchor="middle">SWITCHBOARD</text>')
-    loads = [("pod0", 44, "Azipod · port", "14 MW max"), ("pod1", 96, "Azipod · starboard", "14 MW max"),
-             ("thr", 148, "Bow thrusters", "docking only"), ("hotel", 200, "Hotel load", "HVAC · galleys · lights")]
+    o.append('<text class="k" x="160" y="272" text-anchor="middle">SWITCHBOARD</text>')
+    loads = [("pod0", 44, "Azipod, left", "14 MW max"), ("pod1", 96, "Azipod, right", "14 MW max"),
+             ("thr", 148, "Bow thrusters", "docking only"), ("hotel", 200, "Hotel load", "HVAC · lights")]
     for lid, y, name, sub in loads:
         o.append(f'<path class="flow" id="{lid}F" d="M155,{y + 21} H226" stroke-width="3"/>')
         o.append(f'<rect class="load" x="226" y="{y}" width="166" height="42" rx="6"/>')
@@ -236,18 +237,18 @@ def power_svg():
     o.append('<path class="exh" d="M56,44 V30 H104"/><text class="k" x="108" y="33">EXHAUST → SCRUBBERS → FUNNEL</text>')
     o.append('<rect x="8" y="268" width="96" height="40" rx="6" fill="none" stroke="var(--warn)" stroke-width="1.2"/><text x="16" y="284" font-weight="700">Fuel tanks</text><text class="k" x="16" y="298">HFO · MGO</text>')
     o.append('<path class="fuel" d="M56,268 V242"/><text class="v" id="fuelV" x="62" y="258">0 t/day</text>')
-    o.append('<text class="v" id="totV" x="309" y="268" text-anchor="middle" style="font-size:11px">0 MW total</text>')
-    o.append('<text class="k" x="309" y="282" text-anchor="middle" id="engV">ENGINES ONLINE: 0 OF 4</text>')
+    o.append('<text class="v" id="totV" x="309" y="264" text-anchor="middle" style="font-size:11px">0 MW total</text>')
+    o.append('<text class="k" x="309" y="290" text-anchor="middle" id="engV">ENGINES ONLINE: 0 OF 4</text>')
     o.append("</svg>")
     return "".join(o)
 
 
 # ---------------------------------------------------------------- size comparison
 def size_svg():
-    rows = [("Icon of the Seas", 365, "largest cruise ship class"), ("Eiffel Tower", 330, "if laid down"), ("Koningsdam", 299.65, "your ship"),
-            ("Titanic", 269, "1912"), ("Space Needle", 184, "if laid down"), ("Football field", 109.7, "incl. end zones")]
-    x0, scale = 112, 252 / 365
-    rh = 30
+    rows = [("Icon of the Seas", 365, "largest class"), ("Eiffel Tower", 330, "if laid down"), ("Koningsdam", 299.65, "your ship"),
+            ("Titanic", 269, "1912"), ("Space Needle", 184, "if laid down"), ("Football field", 109.7, "120 yards")]
+    x0, scale = 122, 220 / 365
+    rh = 33
     H = 22 + rh * len(rows) + 24
     o = [f'<svg class="size" viewBox="0 0 400 {H}" role="img" aria-label="Lengths compared: Icon of the Seas 365 m, Eiffel Tower 330 m, Koningsdam 300 m, Titanic 269 m, Space Needle 184 m, a football field 110 m.">']
     for m in (0, 100, 200, 300):
@@ -257,7 +258,7 @@ def size_svg():
         y = 20 + i * rh
         me = " me" if name == "Koningsdam" else ""
         o.append(f'<text x="{x0 - 8}" y="{y + 11}" text-anchor="end" font-weight="{700 if me else 500}">{name}</text>')
-        o.append(f'<text class="a" x="{x0 - 8}" y="{y + 21}" text-anchor="end">{sub}</text>')
+        o.append(f'<text class="a" x="{x0 - 8}" y="{y + 23}" text-anchor="end">{sub}</text>')
         o.append(f'<rect class="bar{me}" x="{x0}" y="{y + 3}" width="{fmt(L * scale)}" height="16" rx="3"/>')
         o.append(f'<text class="v" x="{fmt(x0 + L * scale + 5)}" y="{y + 15}">{fmt(L)} m</text>')
     o.append("</svg>")
@@ -266,7 +267,7 @@ def size_svg():
 
 def tonnage_svg():
     rows = [("Titanic (1912)", 46328, "GRT"), ("Koningsdam", 99863, "GT"), ("Icon class", 248663, "GT")]
-    x0, scale = 112, 205 / 248663
+    x0, scale = 112, 192 / 248663
     H = 22 + 28 * 3 + 4
     o = [f'<svg class="size" viewBox="0 0 400 {H}" role="img" aria-label="Enclosed volume: Titanic 46,328 gross register tons, Koningsdam 99,863 gross tons, Icon class 248,663 gross tons.">']
     for i, (name, v, unit) in enumerate(rows):
@@ -298,13 +299,13 @@ def weather_svg(weather):
     short = {"San Diego": "San Diego", "Puerto Vallarta": "P. Vallarta", "Mazatlán": "Mazatlán", "Cabo San Lucas": "Cabo"}
     for x, w in zip(xs, weather):
         o.append(f'<circle class="pt" cx="{fmt(x)}" cy="{fmt(y(w["hi"]))}" r="3.5" style="stroke:var(--accent)"/>')
-        o.append(f'<text class="v" x="{fmt(x)}" y="{fmt(y(w["hi"]) + (-8 if w["hi"] >= w["water"] else 16))}" text-anchor="middle">{w["hi"]}°</text>')
+        o.append(f'<text class="v" x="{fmt(x)}" y="{fmt(y(w["hi"]) + (-8 if w["hi"] >= w["water"] else 16))}" text-anchor="{"start" if x == xs[0] else "middle"}">{w["hi"]}°</text>')
         o.append(f'<circle class="pt" cx="{fmt(x)}" cy="{fmt(y(w["water"]))}" r="3" style="stroke:var(--sea)"/>')
         wy = y(w["water"]) + 16 if w["water"] <= w["hi"] else y(w["water"]) - 8
         o.append(f'<text class="v" x="{fmt(x)}" y="{fmt(wy)}" text-anchor="middle" style="fill:var(--sea)">{w["water"]}°</text>')
         o.append(f'<text x="{fmt(x)}" y="{H - B + 18}" text-anchor="middle" font-weight="600">{short[w["place"]]}</text>')
-        o.append(f'<text class="a" x="{fmt(x)}" y="{H - B + 30}" text-anchor="middle">{w["date"].upper()}</text>')
-        o.append(f'<text class="a" x="{fmt(x)}" y="{H - B + 41}" text-anchor="middle">LOW {w["lo"]}°</text>')
+        o.append(f'<text class="a" x="{fmt(x)}" y="{H - B + 31}" text-anchor="middle">{w["date"].upper()}</text>')
+        o.append(f'<text class="a" x="{fmt(x)}" y="{H - B + 44}" text-anchor="middle">LOW {w["lo"]}°</text>')
     o.append(f'<g class="legend" transform="translate(14,10)"><line x1="0" y1="0" x2="16" y2="0" class="hi-line"/><text x="20" y="3">Air high</text>'
              f'<line x1="78" y1="0" x2="94" y2="0" class="lo-line"/><text x="98" y="3">Air low</text>'
              f'<line x1="150" y1="0" x2="166" y2="0" class="w-line"/><text x="170" y="3">Sea surface</text><text class="a" x="{W - 28}" y="3" text-anchor="end">°F</text></g>')
@@ -320,7 +321,7 @@ def hbar_svg(rows, highlight, label, unit_fmt, max_v=None, note=None, labw=130):
     H = 10 + rh * len(rows) + 4
     mx = max_v or max(r[1] for r in rows)
     vlen = max(len(unit_fmt(r[1]) + (f"  ·  {r[2]}" if len(r) > 2 else "")) for r in rows)
-    scale = (W - x0 - 10 - 6.4 * vlen) / mx
+    scale = (W - x0 - 10 - 8 * vlen) / mx
     o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(label)}">']
     for i, r in enumerate(rows):
         name, v = r[0], r[1]

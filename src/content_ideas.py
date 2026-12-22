@@ -121,7 +121,7 @@ PLANS["pv"] = [
     P("Nearly free", "Moderate", "The bus, the sculptures, the city's free tour and tacos.", "About $11–19 each",
       [("08:30", "Walk off to the bus", "Cross at the light by Gate 8 if your stop is on the Walmart side."),
        ("08:50", "“Centro” bus", "11 pesos, 20–30 minutes. Get off at Parque Hidalgo."),
-       ("09:30", "Sculptures on the Malecón", "A gallery owner has led a free Tuesday tour from the Millennium sculpture. No listing found for this winter."),
+       ("09:30", "Sculptures on the Malecón", "Walk south toward the church."),
        ("11:00", "Church and plaza", "Then a snack and shade."),
        ("11:45", "Sign in for the city tour", "Tourist office, opposite the church."),
        ("12:00", "Free walking tour", "It runs two hours or more. Tip the guide and slip away by 1:30."),
@@ -166,7 +166,7 @@ PLACES["pv"] = [
 
 # ---------------------------------------------------------------- Mazatlán
 FIRST["mz"] = [
-    ("Know the area", "Sinaloa is Level 4, “Do not travel”. The advisory lets U.S. government staff visit two parts of Mazatlán: the historic center, and the Malecón up to Route 503. It's written for government staff, not cruise guests. Every plan here stays inside those lines. One idea, the Observatorio, isn't named either way."),
+    ("Know the area", "Sinaloa is Level 4, “Do not travel”. The advisory lets U.S. government staff visit two parts of Mazatlán: the historic center, and the Malecón up to Route 503. It's written for government staff, not cruise guests. Every plan here stays inside that area. One idea, the Observatorio, isn't named either way."),
     ("Recent violence, plainly", "December has been violent. On Dec 19 a man was shot in the old town, a few meters from Paseo Claussen, and died. Several plans here use that street. On the night of Dec 20 a restaurant worker was shot dead on the Malecón, about 3 km north of the fishermen's monument. We found no reports of visitors hurt. Check the news and ask the ship that morning. A ship tour or a day on board are good choices too."),
     ("Three ships that day", "Norwegian Encore and Serenade of the Seas are also due. Expect lines for the port tram and the open-air taxis. Aim to be at the port gate by 3:45."),
     ("It's a town day", "Swimming is poor and snorkeling is worse. Come for the plazas, the seafood and the cliff divers."),
@@ -280,7 +280,7 @@ FARES["mz"] = ("Per cart or car", ["Ride", "Fair price", "Time"], [
     ("Uber, port to old town", "100–150 (est.)", "5–10 min"),
 ], [
     "First offers can be double or more. Say the total, in pesos, for the whole cart, before you sit down.",
-    "The advisory tells U.S. government staff to use app rides or dispatched cars, not street taxis. A hailed pulmonía is a street taxi.",
+    "The advisory tells U.S. government staff to use app rides or dispatched cars, not street taxis. A hailed pulmonía is a street taxi. The plans use them because they're the local way around, and an Uber does the same trips.",
     "Uber picks up outside the port, and you need mobile data.",
 ])
 
@@ -325,7 +325,7 @@ IDEAS["cb"] = [
     I("Whales by zodiac", "Wildlife Active", "A fast open boat goes offshore to find humpbacks.",
       "9:00–11:30", "Moderate", "$89, plus $5 cash", "Main marina. The dock comes with your confirmation.", "cabosanlucastours.net, 9:00. Ask who runs the boat and whether it has a whale-watching permit.", "Bouncy and wet. Not for bad backs or if pregnant. Full refund if the ship is late. A slow tender line isn't clearly covered.", link=("cabosanlucastours.net", "https://www.cabosanlucastours.net/Zodiac-Whale-Watching.htm")),
     I("Ship tour: whales or snorkeling", "Wildlife Snorkel Easy", "You go ashore early with the group, and the ship looks after its own late tours. The safest way to do a long boat trip here.",
-      "2½–4 h", "Easy", "Not confirmed", "Leaves with a group from the ship.", "Navigator app or the Shore Excursions desk.", sure="varies"),
+      "2½–4 h", "Easy", "Price not confirmed", "Leaves with a group from the ship.", "Navigator app or the Shore Excursions desk.", sure="varies"),
     I("Parasail over the bay", "Active Views", "A short flight behind a boat with the bay and headland below.",
       "1¾ h", "Moderate", "$78.99", "Near the tender pier.", "Shore Excursioneer. Take the 9:00 or 10:00.", "Wind can stop it."),
     I("El Corsario beach", "Beach Snorkel Free Easy", "A small public beach inside the bay, usually calm, with some shade and a lifeguard tower. Swim, or look around with your own mask.",
