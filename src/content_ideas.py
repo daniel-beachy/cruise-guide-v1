@@ -27,13 +27,14 @@ FIRST["pv"] = [
     ("Morning boats leave too early", "Most shared boats go at 8:00, 8:30 or 9:00, before you can get there. The ones that fit are a noon whale trip and private boats from 10:00."),
     ("Go south, not north", "Roadworks by the airport caused jams of up to an hour in December. Town and the southern beaches are the other way."),
     ("It's a Tuesday", "Good: the city's free walking tour runs on Tuesdays. Bad: Hidden Beach on the Marietas is closed Mondays and Tuesdays."),
+    ("Hours may differ", "Opening times here are the normal ones. Few were confirmed for the holiday week."),
 ]
 
 IDEAS["pv"] = [
     I("Walk the Malecón", "Free Easy Views History", "A flat, car-free mile of seafront lined with bronze sculptures, including the seahorse rider and the figures climbing a ladder into the sky. Walk north to south and you finish at the church and the Zona Romántica.",
       "1–1½ h", "Easy", "Free", "Uber or taxi to Hotel Rosita, at the north end. 15–20 min.", know="Hottest and busiest from about 11 to 2. A “free tour” or “free breakfast” is a timeshare pitch."),
     I("The city's free walking tour", "Free History Easy", "A certified guide walks you around the old center for about two hours.",
-      "2–2½ h", "Easy", "Free, tip 50–100 pesos", "Meet at the tourist office in City Hall, opposite the church.", "No booking. Sign in 10–15 minutes early. Tuesdays at 9:00 and 12:00. Noon is the safe one.", "Ask about English when you sign in. The page doesn't mention any change for the holiday week."),
+      "2–3 h", "Easy", "Free, tip 50–100 pesos", "Meet at the tourist office in City Hall, opposite the church.", "No booking. Sign in 10–15 minutes early. Tuesdays at 9:00 and 12:00. Noon is the safe one.", "Ask about English when you sign in. The page doesn't mention any change for the holiday week."),
     I("The crowned church and main plaza", "Free History Easy", "Step inside Our Lady of Guadalupe, the brick church with a crown on its tower, then sit in the plaza. The best photo frames the tower through the Malecón's arches.",
       "30–45 min", "Easy", "Free", "On the Malecón walk.", know="Cover shoulders and knees, and don't tour during Mass."),
     I("Gringo Gulch and the love bridge", "Free History Views", "Hillside lanes where Hollywood settled in the 1960s. On Calle Zaragoza you walk under the bridge that joined Richard Burton's and Elizabeth Taylor's houses.",
@@ -80,7 +81,7 @@ IDEAS["pv"] = [
 
 PLANS["pv"] = [
     P("Old town and a beach lunch", "Easy", "The seafront, the church, a tequila tasting and lunch with your feet in the sand.", "About $35 each",
-      [("08:30", "Walk off and get a ride", "About 15 minutes to a taxi or Uber."),
+      [("08:30", "Walk off and get a ride", "About 15 minutes to a taxi or Uber, longer if everyone leaves at once."),
        ("09:15", "Malecón, north to south", "Start at Hotel Rosita. One flat mile, with a coffee stop."),
        ("10:30", "Church and main plaza", "On the way."),
        ("11:10", "Isla Cuale", "Stalls, and a free tasting at Oscar's from 11."),
@@ -107,7 +108,7 @@ PLANS["pv"] = [
        ("15:30", "At the terminal", "")],
       "If the boat hasn't left by 12:20, cancel and stay near the ship.", ["Photo ID", "Motion-sickness pills", "Light jacket", "Binoculars"]),
     P("Jungle trail to a beach with no road", "Active", "The coast trail from Boca, swims on the way, lunch at Las Ánimas and a boat back.", "About $30–50 each",
-      [("08:20", "Among the first off", "Carry water and cash."),
+      [("08:20", "Among the first off", "If you aren't in a taxi by 9:00, do only the short trail to Colomitos. Carry water and cash."),
        ("08:40", "Taxi to Boca de Tomatlán", "40–50 minutes. Ask for the bridge."),
        ("09:30", "Trail to Colomitos", "40–45 minutes, the steepest part."),
        ("10:15", "Swim at the cove", "20 minutes."),
@@ -123,11 +124,11 @@ PLANS["pv"] = [
        ("09:30", "Sculptures on the Malecón", "A gallery owner has led a free Tuesday tour from the Millennium sculpture. No listing found for this winter."),
        ("11:00", "Church and plaza", "Then a snack and shade."),
        ("11:45", "Sign in for the city tour", "Tourist office, opposite the church."),
-       ("12:00", "Free walking tour", "About two hours. Tip the guide."),
-       ("14:00", "Fish tacos at Marisma", "100–200 pesos. Cash only."),
-       ("14:45", "Bus or Uber back", "Bus marked Walmart or Sam's, 30–40 minutes."),
+       ("12:00", "Free walking tour", "It runs two hours or more. Tip the guide and slip away by 1:30."),
+       ("13:45", "Fish tacos at Marisma", "12–15 minutes' walk from the church. 100–200 pesos. Cash only."),
+       ("14:45", "Uber back", "25–40 minutes with traffic."),
        ("15:30", "At the terminal", "")],
-      "No bus by 2:55? Take an Uber. You can leave the tour whenever you need to.", ["Walking shoes", "Coins for the bus"],
+      "For the bus back, skip Marisma, eat by the church, and be at the stop on Calle Juárez by 2:30.", ["Walking shoes", "Coins for the bus"],
       "Want a climb? Do the Mirador de la Cruz at 9:30 instead of the sculptures."),
 ]
 
@@ -165,10 +166,11 @@ PLACES["pv"] = [
 
 # ---------------------------------------------------------------- Mazatlán
 FIRST["mz"] = [
-    ("Know the area", "Sinaloa is Level 4, “Do not travel”. The advisory lets U.S. government staff visit two parts of Mazatlán: the historic center, and the Malecón up to Route 503. It's written for government staff, not cruise guests. Every idea here stays inside those lines."),
-    ("Recent violence, plainly", "On the night of Dec 20 a 24-year-old restaurant worker was shot dead on the Malecón, about 3 km north of the fishermen's monument, where the plans here turn back. No visitors were reported hurt. The Navy sent more marines in September and October."),
+    ("Know the area", "Sinaloa is Level 4, “Do not travel”. The advisory lets U.S. government staff visit two parts of Mazatlán: the historic center, and the Malecón up to Route 503. It's written for government staff, not cruise guests. Every plan here stays inside those lines. One idea, the Observatorio, isn't named either way."),
+    ("Recent violence, plainly", "December has been violent. On Dec 19 a man was shot in the old town, a few meters from Paseo Claussen, and died. Several plans here use that street. On the night of Dec 20 a restaurant worker was shot dead on the Malecón, about 3 km north of the fishermen's monument. We found no reports of visitors hurt. Check the news and ask the ship that morning. A ship tour or a day on board are good choices too."),
     ("Three ships that day", "Norwegian Encore and Serenade of the Seas are also due. Expect lines for the port tram and the open-air taxis. Aim to be at the port gate by 3:45."),
     ("It's a town day", "Swimming is poor and snorkeling is worse. Come for the plazas, the seafood and the cliff divers."),
+    ("Hours may differ", "Opening times here are the normal ones. None were confirmed for the holiday week."),
 ]
 
 IDEAS["mz"] = [
@@ -203,7 +205,7 @@ IDEAS["mz"] = [
     I("Seafood over the water", "Food Easy Views", "Ceviche and shrimp on a balcony above the sea at El Sinaloense, usually with loud banda music.",
       "1¼ h", "Easy", "286–415 pesos ($14–21)", "Paseo Claussen 802.", know="Opens at 1, so don't come at noon."),
     I("Observatorio 1873", "Views History Wildlife", "A funicular up to a restored observatory, with rescued birds, iguanas, agave gardens and a view over the old town.",
-      "2–2½ h", "Easy", "450–600 pesos ($22–30)", "A short pulmonía ride from Olas Altas.", know="Open Wednesday 10 to 6. It's next to Olas Altas, but the advisory doesn't name it.", sure="varies"),
+      "2–2½ h", "Easy", "450–600 pesos ($22–30)", "A short pulmonía ride from Olas Altas.", know="Open Wednesday 10 to 6, last entry 4. It's next to Olas Altas, but the advisory doesn't name it.", sure="varies"),
     I("Shaved ice or a coconut by the cliff", "Food Easy", "Carts by the divers' rock sell raspados, coconuts and snacks.",
       "15 min", "Easy", "About 40–80 pesos (est.)", "Paseo Claussen.", know="Pick a busy cart.", sure="estimate"),
     I("Pelicans, and maybe a whale", "Wildlife Free Easy Views", "Pelicans work this shore all day, and whale season has started. Scan for blows from Paseo Claussen.",
@@ -216,7 +218,7 @@ PLANS["mz"] = [
     P("Old town and food", "Easy", "Breakfast by the cathedral, the market, the square, aguachile and the cliff divers.", "About $50 each",
       [("08:30", "Leave the ship", "Free tram to the gate, 10–15 minutes with the line."),
        ("08:50", "Pulmonía to the cathedral", "200–300 pesos for the cart."),
-       ("09:00", "Breakfast at Panamá", "A local bakery-café across the street. Its opening time isn't confirmed."),
+       ("09:00", "Breakfast at Panamá", "A local bakery-café across the street. Usually open from 7, though not confirmed for this branch."),
        ("10:00", "Cathedral", ""),
        ("10:25", "Mercado Pino Suárez", "Three minutes' walk."),
        ("11:15", "Plazuela Machado and the theater", ""),
@@ -284,7 +286,7 @@ FARES["mz"] = ("Per cart or car", ["Ride", "Fair price", "Time"], [
 
 PLACES["mz"] = [
     ("Looney Bean", "Paseo Olas Altas 166", "Coffee and breakfast", "Price not found", "7 am–10 pm"),
-    ("Panamá", "Facing the cathedral", "Chilaquiles, pastries", "149–189 pesos", "Hours not found"),
+    ("Panamá", "Facing the cathedral", "Chilaquiles, pastries", "149–189 pesos", "Usually from 7 am; not confirmed here"),
     ("Market kitchens", "Upstairs, Mercado Pino Suárez", "Fried fish, marlin tacos", "120–250 pesos", "Early to mid-afternoon"),
     ("Marde Fondo", "Mariano Escobedo 51", "Aguachile verde", "250 pesos", "From noon"),
     ("El Sinaloense", "Paseo Claussen 802", "Shrimp ceviche", "286 pesos", "From 1 pm"),
@@ -293,10 +295,12 @@ PLACES["mz"] = [
 
 # ---------------------------------------------------------------- Cabo San Lucas
 FIRST["cb"] = [
+    ("Ask if the port is open to small boats", "The harbor master decides each morning. If it's closed for swell, the Arch, snorkel, whale and water-taxi boats stop, even if tenders still run. Then do the marina and old town. Ask before you pay."),
     ("Plan on being ashore at 8:30", "The ship anchors at 7 and small boats called tenders carry everyone in. Ship tours and top-tier Mariners go first. 8:30 is an estimate for everyone else, and every plan here depends on it."),
     ("Be in line to come back by 12:30", "Nobody gets priority coming back. If the daily program gives an earlier last tender, make it earlier."),
     ("Only a 9:00 start works for longer trips", "Whale and snorkel boats take two hours or more. If your tender is slow, take the 45-minute Arch boat instead."),
     ("An Arch boat isn't a whale trip", "Whale watching is banned within 2 km of the Arch from Dec 15. Whale boats go farther out and take about 2½ hours."),
+    ("Check your dock the day before", "One marina pier has been closed for repairs, with Dec 30 as the target for reopening. Some boats are leaving from other docks."),
     ("It's New Year's Eve", "No daytime hours for Dec 31 were found for any restaurant, shop or tour. Have a second choice."),
 ]
 
@@ -319,13 +323,13 @@ IDEAS["cb"] = [
     I("Kayak and snorkel at Land's End", "Active Snorkel Views Wildlife", "Paddle toward the Arch, snorkel, and paddle back.",
       "9:00–12:00", "Active", "$109.99 with wetsuit", "Two minutes from the tender pier.", "Shore Excursioneer, 9:00. No port, no pay.", "Leaves no time for lunch ashore. Skip it if there's a swell."),
     I("Whales by zodiac", "Wildlife Active", "A fast open boat goes offshore to find humpbacks.",
-      "9:00–11:30", "Moderate", "$89, plus $5 cash", "Main marina. The dock comes with your confirmation.", "cabosanlucastours.net, 9:00. Ask who runs the boat and whether it has a whale-watching permit.", "Bouncy and wet. Not for bad backs or if pregnant. Full refund if the ship is late.", link=("cabosanlucastours.net", "https://www.cabosanlucastours.net/Zodiac-Whale-Watching.htm")),
+      "9:00–11:30", "Moderate", "$89, plus $5 cash", "Main marina. The dock comes with your confirmation.", "cabosanlucastours.net, 9:00. Ask who runs the boat and whether it has a whale-watching permit.", "Bouncy and wet. Not for bad backs or if pregnant. Full refund if the ship is late. A slow tender line isn't clearly covered.", link=("cabosanlucastours.net", "https://www.cabosanlucastours.net/Zodiac-Whale-Watching.htm")),
     I("Ship tour: whales or snorkeling", "Wildlife Snorkel Easy", "You go ashore early with the group, and the ship looks after its own late tours. The safest way to do a long boat trip here.",
       "2½–4 h", "Easy", "Not confirmed", "Leaves with a group from the ship.", "Navigator app or the Shore Excursions desk.", sure="varies"),
     I("Parasail over the bay", "Active Views", "A short flight behind a boat with the bay and headland below.",
       "1¾ h", "Moderate", "$78.99", "Near the tender pier.", "Shore Excursioneer. Take the 9:00 or 10:00.", "Wind can stop it."),
     I("El Corsario beach", "Beach Snorkel Free Easy", "A small public beach inside the bay, usually calm, with some shade and a lifeguard tower. Swim, or look around with your own mask.",
-      "1–2 h", "Easy", "Free", "Seven minutes' walk from the tender.", know="Boats pass close, so stay near shore. Check the flag."),
+      "1–2 h", "Easy", "Free", "Seven minutes' walk from the tender.", know="Boats pass close and more than usual may be moored here, so stay near shore. Check the flag."),
     I("Médano Beach", "Beach Food Active", "The long main swimming beach, with the Arch across the water and restaurants on the sand.",
       "2½–3 h", "Moderate", "Free; loungers $10–35 a pair", "30 minutes on foot, or a taxi for $10–15.", know="Constant vendors. Leave by 11:45 on foot. New Year's Eve prices are unknown."),
     I("Lounger at a beach club", "Beach Food Easy", "Order food and drinks and use a lounger with a view of the Arch, at The Office or Mango Deck on Médano.",

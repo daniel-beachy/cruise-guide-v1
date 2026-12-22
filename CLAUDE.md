@@ -15,11 +15,15 @@ personal goes in the source: cabin numbers are typed in on each phone and saved 
 
 | What | Where |
 | --- | --- |
-| Trip days, weather, ship specs and facts, Holland America facts, cabin-card labels, site URL | `src/content_trip.py` |
+| Route calls and points of interest, ship specs and facts, Holland America facts, cabin-card labels, site URL | `src/content_trip.py` |
+| Today page: each day's timeline, "good right now" rules, before-you-sail list, sun times, written outlook | `src/content_today.py` |
+| Life on board (sea days, evenings, New Year's Eve, costs, crowds, whales, stars, games) and football | `src/content_onboard.py` |
+| Weather, waves and sea temperature along the route (fetched by `scripts/forecast.py`) | `data/forecast.json` |
 | Ship map: hulls, rooms, corridors, stairs, elevators of every deck, drawn for this guide (units of 0.4 m, bow at the top) | `src/ship_plan.py`, cabins in `data/ship-cabins.json` |
 | Ship map: what each place is, hours, prices, search answers, quick picks | `src/content_ship.py` |
 | Ship map: data for the page; the map itself (canvas, search, directions, 3D view) | `src/ship_build.py`, `src/ship.js` |
 | Ports (overview, stats, facts, history, getting around, snorkeling, food, phrases, safety), Zoo, Mexico briefing incl. advisory | `src/content_ports.py` |
+| Port day plans, ideas, food, fares, what to skip | `src/content_ideas.py` |
 | Port-day "vibes" (loose plans), San Diego embark/disembark, night-sky targets and tips | `src/content_vibes.py` |
 | Wildlife, base trivia, packing list, downloads, small games | `src/content_play.py` |
 | Extra trivia (no scoring, options shuffle in the app) | `src/content_trivia.py` |
@@ -35,6 +39,16 @@ personal goes in the source: cabin numbers are typed in on each phone and saved 
 pip install ephem pillow            # once
 python3 src/build.py                # writes docs/ (the Pages site) and dist/ (single-file copies)
 ```
+
+The first tab is **Today** (view id `trip`). Its card, "Up next" and "Good right now" follow the phone's clock and
+the voyage model in `app.js` (`stateAt`); every clock label carries `data-t` (UTC ms) and `data-d` (day), so the
+"clock on board different?" buttons can shift sea days by an hour. Today, Ship and each port have sub-tabs
+(`.subnav` + `.ptab`), all shown at once without JavaScript. Kickoffs are written in Eastern and converted.
+
+Refresh the forecast with `python3 scripts/forecast.py` (about a minute or two), then rewrite `OUTLOOK` in
+`content_today.py` to match, and rebuild.
+
+Kept on each phone under `kdg:` in localStorage: `cabins`, `plans`, `ideas`, `prep`, `packed2`, `spotted`, `clock`.
 
 `docs/sw.js` gets a cache name derived from the page's hash, so phones pick up a new version the
 next time they open the guide online.
@@ -81,7 +95,7 @@ Re-verify and update, then rebuild, test and push:
 - Port changes, closures or restrictions (e.g. Marietas Hidden Beach days, El Faro, tenders).
 - Holland America notices for the Dec 26 sailing; Wi-Fi isn't used by the group, so skip it.
 - San Diego Zoo hours, prices, parking and panda status (`ZOO` in `content_ports.py`).
-- Weather: replace climate averages in `WEATHER` with the forecast where useful, and note it.
+- Weather: run `scripts/forecast.py`, then update `OUTLOOK` in `content_today.py`.
 - Football and activities: add an Activities section with every CFP game and any Broncos or
   Seahawks game in ship time, plus prioritized Navigator app activities from screenshots Daniel
   drops in `navigator/` (gitignored, never committed). A local Claude Code scheduled task,

@@ -9,7 +9,7 @@ DAYS = [
      "events": [
          ("12:00", 1, "Boarding starts. Go at the time on your boarding pass.", "#sd-sail"),
          ("15:30", 1, "Check-in closes, 90 minutes before sailing", "#sd-sail"),
-         ("17:00", 1, "Sail past Point Loma in the last light", "map:sundeck"),
+         ("17:00", 1, "Sail away at dusk, with the city lights coming on", "map:sundeck"),
          ("18:10", 0, "Islas Coronado, then the lights of Baja on the left", ""),
          ("20:14", 0, "Moonrise, after two dark hours", "#today-sky"),
          ("20:45", 0, "The lights of Ensenada on the left, about 30 miles off", "")],
@@ -20,7 +20,7 @@ DAYS = [
          ("11:30", 0, "Isla Cedros, a mountainous island, on the left", ""),
          ("15:20", 0, "Level with Ojo de Liebre lagoon, the biggest gray-whale nursery", "#w-gray"),
          ("17:54", 0, "Sunset over open ocean", "map:sundeck"),
-         ("18:48", 0, "Possible rocket launch from California: look low to the northwest. These often slip.", ""),
+         ("18:48", 0, "Possible rocket launch from California, any time until 10:48 pm. Look low to the northwest. Backup is tomorrow at about 6:34 pm.", ""),
          ("22:17", 0, "Moonrise, after about three dark hours", "#today-sky")],
      "note": "The first full sea day is the busiest one for the gym, the Lido breakfast and card tables."},
     {"date": "2026-12-28", "utc": -7, "title": "At sea", "sub": "Tropic of Cancer and Land's End", "sea": 1,
@@ -34,7 +34,7 @@ DAYS = [
      "note": "Clocks probably go forward another hour tonight, ready for Puerto Vallarta. It's also Mexico's April Fools' Day."},
     {"date": "2026-12-29", "utc": -6, "title": "Puerto Vallarta", "sub": "In port 8 am to 5 pm, docked", "port": "pv",
      "events": [
-         ("06:55", 0, "Into Banderas Bay past the Marietas. Watch for humpbacks.", "#w-humpback"),
+         ("07:15", 0, "First light in Banderas Bay. Watch for humpbacks until docking.", "#w-humpback"),
          ("08:00", 1, "Docked at the marina, 3 miles north of the old town", "#pv-around"),
          ("15:45", 1, "Be back at the gate", ""),
          ("16:30", 1, "All aboard, normally", ""),
@@ -103,7 +103,7 @@ NOW = [
     ("2026-12-27", 13, 18, "Watch the left side", "Gray whales are heading for the lagoons there.", "#w-gray"),
     ("2026-12-28", 13, 15, "Land's End on the left", "The arch is about 6 miles off, so bring binoculars.", "map:crow"),
     ("2026-12-28", 15, 21, "Look over tomorrow's plans", "Follow one and this page will keep you on time.", "#pv-plans"),
-    ("2026-12-29", 5, 8, "Humpbacks in the bay", "The best whale hour of the week. Promenade, either side.", "#w-humpback"),
+    ("2026-12-29", 6.5, 8, "Humpbacks in the bay", "From first light, about 7:15, until docking. Promenade, either side.", "#w-humpback"),
     ("2026-12-29", 17, 19, "One more look for whales", "The ship crosses Banderas Bay again before dark.", "map:sundeck"),
     ("2026-12-29", 18, 24, "Look over Mazatlán", "Pick a plan tonight. Clocks go back an hour.", "#mz-plans"),
     ("2026-12-30", 17, 22, "Fiesta Bowl tonight", "Utah and Miami at 5:30 pm on TNT, if the ship shows it.", "#on-football"),
@@ -113,7 +113,7 @@ NOW = [
     ("2026-12-31", 17, 20, "Eat early", "Then the late evening is free.", "map:dining2"),
     ("2026-12-31", 21, 25, "Party or view?", "Countdown by the Lido Pool, or the calmer Crow's Nest.", "map:lidopool"),
     ("2027-01-01", 6, 10, "Last whale morning", "The lagoons are to the right on the way north.", "map:crow"),
-    ("2027-01-01", 9, 22, "Three playoff games today", "From 10 am ship time. Check your cabin TV first.", "#on-football"),
+    ("2027-01-01", 9, 22, "Three playoff games today", "From 10 am, or 9 if the clocks already went back. Try your cabin TV first.", "#on-football"),
     ("2027-01-01", 16, 22, "Check your account and pack", "It's in the Navigator app. Better tonight than in tomorrow's line.", "map:guest"),
     ("2027-01-02", 5, 12, "Getting off", "What happens this morning, and when.", "#sd-home"),
     ("2027-01-02", 7, 16, "A day in San Diego", "The Zoo, La Jolla or the harbor.", "#sd-home"),
@@ -140,7 +140,7 @@ NOW = [
     ("eve", 19, 23, "Look at the stars", "See when it's darkest tonight.", "#today-sky"),
     ("eve", 20, 24, "Live music on Deck 2", "Blues, rock and pianos, a few steps apart.", "map:bbking"),
     ("eve", 21, 24, "Late pizza", "Made to order until midnight, included.", "map:deli"),
-    ("eve", 0, 5, "Can't sleep?", "Room service runs all night. So does the sky.", "#today-sky"),
+    ("eve", 0, 5, "Can't sleep?", "Room service, or a look at the stars.", "#today-sky"),
 ]
 
 # Sunrise and sunset at the ship's estimated position, ship time (computed with ephem).
@@ -150,7 +150,7 @@ SUN = {"2026-12-26": ["6:49 am", "4:52 pm"], "2026-12-27": ["7:36 am", "5:54 pm"
 # Written from data/forecast.json by hand: rewrite when the forecast is fetched again.
 OUTLOOK = [
     "All three Mexican ports look dry and warm, 81 to 85°F, with rain chances under 5%.",
-    "The first two days at sea are breezy with 6 to 8 foot waves coming from behind, which is the easier way to take them.",
+    "The first night and Dec 27 are breezy, with 6 to 8 foot waves from behind, the easier way to take them. Dec 28 is calmer.",
     "The trip home is likely the bumpier part. By the evening of Jan 1, waves could reach 9 to 13 feet from ahead. If you get seasick, keep something for it handy.",
     "Cabo needs small boats to get ashore. A 5 to 9 foot swell is forecast offshore on Dec 31. The bay faces away from it, but rides can be slow, and captains do sometimes skip Cabo.",
     "The sea is far warmer than usual: about 70°F at La Jolla, where 59 is normal, and 84°F at Puerto Vallarta, where 78 is.",

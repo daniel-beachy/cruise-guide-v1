@@ -80,6 +80,11 @@ async def main():
                 .concat([...document.querySelectorAll('[data-map]')].map(b => b.dataset.map).filter(m => !/^(deck-|want-|q-|ship|\\d+$)/.test(m) && !KDG.map.find(m)))""")
             print("dead links:", dead)
             assert not dead, dead
+            # nothing the script writes may spoil the page, and plan steps keep the text they were built with
+            broken = await page.evaluate("""() => { const c = document.body.cloneNode(true); c.querySelectorAll('script, style').forEach(x => x.remove()); const all = c.textContent, st = [...document.querySelectorAll('.ptab [data-t]:not([data-d])')];
+                return [(all.match(/NaN|undefined|Invalid Date/g) || []).length, st.length, st.filter(e => !e.querySelector('dt, dd, b, time') || e.textContent.trim().length < 8).length]; }""")
+            print("broken text:", broken[0], "| plan steps:", broken[1], "empty:", broken[2])
+            assert not broken[0] and broken[1] > 50 and not broken[2], broken
             # quiz click
             await page.evaluate("location.hash='#play'")
             await page.click("#qOpts .opt >> nth=0")

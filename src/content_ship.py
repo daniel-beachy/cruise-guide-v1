@@ -13,8 +13,8 @@ APP = "Hours are in the Navigator app."
 VENUES = {
     # Deck A
     "medical": v("Medical Center", "Doctor and nurses, next to the forward elevators on the deck below Deck 1.", cost="Visits are billed.", aka="doctor nurse sick seasick medicine hurt emergency hospital"),
-    "tender-f": v("Forward tender platform", "One of the two doors at the waterline where the small boats to Cabo load.", "Cabo day. Go only when your group is called.", tip="The crew announces which platform is in use.", aka="tender boat cabo ashore", short="Tenders"),
-    "tender-m": v("Midship tender platform", "One of the two doors at the waterline where the small boats to Cabo load.", "Cabo day. Go only when your group is called.", tip="The crew announces which platform is in use.", aka="tender boat cabo ashore", short="Tenders"),
+    "tender-f": v("Forward tender platform", "One of the two places at the waterline where the small boats to Cabo load, with a door on each side of the ship.", "Cabo day. Go only when your group is called.", tip="The crew announces which platform is in use.", aka="tender boat cabo ashore", short="Tenders"),
+    "tender-m": v("Midship tender platform", "One of the two places at the waterline where the small boats to Cabo load, with a door on each side of the ship.", "Cabo day. Go only when your group is called.", tip="The crew announces which platform is in use.", aka="tender boat cabo ashore", short="Tenders"),
     # Deck 1
     "stuyvesant": v("Stuyvesant Room", "Small meeting room. A possible card room when nothing is booked in it.", "Check the door or the app.", "Free", aka="meeting cards", short="Stuyvesant"),
     "halfmoon": v("Half Moon Room", "Meeting room. On past sea days it hosted mahjong.", "Check the door or the app.", "Free", aka="meeting mahjong cards games", short="Half Moon"),

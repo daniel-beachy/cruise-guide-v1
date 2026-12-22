@@ -23,7 +23,7 @@ EVENING = [
     ("Pianos and requests", "From about 7:15 pm. Easy to drop in on for ten minutes.", "piano"),
     ("Rock and pop, late", "The band plays from about 8 pm to midnight.", "rolling"),
     ("Film by the pool", "On the big screen at about 8 pm, under the roof. Bring a layer.", "lidopool"),
-    ("A quiet drink", "The Tamarind Bar has sea views and few people before dinner. Taste is one of the emptier bars.", "tambar"),
+    ("A quiet drink", "The Tamarind Bar has sea views, and guests report it's quiet before dinner. Taste is another they call empty.", "tambar"),
     ("Late food", "Pizza until midnight on Deck 10, included. The Lido put out a late snack from 10:30 to 11:30 pm on an April sailing.", "deli"),
     ("Stars", "Saturn is up all evening and the moon rises later each night. The Night sky page says when it's darkest.", "sundeck"),
 ]
@@ -52,7 +52,7 @@ NYE_PLAN = [
 # ---------------------------------------------------------------- money
 INCLUDED = [
     ("Meals", "Dining Room, Lido Market, Dive-In burgers, New York Deli & Pizza, and the snacks at the Grand Dutch Café.", "deli"),
-    ("Room service", "Most of it, with breakfast from 6 to 11 am. A few dishes are marked with a price.", ""),
+    ("Room service", "Most dishes, with breakfast from 6 to 11 am. A few have a price. This comes from a suite menu, so yours may differ.", ""),
     ("Drinks", "Water, basic coffee and tea, iced tea, lemonade and milk.", "lidomarket"),
     ("Things to do", "Shows, bands, films, pools, gym, stretch and tai chi, trivia, pickleball with lessons, board games.", "court"),
     ("Navigator app", "The program, bookings and your account. It works on the ship's network with no internet plan.", ""),
@@ -71,7 +71,7 @@ EXTRA = [
     ("Wine or whisky tasting", "$35–49"),
     ("Yoga, cycling or Pilates class", "$20"),
     ("Bag of laundry, washed and folded", "$30–35"),
-    ("Opening your own wine", "$20 a bottle"),
+    ("Wine or champagne you bring aboard, 750 ml at most", "$20 a bottle"),
     ("Crew gratuity, per person per day", "$18, suites $20"),
 ]
 EXTRA_NOTE = "From 2026 menus and passenger reports, so check on board. Drinks and extra-cost restaurants add 20%, the spa 18%. Thermal suite and cabana prices weren't published."
@@ -95,7 +95,7 @@ WHALES = [
     ("When", "The first two hours of light, before the wind makes whitecaps. Every blow is easier to see on flat water.", ""),
     ("Dec 27", "Gray whales off Baja, going your way to the lagoons. The coast is to port (left), 14 miles or more away most of the day.", ""),
     ("Dec 28", "Land's End at about 2 pm, then the mouth of the Sea of Cortez. Humpbacks and dolphins are the ones to look for.", ""),
-    ("Dec 29", "Banderas Bay from about 7 am until docking, and again on the way out before dark. This is the best humpback water of the trip.", ""),
+    ("Dec 29", "Banderas Bay from first light, about 7:15, until docking at 8, and again on the way out, from 5 pm until dark. This is the best humpback water of the trip.", ""),
     ("Dec 31", "Cabo, from the tender and from the deck after sailing at 2 pm.", ""),
     ("How to look", "Scan slowly by eye for a puff or a splash, then raise the binoculars. Call it by the clock: the bow is 12.", ""),
 ]
@@ -107,7 +107,7 @@ STARS = [
 ]
 
 GAMES6 = [
-    ("Team trivia", "Around 4 pm by the pianos on past sailings. Six is usually the largest team.", "piano"),
+    ("Team trivia", "Around 4 pm by the pianos on past sailings. Ask how large a team can be.", "piano"),
     ("Pickleball round robin", "Doubles with two resting, swap every seven points. Paddles are free, lessons too.", "court"),
     ("Three pairs, three sports", "Ping-pong, cornhole and pickleball. Two points a win, losers buy the milkshakes.", "gelato"),
     ("Card night", "The Game Room, or a Deck 1 meeting room. Rules for good six-player games are under Play. Bring your own deck.", "gameroom"),
@@ -131,7 +131,7 @@ GOOD_TO_KNOW = [
 
 # ---------------------------------------------------------------- football. Kickoffs in Eastern time; build.py turns them into ship time
 CFP = [
-    {"bowl": "Fiesta Bowl", "date": "2026-12-30", "et": "19:30", "a": ("2", "Utah"), "b": ("7", "Miami"), "tv": "TNT", "note": "An hour and a half after leaving Mazatlán.", "sky": "Glendale, Arizona"},
+    {"bowl": "Fiesta Bowl", "date": "2026-12-30", "et": "19:30", "a": ("2", "Utah"), "b": ("7", "Miami"), "tv": "TNT", "note": "Half an hour after leaving Mazatlán.", "sky": "Glendale, Arizona"},
     {"bowl": "Cotton Bowl", "date": "2027-01-01", "et": "12:00", "a": ("3", "Notre Dame"), "b": ("11", "Iowa"), "tv": "TNT", "note": "First of three on New Year's Day.", "sky": "Arlington, Texas"},
     {"bowl": "Peach Bowl", "date": "2027-01-01", "et": "16:00", "a": ("1", "Georgia"), "b": ("8", "BYU"), "tv": "ABC, ESPN", "note": "The top seed's first game.", "sky": "Atlanta"},
     {"bowl": "Rose Bowl", "date": "2027-01-01", "et": "20:00", "a": ("4", "Wake Forest"), "b": ("5", "Texas"), "tv": "ESPN", "note": "Sunset is about 6 pm, so step outside at the start.", "sky": "Pasadena, California"},
@@ -163,6 +163,6 @@ MY_TEAMS = [
 WATCH = [
     "Try your cabin TV first, then the bars. Koningsdam has no sports bar, and Holland America doesn't promise any game.",
     "Ask Guest Services on the first day which games they'll show and where. Past guests have watched playoffs on the big screen over the Lido Pool on this class of ship.",
-    "ESPN, ABC, CBS and FOX are the likelier channels. Count on nothing that streams, such as Netflix, Prime Video or Peacock.",
+    "We couldn't confirm which channels the ship carries. ESPN is the likeliest, and at sea it can be an international version. The Fiesta and Cotton Bowls are on TNT. Don't count on anything that streams, such as Prime Video.",
     "The two semifinals are Jan 14 and 15, and the final is Jan 25, all after you're home.",
 ]

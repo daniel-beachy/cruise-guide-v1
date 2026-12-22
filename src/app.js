@@ -483,7 +483,7 @@
       $("#prep").classList.toggle("off", t > START);
 
       /* the week */
-      $$("[data-t]").forEach(function (n) { n.textContent = (n.dataset.x === "0" ? "~" : "") + clock(Number(n.dataset.t), n.dataset.d); });
+      $$("[data-t][data-d]").forEach(function (n) { n.textContent = (n.dataset.x === "0" ? "~" : "") + clock(Number(n.dataset.t), n.dataset.d); });
       $$(".evs [data-ms]").forEach(function (r) { r.classList.toggle("past", Number(r.dataset.ms) < t); });
       $$("[data-planfor]").forEach(function (p) {
         var k = p.dataset.planfor, m = planNow(k, t);

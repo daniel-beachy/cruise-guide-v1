@@ -5,7 +5,7 @@ VIBES = {
     "sd": [
         {"name": "Zoo morning", "effort": "Moderate", "pitch": "Pandas at opening, then lunch in the park.",
          "bring": ["Zoo tickets bought ahead", "Walking shoes"],
-         "blocks": [("7–8:30", "Walk off and get to the car", "Self-assist walk-off gets you off first if you carry your own bags."),
+         "blocks": [("After 7", "Walk off when called", "Self-assist walk-off gets you off first if you carry your own bags."),
                     ("9:00", "San Diego Zoo opens", "Check the Zoo app for when the panda line opens, then follow the route on this page. Parking is $16."),
                     ("Afternoon", "Optional: La Jolla Cove", "Sea lions and seals from the seawall, then fish tacos.")]},
         {"name": "Coast & sea lions", "effort": "Easy", "pitch": "The coast north of the city with sea lions and cliffs.",
@@ -42,7 +42,7 @@ SD_DISEMBARK = [
 SKY_TARGETS = [
     ("Saturn", "Evening, high in the south", "A steady, pale-gold point high in the south after sunset. It sets between midnight and 1 am. You need a telescope to see the rings."),
     ("Jupiter and Regulus", "Rises between 8:45 and 10 pm, in the east", "The brightest thing in the late-night sky, sitting about 3.5° (two finger-widths) from Regulus, the heart of Leo. Brace binoculars on the rail and look for up to four moons in a line."),
-    ("Mars", "Rises about an hour after Jupiter", "Orange-red, about 10° from Jupiter. It's brightening toward opposition in February 2027."),
+    ("Mars", "Rises about an hour after Jupiter", "Orange-red, about 13° from Jupiter. It's brightening toward opposition in February 2027."),
     ("Venus", "Before dawn, low in the southeast", "The 'morning star', far brighter than anything else in the sky. It rises between 3 and 4 am."),
     ("Canopus", "Around midnight, low in the south", "The second-brightest star in the night sky. It never rises north of about 37° N and barely clears San Diego's horizon, but off Mexico it climbs to about 15°."),
     ("Orion and Sirius", "Evening onward, east to south", "Orion is high by midnight; follow his belt down-left to Sirius, the brightest star."),
