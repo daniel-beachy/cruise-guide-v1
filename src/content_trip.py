@@ -48,7 +48,7 @@ SHIP_SPECS = [
     ("Speed", "18.0 kn service · 22.2 kn max"),
     ("Guests", "2,650 double occ."),
     ("Max aboard", "4,173 persons"),
-    ("Guest cabins", "1,331 (68.5% balcony)"),
+    ("Guest cabins, as published", "1,331 (68.5% balcony)"),
     ("Crew cabins", "588"),
     ("Builder", "Fincantieri, Marghera (Venice)"),
     ("Delivered", "March 31, 2016"),

@@ -55,16 +55,11 @@ PORTS["pv"] = {
         ("2016", "Hidden Beach limits", "The Marietas reopen with a 116-a-day cap and two closed days a week."),
     ],
     "getting": [
-        "The terminal is at Marina Vallarta, about 3 miles north of the Malecón. It's too far to walk in the heat.",
-        "Allow about 15 minutes from the ship to the street, and up to 40 when everyone gets off at once.",
-        "Marina restaurants and Playa de Oro are the only things within an easy walk.",
-        "Going south to Mismaloya or Boca, you follow the cliff road. One accident can block it, so come back early.",
+        "The terminal is at Marina Vallarta, 3 miles north of the Malecón. It's too far to walk.",
+        'Allow about 15 minutes from the ship to the street, and up to 40 when everyone gets off at once.',
     ],
     "snorkel": [
-        "Top spot: Los Arcos marine park, with reef fish, morays and sometimes rays or turtles. Visibility is about 5–15 m.",
-        "Marietas boats snorkel the outer reefs. Only the ship's own tour fits your hours, and Hidden Beach is closed on Tuesdays.",
-        "Bring your own masks for fit and hygiene. Skip fins: they're bulky and tours supply them.",
-        "Use mineral (zinc oxide) sunscreen or a rash guard. Protected parks require biodegradable sunscreen.",
+        'Modest. Los Arcos, by boat, has 20 to 50 feet of visibility on an average day, and tours supply the gear. No need to pack fins.',
     ],
     "eat": [
         ("Aguachile", "Raw shrimp 'cooked' in lime and chile."),
@@ -76,10 +71,10 @@ PORTS["pv"] = {
     ],
     "phrases": [("¿Dónde está el muelle?", "Where's the pier?"), ("Sin popote, por favor", "No straw, please"), ("¿Nos lleva al Malecón?", "Can you take us to the Malecón?")],
     "safety": [
-        "Jalisco is U.S. Level 3 (reconsider travel) for terrorism, crime and kidnapping, but the advisory places no restrictions on travel in Puerto Vallarta or neighboring Riviera Nayarit.",
-        "Jalisco is home base for the Jalisco New Generation Cartel (CJNG). When the army killed its leader, El Mencho, on Feb 22, 2026, cartel members set vehicles on fire at roadblocks across the state. In Puerto Vallarta visitors were told to shelter in place, most flights were canceled that day, and several cruise ships skipped the port. Flights were back to normal by Feb 24, and ships have long since returned: about 30 calls were expected this December.",
-        "Beach flags: green is safe, yellow is caution, red means stay out, and black means closed.",
-        "Use Uber or dispatched taxis rather than street hails. The Mexico page has a short list of what to do if something flares up while you're ashore.",
+        'Jalisco is U.S. Level 3, reconsider travel. The advisory puts no restrictions on Puerto Vallarta itself.',
+        'On Feb 22, 2026 the army killed the leader of the Jalisco New Generation Cartel, and its members burned vehicles at roadblocks across the state. Flights were back to normal by Feb 24, and cruise ships have long since returned.',
+        'Beach flags: green is safe, yellow is caution, red means stay out, black means closed.',
+        'Use Uber or dispatched taxis rather than street hails.',
     ],
     "plan": {
         "open": "08:00", "close": "17:00", "back": "15:45", "aboard": "16:30", "utc": -6,
@@ -142,14 +137,11 @@ PORTS["mz"] = {
         ("2012", "Baluarte Bridge", "The record-height bridge links Mazatlán to Durango."),
     ],
     "getting": [
-        "A free tram runs from the ship through the commercial port to the terminal gate.",
-        "From the gate, follow the painted blue line about 1 mile (15–20 min) to Plazuela Machado.",
-        "Three ships are due, so allow extra time for the tram both ways.",
-        "Plan to be back at the port gate by 3:45. The tram and the gangway still take a while.",
+        'A free tram runs from the ship through the commercial port to the gate.',
+        'From the gate, a painted blue line leads about a mile (15–20 minutes) to Plazuela Machado.',
     ],
     "snorkel": [
-        "This is the weakest snorkel port. Make it your town and food day.",
-        "Deer Island tours include a little snorkeling, but the island is outside the area named in the advisory.",
+        'Poor. Skip it here.',
     ],
     "eat": [
         ("Aguachile", "Sinaloa's own. Order it verde (green chile) or negro (with soy and chiltepín)."),
@@ -162,13 +154,9 @@ PORTS["mz"] = {
     ],
     "phrases": [("¿Cuánto por la pulmonía?", "How much for the open-air taxi?"), ("Una ballena, por favor", "A 'whale' beer, please"), ("¿Está picoso?", "Is it spicy?")],
     "safety": [
-        "Sinaloa is U.S. Level 4, Do not travel, for terrorism and crime. U.S. government staff may visit only two parts of Mazatlán: the historic center, from Avenida Gutiérrez Nájera to the ocean, and the Malecón as far as Route 503. Nothing in the wording is specific to cruise guests, but it's a sensible line to follow, and the ideas here do.",
-        "Why: the Sinaloa Cartel split into warring factions in September 2024, after its co-founder Ismael 'El Mayo' Zambada ended up in U.S. custody. He says El Chapo's son kidnapped him and flew him to Texas. Since then Los Chapitos (El Chapo's sons) and Los Mayos (Zambada's faction) have fought for control of the state.",
-        "Two years in, state figures count about 3,700 homicides and about 4,000 people missing statewide, and roughly 7,000 businesses have closed. Most of the violence is in and around Culiacán, the state capital, about 200 km north.",
-        "Mazatlán has had spillover. After killings peaked in July 2026, the Navy sent more than 1,700 personnel to the city in August. The U.S. Embassy has also warned of armed carjackings and roadblocks on Highway 15 between Culiacán and Mazatlán.",
-        "December 2026 has been violent. Four people were killed across the city on Dec 19, one of them shot in the old town near Paseo Claussen. On the night of Dec 20 a restaurant worker was shot dead on the Malecón, on Avenida del Mar. We found no reports of visitors hurt, and cruise ships were still calling.",
-        "Deer Island, Stone Island and the mountain towns aren't named in the advisory, and it isn't clear that El Faro hill counts as the historic center. The plans here leave them out.",
-        "Some websites claim Sinaloa dropped to Level 3 in 2026. That's false. Recheck travel.state.gov the week you sail.",
+        'Sinaloa is U.S. Level 4, Do not travel, for terrorism and crime. U.S. government staff may visit only two parts of Mazatlán: the historic center, from Avenida Gutiérrez Nájera to the ocean, and the Malecón as far as Route 503.',
+        "Why: the Sinaloa Cartel split in September 2024, after its co-founder Ismael 'El Mayo' Zambada ended up in U.S. custody. His faction and El Chapo's sons have fought for the state since. State figures count about 3,700 homicides and 4,000 people missing, mostly in and around Culiacán, 200 km north.",
+        'Mazatlán has had spillover, and more than 1,700 Navy personnel were sent in August. Four people were killed across the city on Dec 19, one of them near Paseo Claussen, and a restaurant worker was shot dead on the Malecón, on Avenida del Mar, on the night of Dec 20. We found no reports of visitors hurt.',
     ],
     "plan": {
         "open": "08:00", "close": "17:00", "back": "15:45", "aboard": "16:30", "utc": -7,
@@ -181,7 +169,7 @@ PORTS["cb"] = {
     "tagline": "Granite at the end of a 1,250 km peninsula, where two seas meet.",
     "overview": [
         "Land's End is the tip of the 1,250 km (775 mi) Baja peninsula. The Pacific meets the Sea of Cortez at El Arco, the granite arch. San José del Cabo lies about 30 km east along the resort Corridor, and the two towns together form the municipality of Los Cabos.",
-        "You anchor in the bay and take a tender into the marina, right in town. It's a short day, so pick one water activity and one food stop.",
+        "You anchor in the bay and take a tender into the marina, right in town.",
     ],
     "known": ["El Arco", "Lover's Beach", "Marlin fishing", "Humpback whales", "Sea lions", "Fish tacos", "Damiana", "Marina nightlife", "Desert golf"],
     "stats": [
@@ -230,15 +218,13 @@ PORTS["cb"] = {
         ("1980s–now", "Los Cabos", "Planned resort development, an international airport and a population boom."),
     ],
     "getting": [
-        "The ship anchors near El Arco. The tender ride is 10–15 minutes and lands in the marina, right in town.",
-        "Usable time ashore is about 8:30 to 12:30. The last tender is likely around 1:15–1:30; the daily program has the real time.",
-        "You need about 10–15 minutes on foot for most places in this guide. Médano Beach is 30.",
-        "If the swell is up, tenders can be delayed or the stop dropped. That's the captain's call on the day.",
+        'The ship anchors near the Arch. The tender ride is 10–15 minutes and lands in the marina, right in town.',
+        'The last tender is likely around 1:15–1:30. The daily program has the real time.',
+        "If the swell is up, tenders can be delayed or the stop dropped. That's the captain's call.",
     ],
     "snorkel": [
-        "Go by boat to the roped-off snorkel area near Pelican Rock. The water is unusually warm this year, about 80°F on Dec 20.",
-        "For a free look from shore, El Corsario beach is calm and seven minutes' walk. Bring your own mask.",
-        "Santa María and Chileno bays are clearer, but only the ship's tour makes them safe on the clock.",
+        'Fair. Boats go to Pelican Rock, with roughly 30 to 50 feet of visibility, and supply the gear. No need to pack fins.',
+        'A mask is enough for a look around at El Corsario beach. Santa María and Chileno bays are clearer, but only a ship tour fits the hours.',
     ],
     "eat": [
         ("Baja fish tacos", "Battered, with cabbage and crema."),
@@ -249,8 +235,7 @@ PORTS["cb"] = {
         ("Baja craft beer", "A strong local scene."),
     ],
     "phrases": [("¿A qué hora sale la última lancha?", "What time does the last boat leave?"), ("¡Feliz Año Nuevo!", "Happy New Year!"), ("Doce uvas, por favor", "Twelve grapes, please")],
-    "safety": ["Baja California Sur is U.S. Level 2 with no specific restrictions.", "Never swim at Divorce Beach or anywhere on the Pacific side.", "Keep to the water-taxi and tour stands on the docks, and count life jackets before you board a small boat."],
-    "nye": "Cabo's big event is the midnight fireworks over Médano Beach, plus beach-club parties and fireworks cruises. You'll be at sea by then. Town is festive and busy from midday. Twelve grapes at midnight is the tradition: ask on board first, since fresh fruit from shore may not be allowed.",
+    "safety": ["Baja California Sur is U.S. Level 2 with no specific restrictions.", "Never swim at Divorce Beach or anywhere on the Pacific side."],
     "plan": {
         "open": "07:00", "close": "14:00", "back": "12:30", "aboard": "13:30", "utc": -7,
     },
@@ -316,10 +301,9 @@ PORTS["sd"] = {
 ZOO = {
     "stats": [("100", "acres"), ("12,000+", "animals"), ("680+", "species & subspecies"), ("700,000+", "plants"), ("1916", "founded"), ("$78", "adult day pass")],
     "practical": [
-        "Hours: 9 am – 8 pm during Jungle Bells, the holiday lights, which run through Jan 3. Check Jan 2 on the Zoo's site.",
-        "Tickets: 1-Day Pass $78 adult / $68 child, including the Guided Bus Tour and the Skyfari aerial tram. Buy online ahead.",
-        "Parking: $16 a car in the Zoo's own lot. City lots in Balboa Park are free from Jan 1, 2027, though old pay signs may still be up. Inspiration Point is one of them, about a mile south.",
-        "Animals are most active in the first two hours after opening.",
+        "Hours: 9 am – 8 pm, for the holiday lights that run through Jan 3.",
+        "Tickets: $78 adult, $68 child, with the bus tour and the Skyfari aerial tram.",
+        "Parking: $16 a car in the Zoo's lot. City lots in Balboa Park are free from Jan 1; Inspiration Point is about a mile south.",
     ],
     "route": [
         ("9:00", "Panda Ridge", "Yun Chuan and Xin Bao, plus red pandas. The viewing line may not open until 9:30 or 10:30, so check the Zoo app first. On busy days, scan the QR code for a free timed ticket."),
@@ -360,9 +344,9 @@ ZOO = {
         "Bai Yun and Gao Gao, the earlier panda pair, lived here from 1996 to 2019.",
         "In 2024, Yun Chuan and Xin Bao were the first pandas to enter the U.S. in 21 years.",
     ],
-    "safari": "The Safari Park (15500 San Pasqual Valley Rd., Escondido) is 35 miles from the Zoo, 45–60 minutes. It's open 9–5 with $20 parking: giraffes, rhinos and antelope in open savanna. It sits on I-15, so you could keep going to LA afterward. You can't do both parks well in one day, so pick the Zoo for the pandas.",
+    "safari": "The Safari Park (15500 San Pasqual Valley Rd., Escondido) is 35 miles from the Zoo, 45–60 minutes. It's open 9–5 with $20 parking: giraffes, rhinos and antelope in open savanna.",
     "more": [
-        ("La Jolla Cove", "Sea lions and seals from the seawall (Children's Pool is closed for pupping). The water was about 70°F on Dec 20, some 10 degrees above normal, so snorkeling for garibaldi is realistic with a thin rented wetsuit from a La Jolla Shores shop. Swells were large in late December: go only on a calm day."),
+        ("La Jolla Cove", "Sea lions and seals from the seawall (Children's Pool is closed for pupping)."),
         ("Birch Aquarium", "Scripps' aquarium, about 1.5–2 hours."),
         ("Torrey Pines Reserve", "Clifftop trails above the beach. Watch for gray whales offshore."),
         ("USS Midway Museum", "Next to the cruise terminal. Allow 2–3 hours; the engineering spaces are the draw."),
@@ -414,22 +398,18 @@ MEXICO = {
         ("Disculpe", "Excuse me"), ("Gracias, muy amable", "Thanks, that's kind"),
     ],
     "advisory": [
-        ("Mexico overall", "Level 2", "Reasons listed: terrorism, crime and kidnapping. Violent crime (homicide, kidnapping, carjacking, robbery) happens in many parts of the country. U.S. government staff must use dispatched taxis or ride apps and can't drive between cities after dark."),
-        ("Jalisco · Puerto Vallarta", "Level 3", "Terrorism, crime and kidnapping. Jalisco is the CJNG cartel's home state; gang battles have reached tourist areas of Guadalajara, and U.S. citizens have been kidnapped. The advisory puts no restrictions on Puerto Vallarta itself."),
-        ("Sinaloa · Mazatlán", "Level 4", "Terrorism and crime. An internal Sinaloa Cartel war since September 2024 has left about 3,700 people dead and 4,000 missing statewide. U.S. government staff may visit only the historic center and the Malecón in Mazatlán."),
-        ("Baja California Sur · Cabo", "Level 2", "Terrorism and crime. No specific restrictions for travel anywhere in the state."),
+        ("Mexico overall", "Level 2", "Terrorism, crime and kidnapping. U.S. government staff must use dispatched taxis or ride apps."),
+        ("Jalisco · Puerto Vallarta", "Level 3", "Terrorism, crime and kidnapping. No restrictions on Puerto Vallarta itself."),
+        ("Sinaloa · Mazatlán", "Level 4", "Terrorism and crime. In Mazatlán, U.S. government staff may visit only the historic center and the Malecón."),
+        ("Baja California Sur · Cabo", "Level 2", "Terrorism and crime. No restrictions."),
     ],
     "advisory_why": [
-        ("Why 'terrorism'?", "In February 2025 the U.S. designated the Sinaloa Cartel, the Jalisco New Generation Cartel (CJNG) and several other cartels as Foreign Terrorist Organizations. Since then 'terrorism' appears in the advisory wording for most of Mexico."),
-        ("What the levels mean", "Level 1 is normal precautions and Level 4 is do not travel. The restrictions under each state are the rules for U.S. government employees, which the State Department suggests visitors follow."),
-        ("Why Sinaloa is Level 4", "Since Sept 9, 2024, two Sinaloa Cartel factions, Los Chapitos and Los Mayos, have been at war. It began after co-founder Ismael 'El Mayo' Zambada was flown to Texas and arrested; he says El Chapo's son kidnapped him. Most violence is in and around Culiacán."),
-        ("Jalisco's big day in 2026", "On Feb 22, 2026, the army killed CJNG leader 'El Mencho'. Cartel members burned vehicles at roadblocks across Jalisco, visitors in Puerto Vallarta sheltered in place, and most flights that day were canceled. Several cruise ships skipped the port. Flights were back to normal by Feb 24."),
+        ("Why 'terrorism'?", "In February 2025 the U.S. designated the Sinaloa Cartel, the Jalisco New Generation Cartel and several others as Foreign Terrorist Organizations."),
+        ("Why Sinaloa is Level 4", "Two factions of the Sinaloa Cartel have been at war since September 2024. Most of the violence is in and around Culiacán."),
     ],
     "flare": [
-        "Burning vehicles or roadblocks (narcobloqueos) are aimed at police and soldiers. Go indoors, to a hotel, restaurant or shop, and wait rather than trying to get past.",
-        "The ship is the safest place to be. Head back once roads are clear, and tell the ship if you'll be late; the port agent's number is in the daily program.",
+        "Go indoors, to a hotel, restaurant or shop, and wait. Don't try to get past a roadblock.",
+        "The ship is the safest place to be. Head back once roads are clear. The port agent's number is in the daily program.",
         "Call 911 for emergencies; it works in Mexico.",
-        "Before you go, enroll in the State Department's STEP program to get alerts, and save the U.S. consular agency contacts for Puerto Vallarta, Mazatlán and Los Cabos from travel.state.gov.",
-        "Keep phones charged and share your location within the group while ashore.",
     ],
 }

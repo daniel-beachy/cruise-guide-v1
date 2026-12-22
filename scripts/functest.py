@@ -27,6 +27,9 @@ async def main():
                 g = await page.evaluate("['gTotal','gEng','gFuel','gGpm','gPmpg','gLeg'].map(i=>document.getElementById(i).textContent).join(' | ')")
                 print('speed', v, '->', g)
             # packing persistence
+            await page.evaluate("location.hash='#today-voyage'"); await page.wait_for_timeout(300)
+            print('plates:', await page.evaluate("""() => [0, 300, 600].map(v => { const r = document.getElementById('plR'); r.value = v; r.dispatchEvent(new Event('input'));
+                return document.getElementById('plT').textContent + ' ' + document.getElementById('plD').textContent; })"""))
             await page.evaluate("location.hash='#pack'")
             await page.check("#pk0-0")
             await page.check("#pk2-0")

@@ -90,7 +90,7 @@ QUIZ = [
 PACKING = [
     ("Documents", ["Passport", "Driver's license or other photo ID", "Holland America boarding pass and luggage tags", "Flight or travel bookings", "Offline copies of everything"]),
     ("Money", ["Credit card with no foreign transaction fees", "Small-bill pesos from a bank ATM"]),
-    ("Snorkel kit", ["Mask, snorkel and anti-fog", "Sunscreen", "Water shoes", "Dry bag and waterproof phone pouch"]),
+    ("Beach", ["Swim mask", "Sunscreen", "Water shoes", "Dry bag and waterproof phone pouch"]),
     ("Clothes", ["Swimsuits, clothes for seven days", "Sun hat and sunglasses", "Something dressy for the dining room and New Year's Eve", "Sandals, comfortable walking shoes", "Light jacket or rain coat"]),
     ("Gear & tech", ["Binoculars", "Power bank", "Charging cables", "Headphones"]),
     ("Health", ["Small first-aid kit and medications", "After-sun / aloe"]),
@@ -98,16 +98,14 @@ PACKING = [
 ]
 
 DOWNLOADS = [
-    ("Holland America Navigator", "Log in at home. Aboard, it runs on the ship's network without a paid Wi-Fi plan: daily program, deck plans, bookings, your account."),
-    ("Apple Translate: Spanish", "Download the Spanish (Mexico) language for offline use, plus Spanish (Spain) if you like. Camera text translation also works offline."),
-    ("Offline maps", "Apple Maps or Google Maps offline areas for San Diego, Puerto Vallarta, Mazatlán and Cabo."),
-    ("Sky Guide", "Works fully offline at sea. Stellarium Mobile is a free backup."),
+    ("Holland America Navigator", "Log in at home. Aboard it needs no Wi-Fi plan."),
+    ("Apple Translate: Spanish", "Download Spanish for offline use. The camera works offline too."),
+    ("Offline maps", "San Diego, Puerto Vallarta, Mazatlán and Cabo, in Apple or Google Maps."),
+    ("Sky Guide", "Names the stars, offline."),
     ("Uber", "Add a payment method before you leave."),
-    ("Merlin Bird ID + Seek", "Download the Mexico and California bird packs in Merlin."),
-    ("Optional: offline AI and Wikipedia", "An on-device AI chat app for quick questions, and Kiwix with an offline Wikipedia file to check facts."),
-    ("Entertainment", "Music, podcasts, shows and books downloaded to the phone."),
-    ("This guide", "Save it to your home screen or Files (see below)."),
-    ("Screenshots", "Tickets, tour vouchers, parking confirmations and boarding passes."),
+    ("Merlin Bird ID and Seek", "With the Mexico and California bird packs."),
+    ("Entertainment", "Music, podcasts, shows and books."),
+    ("Screenshots", "Tickets, vouchers, parking and boarding passes."),
 ]
 
 GAMES = [

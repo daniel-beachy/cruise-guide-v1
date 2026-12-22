@@ -255,32 +255,111 @@
     update();
   })();
 
-  /* ---------------- tectonics ---------------- */
+  /* ---------------- plates: Baja's last six million years ---------------- */
   (function () {
-    var r = $("#tectR"), g = $("#bajaPlate");
-    if (!r || !g) return;
-    var dx = Number(g.dataset.dx), dy = Number(g.dataset.dy), anim = null;
-    function upd() {
-      var f = Number(r.value) / 60, ma = (Number(r.value) / 10).toFixed(1);
-      g.setAttribute("transform", "translate(" + (dx * f).toFixed(1) + "," + (dy * f).toFixed(1) + ")");
-      var lab = f === 0 ? "Today" : ma + " million years ago";
-      $("#tectOut").textContent = f === 0 ? "today" : ma + " million years ago · Baja " + Math.round(300 * f) + " km southeast";
-      $("#tectLabel").textContent = lab;
-      $("#tectArrow").style.opacity = f === 0 ? 1 : 0.25;
+    var cv = $("#plateCv"), P = D.plate;
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), K = P.k[0], TX = P.k[1], TY = P.k[2], RAD = Math.PI / 180, MAX = 6, RATE = 0.749 * RAD;
+    var X0 = 72, Y0 = 76, W = 328, H = 348, r = $("#plR"), anim = null, played = false;
+    function vec(lo, la) { lo *= RAD; la *= RAD; return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)]; }
+    function un(x, y) { return vec((x - TX) / K / RAD, (2 * Math.atan(Math.exp((TY - y) / K)) - Math.PI / 2) / RAD); }
+    // Pacific-North America rotation pole (NUVEL-1A). A positive angle turns the clock back.
+    var ax = vec(-78.2, 48.7);
+    function rot(v, a) {
+      var c = Math.cos(a), s = Math.sin(a), d = (v[0] * ax[0] + v[1] * ax[1] + v[2] * ax[2]) * (1 - c);
+      return [v[0] * c + (ax[1] * v[2] - ax[2] * v[1]) * s + ax[0] * d, v[1] * c + (ax[2] * v[0] - ax[0] * v[2]) * s + ax[1] * d, v[2] * c + (ax[0] * v[1] - ax[1] * v[0]) * s + ax[2] * d];
     }
-    r.addEventListener("input", function () { if (anim) { cancelAnimationFrame(anim); anim = null; } upd(); });
-    $("#tectPlay").addEventListener("click", function () {
-      if (anim) { cancelAnimationFrame(anim); anim = null; return; }
-      var t0 = performance.now(), D1 = 4000, HOLD = 1200;
-      var step = function (t) {
-        var e = t - t0, v;
-        if (e < D1) v = 60 * (e / D1); else if (e < D1 + HOLD) v = 60; else if (e < 2 * D1 + HOLD) v = 60 * (1 - (e - D1 - HOLD) / D1); else v = 0;
-        r.value = Math.round(v); upd();
-        if (e < 2 * D1 + HOLD) anim = requestAnimationFrame(step); else anim = null;
-      };
-      anim = requestAnimationFrame(step);
-    });
-    upd();
+    function px(v) { return [Math.atan2(v[1], v[0]) * K + TX, TY - K * Math.log(Math.tan(Math.PI / 4 + Math.asin(v[2]) / 2))]; }
+    function rings(d) {
+      return d.split("M").slice(1).map(function (q) { return q.replace("Z", "").split("L").map(function (c) { c = c.split(","); return un(+c[0], +c[1]); }); });
+    }
+    var base = rings(P.base), baja = rings(P.baja), steps = P.steps.map(function (s) { return [s[0], vec(s[1][0], s[1][1]), vec(s[2][0], s[2][1])]; });
+    var north = P.steps.filter(function (s) { return s[1][1] > 31.3; }).map(function (s) { return s[1]; }).concat([[-114.118, 31.356]]);
+    var west = [[-125, 34.04]].concat(north, [[-125, 31.356]]).map(function (p) { return vec(p[0], p[1]); });
+    var east = [[-100, 34.04]].concat(north, [[-114.118, 15], [-100, 15]]).map(function (p) { return vec(p[0], p[1]); });
+    var cabo = vec(-109.915, 22.88), pv = vec(-105.252, 20.654), mz = vec(-106.42, 23.19);
+    function trace(list, a) {
+      ctx.beginPath();
+      list.forEach(function (g) { g.forEach(function (v, i) { var p = px(a ? rot(v, a) : v); ctx[i ? "lineTo" : "moveTo"](p[0], p[1]); }); ctx.closePath(); });
+    }
+    var look;
+    function css(n) { return look.getPropertyValue(n).trim(); }
+    function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+    function mix(a, b, f) { a = rgb(a); b = rgb(b); return "rgb(" + a.map(function (v, i) { return Math.round(v * f + b[i] * (1 - f)); }).join(",") + ")"; }
+    function tag(t, x, y, align, color, bold) {
+      ctx.font = (bold ? "700 " : "600 ") + "11px " + css("--f-body"); ctx.textAlign = align; ctx.lineWidth = 3; ctx.lineJoin = "round";
+      ctx.strokeStyle = css("--paper"); ctx.fillStyle = color; ctx.strokeText(t, x, y); ctx.fillText(t, x, y);
+    }
+    function dot(p, c) { ctx.beginPath(); ctx.arc(p[0], p[1], 3.6, 0, 7); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = css("--card"); ctx.stroke(); }
+    function draw() {
+      var ma = MAX * (1 - r.value / 600), now = RATE * ma, box = cv.clientWidth, dpr = Math.min(3, window.devicePixelRatio || 1);
+      if (!box) return;
+      look = getComputedStyle(cv);
+      if (cv.width !== Math.round(box * dpr)) { cv.width = Math.round(box * dpr); cv.height = Math.round(box * H / W * dpr); }
+      var z = cv.width / W, sea = css("--water"), land = css("--land"), hot = css("--accent"), ink = css("--ink");
+      ctx.setTransform(z, 0, 0, z, -X0 * z, -Y0 * z);
+      ctx.fillStyle = sea; ctx.fillRect(X0, Y0, W, H);
+      // seafloor made since: each ridge sweeps a strip onto both plates, half the motion each
+      var N = 12;
+      for (var i = N - 1; i >= 0; i--) {
+        var a1 = Math.max(ma, i * MAX / N), a2 = (i + 1) * MAX / N;
+        if (a2 <= ma) continue;
+        ctx.fillStyle = ctx.strokeStyle = mix(hot, css("--sea"), Math.pow(1 - (a1 + a2) / 2 / MAX, 1.3)); ctx.lineWidth = 0.4;
+        steps.forEach(function (s) {
+          if (!s[0]) return;
+          [[RATE * a1 / 2, RATE * a2 / 2], [now - RATE * a1 / 2, now - RATE * a2 / 2]].forEach(function (g) {
+            var q = [px(rot(s[1], g[0])), px(rot(s[2], g[0])), px(rot(s[2], g[1])), px(rot(s[1], g[1]))];
+            ctx.beginPath(); q.forEach(function (p, j) { ctx[j ? "lineTo" : "moveTo"](p[0], p[1]); }); ctx.closePath(); ctx.fill(); ctx.stroke();
+          });
+        });
+      }
+      // land: mainland stays, everything west of the boundary moves
+      ctx.lineWidth = 0.7; ctx.strokeStyle = css("--land-edge"); ctx.fillStyle = land;
+      ctx.save(); trace([east]); ctx.clip(); trace(base); ctx.stroke(); ctx.fill(); ctx.restore();
+      ctx.fillStyle = mix(css("--c-cb"), land, 0.3);
+      trace(baja, now); ctx.stroke();
+      ctx.save(); trace([west], now); ctx.clip(); trace(base, now); ctx.stroke(); ctx.fill(); ctx.restore();
+      trace(baja, now); ctx.fill();
+      // the boundary itself
+      steps.forEach(function (s) {
+        var p = px(rot(s[1], now / 2)), q = px(rot(s[2], now / 2));
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.lineCap = "round";
+        ctx.lineWidth = s[0] ? 3 : 1; ctx.strokeStyle = s[0] ? hot : ink; ctx.stroke();
+      });
+      if (ma < 0.4) {
+        ctx.globalAlpha = 1 - ma / 0.4; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.2; ctx.strokeStyle = ink;
+        P.tracks.forEach(function (t) { ctx.beginPath(); t.forEach(function (p, i) { ctx[i ? "lineTo" : "moveTo"](p[0], p[1]); }); ctx.stroke(); });
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+      }
+      var c = rot(cabo, now), pc = px(c), pp = px(pv), pm = px(mz);
+      dot(pc, hot); dot(pp, ink); dot(pm, ink);
+      tag("Cabo", pc[0] - 7, pc[1] + 12, "end", ink, true); tag("Puerto Vallarta", 394, pp[1] + 16, "end", ink, true); tag("Mazatlán", 395, pm[1] - 8, "end", ink, true);
+      tag("Pacific plate", X0 + 12, 330, "start", css("--ink-2")); tag("North American plate", 392, Y0 + 22, "end", css("--ink-2"));
+      var km = 6371 * Math.acos(c[0] * pv[0] + c[1] * pv[1] + c[2] * pv[2]);
+      $("#plT").textContent = ma < 0.05 ? "Today" : ma.toFixed(1) + " million years ago";
+      $("#plD").textContent = Math.round(km / 10) * 10 + " km";
+    }
+    function stop() { if (anim) cancelAnimationFrame(anim); anim = null; $("#plPlay").textContent = "Play"; }
+    function play() {
+      var t0 = null;
+      $("#plPlay").textContent = "Pause"; r.value = 0;
+      anim = requestAnimationFrame(function step(t) {
+        if (t0 === null) t0 = t;
+        var f = Math.max(0, Math.min(1, (t - t0 - 900) / 8000));
+        r.value = Math.round(600 * f); draw();
+        if (f < 1) anim = requestAnimationFrame(step); else stop();
+      });
+    }
+    r.addEventListener("input", function () { stop(); draw(); });
+    $("#plPlay").addEventListener("click", function () { if (anim) stop(); else play(); });
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(cv); else window.addEventListener("resize", draw);
+    var dark = window.matchMedia("(prefers-color-scheme: dark)"); if (dark.addEventListener) dark.addEventListener("change", draw);
+    // plays once by itself when it first comes into view
+    if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var io = new IntersectionObserver(function (es) { if (!played && es[0].isIntersecting) { played = true; io.disconnect(); play(); } }, { threshold: 0.7 });
+      io.observe(cv);
+    }
+    draw();
   })();
 
   /* ---------------- ideas: filter and save ---------------- */

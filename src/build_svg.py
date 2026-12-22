@@ -75,30 +75,6 @@ def route_svg(m, pois_along):
     return "".join(out)
 
 
-# ---------------------------------------------------------------- tectonics
-def tect_svg(m):
-    r, t = m["route"], m["tect"]
-    W, H = r["width"], r["height"]
-    p = r["pts"]
-    out = [f'<svg class="map" id="tectSvg" viewBox="0 0 {W} {H}" role="img" aria-label="Baja California sliding back southeast against mainland Mexico as you rewind six million years.">']
-    out.append(f'<rect class="sea" width="{W}" height="{H}"/>')
-    out.append(f'<path class="land" d="{t["base"]}"/>')
-    out.append(f'<g id="bajaPlate" data-dx="{t["dx"]}" data-dy="{t["dy"]}"><path class="land" style="fill:color-mix(in srgb, var(--accent) 22%, var(--land));stroke:var(--accent)" d="{t["baja"]}"/></g>')
-    x, y = p["L_bcs"]
-    out.append(f'<text class="d halo" x="40" y="250" style="fill:var(--accent)">PACIFIC PLATE</text>')
-    out.append(f'<text class="d halo" x="394" y="150" text-anchor="end" style="fill:var(--ink-2)">NORTH AMERICAN PLATE</text>')
-    out.append(f'<g id="tectArrow"><line x1="150" y1="300" x2="118" y2="258" stroke="var(--accent)" stroke-width="2" marker-end="url(#ah)"/></g>')
-    out.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>')
-    out.append(f'<text class="halo" id="tectLabel" x="{W - 10}" y="28" text-anchor="end" font-weight="700" style="font-family:var(--f-data);font-size:13px">Today</text>')
-    for k in ("pv", "mz"):
-        px, py = p[k]
-        out.append(f'<circle class="pmark" cx="{px}" cy="{py}" r="3"/>')
-    out.append(f'<text class="s halo" x="{p["pv"][0] - 6}" y="{p["pv"][1] + 12}" text-anchor="end">Puerto Vallarta</text>')
-    out.append(f'<text class="s halo" x="{p["mz"][0] + 6}" y="{p["mz"][1] + 3}">Mazatlán</text>')
-    out.append("</svg>")
-    return "".join(out)
-
-
 # ---------------------------------------------------------------- PV map
 def pv_svg(m):
     v = m["pv"]

@@ -17,7 +17,7 @@ personal goes in the source: cabin numbers are typed in on each phone and saved 
 | --- | --- |
 | Route calls and points of interest, ship specs and facts, Holland America facts, cabin-card labels, site URL | `src/content_trip.py` |
 | Today page: each day's timeline, "good right now" rules, before-you-sail list, sun times, written outlook | `src/content_today.py` |
-| Life on board (sea days, evenings, New Year's Eve, costs, crowds, whales, stars, games) and football | `src/content_onboard.py` |
+| Life on board (sea days, evenings, New Year's Eve, costs, whales, good to know) and football kickoffs | `src/content_onboard.py` |
 | Weather, waves and sea temperature along the route (fetched by `scripts/forecast.py`) | `data/forecast.json` |
 | Ship map: hulls, rooms, corridors, stairs, elevators of every deck, drawn for this guide (units of 0.4 m, bow at the top) | `src/ship_plan.py`, cabins in `data/ship-cabins.json` |
 | Ship map: what each place is, hours, prices, search answers, quick picks | `src/content_ship.py` |
@@ -33,6 +33,7 @@ personal goes in the source: cabin numbers are typed in on each phone and saved 
 | Page script / styles | `src/app.js`, `src/styles.css` |
 | Projected coastline + route data (generated once by `scripts/maps.mjs`) | `data/build-maps.json` |
 | Wildlife photos (Wikimedia Commons; credits in `PHOTO_CREDITS` in `build.py`) | `photos/` |
+| Pacific–North America plate boundary for the Sea of Cortez animation (Bird 2003, ODC-By; the credit is in the colophon). The animation is in `app.js`: Baja turned about the NUVEL-1A pole | `data/plate-boundary.json` |
 | Embedded fonts (OFL) | `fonts/` |
 
 ```bash
@@ -78,6 +79,9 @@ Then open https://daniel-beachy.github.io/cruise-guide-v1/ and confirm the chang
 
 ## Content rules (from Daniel)
 
+- **Keep it short** (Dec 21, 2026): facts, times, maps and plans, not advice. No paragraphs on things people already know,
+  such as where to watch football. Safety notes stay, kept brief.
+- Each port's first plan is an easy beach day for a group that stays together; then the most interesting sights.
 - Write for anyone in the group. No "your family"/"the adventurous four" splits; port days use 2–3
   **vibes** (Easy, Active, Chill, etc.) with loose ideas, nothing presented as booked.
 - No animal-welfare editorializing; captive encounters and horseback rides are fine to list.
