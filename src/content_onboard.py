@@ -95,6 +95,6 @@ NFL = [
     ("2026-12-31", "20:15", "", "Ravens at Bengals", "Prime Video"),
 ]
 MY_TEAMS = [
-    ("Broncos", "At New England on Jan 2 or 3. The NFL hadn't set the day by Dec 21."),
-    ("Seahawks", "At Carolina on Sunday, Jan 3 at 10 am Pacific, FOX."),
+    ("Broncos", "At New England on Sunday, Jan 3 at 5:20 pm Pacific, NBC."),
+    ("Seahawks", "At Carolina on Sunday, Jan 3 at 10 am Pacific, CBS."),
 ]

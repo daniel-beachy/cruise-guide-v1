@@ -145,10 +145,11 @@ SUN = {"2026-12-26": ["6:49 am", "4:52 pm"], "2026-12-27": ["7:36 am", "5:54 pm"
 
 # Written from data/forecast.json by hand: rewrite when the forecast is fetched again.
 OUTLOOK = [
-    "All three Mexican ports look dry and warm, 81 to 85°F, with rain chances under 5%.",
-    "The first night and Dec 27 are breezy, with 6 to 8 foot waves from behind. Dec 28 is calmer.",
-    "The trip home is likely the bumpier part. By the evening of Jan 1, waves could reach 9 to 13 feet from ahead.",
-    "A 5 to 9 foot swell is forecast off Cabo on Dec 31. The bay faces away from it, but captains do sometimes skip the stop.",
+    "Boarding day in San Diego looks sunny, with a high near 68°F.",
+    "All three Mexican ports look dry and warm, 81 to 84°F, with rain chances under 5%. Nights drop to about 65.",
+    "The first night and Dec 27 bring 6 to 8 foot waves from behind. The wind drops during Dec 27, and Dec 28 is calmer.",
+    "Off Cabo on Dec 31, a 5 to 6 foot swell, lower than forecast two days ago. The bay faces away from it, but captains do sometimes skip the stop.",
+    "The trip home is likely the bumpier part. Jan 1 starts with 9 to 10 foot waves from ahead, and they could reach 8 to 14 feet by evening.",
+    "Jan 2 in San Diego has about an even chance of light rain.",
     "The sea is far warmer than usual: about 70°F at La Jolla, where 59 is normal, and 84°F at Puerto Vallarta, where 78 is.",
-    "Jan 2 in San Diego has about a 1 in 6 chance of rain.",
 ]

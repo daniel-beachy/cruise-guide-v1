@@ -24,7 +24,7 @@ FIRST, IDEAS, PLANS, SKIP, FARES, PLACES, LANDED = {}, {}, {}, {}, {}, {}, []
 
 # ---------------------------------------------------------------- Puerto Vallarta
 FIRST["pv"] = [
-    ("Red flags on Dec 21", "Every beach was closed to swimming because of rough surf, until further notice. Loungers, beach restaurants and pools still work. Look at the flag that morning."),
+    ("Rough surf this week", "On Dec 22, Los Muertos had a yellow flag (swim with care). Seven other beaches were red, no swimming, including Playa de Oro and Conchas Chinas. Officials said high surf could return Dec 24. Look at the flag that morning; loungers, beach restaurants and pools work either way."),
     ("It's a Tuesday", "Hidden Beach on the Marietas is closed. The city's free walking tour runs."),
     ("Go south", "Roadworks by the airport jam the roads north. The old town and the beaches are the other way."),
 ]
@@ -37,7 +37,7 @@ IDEAS["pv"] = [
     I("Los Muertos Beach and pier", "Beach Food Easy Free", "The town's main beach: restaurants on the sand and a pier shaped like a sail.",
       "2–3 h", "Easy", "Free", "Taxi 15–25 min.", know="Real surf. Swim only under a green or yellow flag."),
     I("Playa de Oro, by the ship", "Beach Free Easy", "The closest sand, less than a kilometer from the ship.",
-      "1–2 h", "Easy", "Free", "Walk west from the terminal gate."),
+      "1–2 h", "Easy", "Free", "Walk west from the terminal gate.", know="Red flag, no swimming, on Dec 22."),
     I("Walk the Malecón", "Free Easy Views History", "A flat, car-free mile of seafront and bronze sculptures, ending at the church and the Zona Romántica.",
       "1–1½ h", "Easy", "Free", "Taxi to Hotel Rosita, at the north end."),
     I("The crowned church and main plaza", "Free Easy History", "Our Lady of Guadalupe, the brick church with a crown on its tower.",
@@ -138,8 +138,8 @@ PLACES["pv"] = [
 
 # ---------------------------------------------------------------- Mazatlán
 FIRST["mz"] = [
-    ("Stay in the old town and on the seafront", "Sinaloa is Level 4, “Do not travel”. U.S. government staff may visit only the historic center and the Malecón up to Route 503. The plans here stay inside that area."),
-    ("Recent shootings", "On Dec 19 a man was shot dead in the old town, near Paseo Claussen, and on Dec 20 a restaurant worker on the Malecón. We found no reports of visitors hurt. Ask the ship that morning. Staying aboard is a fine choice too."),
+    ("Stay in and around the old town", "Sinaloa is Level 4, “Do not travel”. U.S. government staff may visit only the historic center and the Malecón up to Route 503. The plans here stay inside that area."),
+    ("Recent shootings", "Three in four days. On Dec 19 a man was shot dead in the old town, near Paseo Claussen. On Dec 20 a restaurant worker, and on Dec 22 a pulmonía driver, were shot dead on the Malecón at Avenida Insurgentes. A woman was hurt on Dec 22; reports don't say if she was a visitor. That corner is about 2 km north of the old town, and the plans here don't go there. Ask the ship that morning. Staying aboard is a fine choice too."),
     ("The weakest beach of the three", "Olas Altas is for wading and watching the surf. Save the swim for Cabo."),
     ("Three ships in port", "Expect lines for the port tram. Be at the gate by 3:45."),
 ]
@@ -157,8 +157,6 @@ IDEAS["mz"] = [
       "1 h", "Easy", "A meal is 120–250 pesos ($6–13)", "Three minutes' walk from the cathedral.", know="Cash. Go before 2."),
     I("Paseo Claussen", "Free Easy Views History", "The most sculpture-packed stretch of the seafront, with surf below.",
       "45 min", "Easy", "Free", "North from Olas Altas."),
-    I("An hour in a pulmonía", "Easy Views", "The old town and seafront from an open-air taxi, a Mazatlán invention.",
-      "1 h", "Easy", "500–700 pesos a cart ($25–35)", "Hire one at the gate or at Machado.", know="Agree the price and route first.", sure="varies"),
     I("Aguachile where it was invented", "Food Easy", "Raw shrimp in lime and green chile, in the courtyard at Marde Fondo.",
       "1 h", "Easy", "250 pesos ($12.50)", "Mariano Escobedo 51, near Machado.", know="Opens at noon. Properly hot."),
     I("Seafood over the water", "Food Easy Views", "Ceviche and shrimp on a balcony above the sea at El Sinaloense, with banda music.",
@@ -172,11 +170,11 @@ IDEAS["mz"] = [
 PLANS["mz"] = [
     P("Seafront and the old town", "Easy", "Breakfast by the waves, the cliff divers, and aguachile near the old square.", "About $40 each",
       [("08:30", "Leave the ship", "Free tram to the gate."),
-       ("08:50", "Pulmonía to Olas Altas", "200–300 pesos a cart."),
+       ("08:50", "Ride to Olas Altas", "Uber from outside the gate, or a pulmonía."),
        ("09:05", "Breakfast at Looney Bean", "Facing the sea."),
        ("10:05", "Olas Altas beach", "Wade and watch the surfers."),
        ("11:15", "Paseo Claussen and the cliff divers", "10–15 minutes' walk."),
-       ("12:30", "Pulmonía to Plazuela Machado", ""),
+       ("12:30", "Ride to Plazuela Machado", ""),
        ("13:00", "Lunch at Marde Fondo", "Aguachile, or something cooked."),
        ("14:15", "The square and the theater", ""),
        ("14:45", "Blue line back", "25 minutes on foot, or a cart."),
@@ -184,29 +182,30 @@ PLANS["mz"] = [
       "Ride straight from lunch to the gate.", ["Swimsuit or shorts", "Hat", "Sunscreen", "Small peso notes"]),
     P("Old town and food", "Easy", "The cathedral, the market, the square, a museum and aguachile.", "About $50 each",
       [("08:30", "Leave the ship", "Free tram to the gate."),
-       ("08:50", "Pulmonía to the cathedral", "200–300 pesos a cart."),
+       ("08:50", "Ride to the cathedral", "Uber from outside the gate, or a pulmonía."),
        ("09:00", "Breakfast at Panamá", "A bakery-café across the street."),
        ("10:00", "Cathedral", ""),
        ("10:25", "Mercado Pino Suárez", ""),
        ("11:15", "Plazuela Machado and the theater", ""),
        ("12:15", "Archaeology Museum", ""),
        ("13:00", "Lunch at Marde Fondo", ""),
-       ("14:20", "Cliff divers", "Five minutes by pulmonía."),
-       ("14:55", "Pulmonía to the port gate", ""),
+       ("14:20", "Cliff divers", "A five-minute ride."),
+       ("14:55", "Ride to the port gate", ""),
        ("15:10", "At the gate", "Then the tram.")],
       "Skip the divers.", ["Walking shoes", "Small peso notes", "Hat"]),
     P("Half a day, then a quiet ship", "Easy", "Coffee by the sea, the old square, and back for lunch and an empty pool.", "About $21 each",
       [("09:00", "Leave after the first rush", "Free tram to the gate."),
-       ("09:20", "Pulmonía to Olas Altas", ""),
+       ("09:20", "Ride to Olas Altas", "Uber from outside the gate, or a pulmonía."),
        ("09:30", "Breakfast by the sea", ""),
        ("10:20", "Archaeology Museum", ""),
        ("11:05", "Plazuela Machado", ""),
-       ("11:35", "Blue line back", "Or a pulmonía."),
+       ("11:35", "Blue line back", "Or a ride."),
        ("12:00", "At the gate", "")],
       "There are hours to spare.", ["Walking shoes", "Small peso notes"]),
 ]
 
 SKIP["mz"] = [
+    ("A pulmonía tour up the Malecón", "A driver was shot dead there on Dec 22."),
     ("El Faro lighthouse", "It isn't clear that the hill counts as the historic center."),
     ("Stone Island, Deer Island, the aquarium, the mountain towns", "Outside the area the advisory names."),
     ("The Golden Zone", "Four miles off, and only its coast road seems to fit the advisory."),
@@ -217,7 +216,6 @@ FARES["mz"] = ("Per cart or car", ["Ride", "Fair price", "Time"], [
     ("Port tram, ship to gate", "Free, required", "5–10 min + line"),
     ("Pulmonía, gate to old town", "200–300 pesos", "5–10 min"),
     ("Pulmonía, short hop", "70–200 pesos", "5 min"),
-    ("Pulmonía, by the hour", "500–700 pesos", "1 h"),
     ("Uber, port to old town", "100–150 (est.)", "5–10 min"),
 ], [
     "Agree the total, in pesos, for the whole cart, before you sit down.",

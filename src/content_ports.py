@@ -157,7 +157,7 @@ PORTS["mz"] = {
     "safety": [
         'Sinaloa is U.S. Level 4, Do not travel, for terrorism and crime. U.S. government staff may visit only two parts of Mazatlán: the historic center, from Avenida Gutiérrez Nájera to the ocean, and the Malecón as far as Route 503.',
         "Why: the Sinaloa Cartel split in September 2024, after its co-founder Ismael 'El Mayo' Zambada ended up in U.S. custody. His faction and El Chapo's sons have fought for the state since. State figures count about 3,700 homicides and 4,000 people missing, mostly in and around Culiacán, 200 km north.",
-        'Mazatlán has had spillover, and more than 1,700 Navy personnel were sent in August. Four people were killed across the city on Dec 19, one of them near Paseo Claussen, and a restaurant worker was shot dead on the Malecón, on Avenida del Mar, on the night of Dec 20. We found no reports of visitors hurt.',
+        'Mazatlán has had spillover, and more than 1,700 Navy personnel were sent in August. Four people were killed across the city on Dec 19, one of them near Paseo Claussen. On the Malecón, on Avenida del Mar by Avenida Insurgentes, a restaurant worker was shot dead on Dec 20 and a pulmonía driver on Dec 22. A woman was hurt in the second attack; reports do not say if she was a visitor. On Dec 21, before that attack, the mayor said patrols there would be increased.',
     ],
     "plan": {
         "open": "08:00", "close": "17:00", "back": "15:45", "aboard": "16:30", "utc": -7,

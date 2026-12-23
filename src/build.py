@@ -623,7 +623,7 @@ def football_page():
         f'<div class="games6">{big}</div><p class="note">On Jan 1 the ship\'s clock may already be on San Diego time. If so, all three games start an hour earlier.</p>',
         sec("Pro teams", "Broncos and Seahawks", f'<div class="card rows">{mine}</div>'),
         sec("More games", "Other bowls", f'<div class="card">{table(ON.BOWLS)}</div>'),
-        sec("More games", "NFL this week", f'<div class="card">{table(ON.NFL)}<p class="small muted">Schedules checked Dec 21.</p></div>')])
+        sec("More games", "NFL this week", f'<div class="card">{table(ON.NFL)}<p class="small muted">Schedules checked Dec 23.</p></div>')])
 
 
 PORT_TABS = {k: [("plans", "Plans"), ("ideas", "Ideas"), ("food", "Food"), ("around", "Around"), ("about", "About")] for k in ("pv", "mz", "cb")}
@@ -708,7 +708,7 @@ def mexico_page():
     pesos = '<dl class="pesos">' + "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in x["pesos"]) + "</dl>"
     panels = {
         "safety": sec("Safety", "If something flares up while you're ashore", f'<div class="card">{ticks(x["flare"])}</div>')
-        + sec("Safety", "U.S. travel advisory by state", f'<div class="card">{adv}</div><div class="card">{h3("Why the levels are what they are")}{kv_list("dl", x["advisory_why"])}</div><p class="note">Advisory as reissued May 29, 2026, checked Dec 21 from search copies because the State Department\'s site couldn\'t be read directly. Sinaloa figures are from September 2026. Look at travel.state.gov before you sail.</p>'),
+        + sec("Safety", "U.S. travel advisory by state", f'<div class="card">{adv}</div><div class="card">{h3("Why the levels are what they are")}{kv_list("dl", x["advisory_why"])}</div><p class="note">Advisory as reissued May 29, 2026, checked Dec 23 from search copies because the State Department\'s site couldn\'t be read directly. Sinaloa figures are from September 2026. Look at travel.state.gov before you sail.</p>'),
         "money": sec("Money", "What a peso note is worth", f'<div class="card">{pesos}<p class="small muted">About 20 pesos to the dollar (20.09 on Dec 18, 2026). To convert, drop a zero and halve it: 300 pesos is $15.</p></div>' + f'<div class="card">{h3("Tipping")}{kv_list("dl", x["tipping"])}</div>')
         + sec("Manners", "Small things that help", f'<div class="card">{ticks(x["etiquette"])}</div>'),
         "spanish": sec("Phrasebook", "Spanish for the week", '<div class="card">' + kv_list("phr", x["phrases"]) + "</div>"),

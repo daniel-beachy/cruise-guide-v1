@@ -594,6 +594,8 @@ h3.sub { font-size: 1.05rem; margin-bottom: 8px; }
 .plan > summary, .idea > summary { list-style: none; cursor: pointer; }
 .plan > summary::-webkit-details-marker, .idea > summary::-webkit-details-marker { display: none; }
 .plan > summary { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 12px; align-items: center; padding: 14px 16px; }
+.chev { width: 18px; height: 18px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+details[open] > summary > .chev { transform: rotate(180deg); }
 .plan .pl { display: grid; gap: 4px; }
 .plan .pl b { font-family: var(--f-display); font-size: 1.22rem; font-weight: 600; line-height: 1.15; }
 .plan .pl em { font-style: normal; color: var(--ink-2); font-size: .92rem; line-height: 1.4; }

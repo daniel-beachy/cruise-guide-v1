@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21 17:35 PST",
+ "made": "2026-12-23 07:13 PST",
  "days": [
   {
    "date": "2026-12-26",
@@ -7,10 +7,10 @@
    "hours": [
     {
      "h": 12,
-     "temp": 61,
+     "temp": 63,
      "wind": 4,
-     "from": 306,
-     "cloud": 10,
+     "from": 313,
+     "cloud": 0,
      "waves": [
       0,
       4
@@ -20,9 +20,9 @@
     },
     {
      "h": 17,
-     "temp": 62,
+     "temp": 64,
      "wind": 10,
-     "from": 311,
+     "from": 324,
      "cloud": 0,
      "waves": [
       0,
@@ -33,25 +33,25 @@
     },
     {
      "h": 21,
-     "temp": 63,
-     "wind": 16,
-     "from": 343,
+     "temp": 65,
+     "wind": 18,
+     "from": 345,
      "cloud": 0,
      "waves": [
       6,
-      8
+      7
      ],
-     "period": 15.35,
+     "period": 15.15,
      "wavefrom": 294
     }
    ],
-   "hi": 64,
-   "lo": 57,
-   "rain": 4,
+   "hi": 68,
+   "lo": 56,
+   "rain": 2,
    "inches": 0.0,
    "uv": 4,
-   "cloud": 32,
-   "wind": 9
+   "cloud": 0,
+   "wind": 8
   },
   {
    "date": "2026-12-27",
@@ -59,61 +59,61 @@
    "hours": [
     {
      "h": 9,
-     "temp": 65,
-     "wind": 20,
-     "from": 343,
+     "temp": 68,
+     "wind": 17,
+     "from": 3,
      "cloud": 0,
      "waves": [
-      8,
+      7,
       8
      ],
-     "period": 15.35,
+     "period": 15.55,
      "wavefrom": 303
     },
     {
      "h": 13,
-     "temp": 67,
-     "wind": 18,
-     "from": 344,
+     "temp": 70,
+     "wind": 5,
+     "from": 90,
      "cloud": 0,
      "waves": [
       6,
       7
      ],
-     "period": 15.3,
+     "period": 15.5,
      "wavefrom": 299
     },
     {
      "h": 17,
-     "temp": 69,
-     "wind": 14,
-     "from": 326,
+     "temp": 70,
+     "wind": 3,
+     "from": 293,
      "cloud": 0,
      "waves": [
       6,
       8
      ],
-     "period": 15.3,
+     "period": 15.5,
      "wavefrom": 304
     },
     {
      "h": 21,
-     "temp": 71,
-     "wind": 9,
-     "from": 329,
+     "temp": 73,
+     "wind": 6,
+     "from": 17,
      "cloud": 0,
      "waves": [
-      7,
+      6,
       7
      ],
-     "period": 15.3,
+     "period": 15.5,
      "wavefrom": 303
     }
    ],
-   "hi": 71,
-   "lo": 65,
+   "hi": 73,
+   "lo": 68,
    "cloud": 0,
-   "wind": 20
+   "wind": 17
   },
   {
    "date": "2026-12-28",
@@ -121,61 +121,61 @@
    "hours": [
     {
      "h": 8,
-     "temp": 73,
+     "temp": 74,
      "wind": 4,
-     "from": 208,
+     "from": 267,
      "cloud": 0,
      "waves": [
       5,
       7
      ],
-     "period": 15.2,
-     "wavefrom": 302
+     "period": 16.75,
+     "wavefrom": 304
     },
     {
      "h": 12,
      "temp": 78,
-     "wind": 4,
-     "from": 325,
-     "cloud": 0,
+     "wind": 11,
+     "from": 159,
+     "cloud": 14,
      "waves": [
       4,
       6
      ],
-     "period": 15.2,
-     "wavefrom": 302
+     "period": 16.65,
+     "wavefrom": 305
     },
     {
      "h": 16,
-     "temp": 78,
-     "wind": 15,
-     "from": 25,
-     "cloud": 0,
-     "waves": [
-      3,
-      6
-     ],
-     "period": 15.25,
-     "wavefrom": 301
-    },
-    {
-     "h": 21,
-     "temp": 80,
-     "wind": 13,
-     "from": 342,
+     "temp": 77,
+     "wind": 7,
+     "from": 21,
      "cloud": 1,
      "waves": [
       3,
       5
      ],
-     "period": 15.3,
-     "wavefrom": 296
+     "period": 16.95,
+     "wavefrom": 304
+    },
+    {
+     "h": 21,
+     "temp": 78,
+     "wind": 11,
+     "from": 320,
+     "cloud": 0,
+     "waves": [
+      4,
+      5
+     ],
+     "period": 11.8,
+     "wavefrom": 299
     }
    ],
-   "hi": 80,
-   "lo": 73,
-   "cloud": 0,
-   "wind": 15
+   "hi": 78,
+   "lo": 74,
+   "cloud": 4,
+   "wind": 11
   },
   {
    "date": "2026-12-29",
@@ -183,23 +183,23 @@
    "hours": [
     {
      "h": 8,
-     "temp": 74,
-     "wind": 2,
-     "from": 76,
-     "cloud": 12,
+     "temp": 72,
+     "wind": 3,
+     "from": 97,
+     "cloud": 3,
      "waves": [
       2,
       3
      ],
-     "period": 15.9,
+     "period": 16.05,
      "wavefrom": 287
     },
     {
      "h": 12,
-     "temp": 81,
-     "wind": 2,
-     "from": 218,
-     "cloud": 1,
+     "temp": 79,
+     "wind": 5,
+     "from": 181,
+     "cloud": 0,
      "waves": [
       0,
       0
@@ -209,10 +209,10 @@
     },
     {
      "h": 16,
-     "temp": 82,
-     "wind": 5,
-     "from": 218,
-     "cloud": 20,
+     "temp": 80,
+     "wind": 6,
+     "from": 214,
+     "cloud": 0,
      "waves": [
       0,
       0
@@ -222,25 +222,25 @@
     },
     {
      "h": 20,
-     "temp": 81,
+     "temp": 79,
      "wind": 11,
-     "from": 350,
-     "cloud": 13,
+     "from": 356,
+     "cloud": 0,
      "waves": [
       3,
       4
      ],
-     "period": 14.65,
-     "wavefrom": 293
+     "period": 15.1,
+     "wavefrom": 292
     }
    ],
-   "hi": 85,
-   "lo": 68,
+   "hi": 84,
+   "lo": 65,
    "rain": 4,
    "inches": 0.0,
    "uv": 6,
-   "cloud": 27,
-   "wind": 7
+   "cloud": 17,
+   "wind": 6
   },
   {
    "date": "2026-12-30",
@@ -249,63 +249,63 @@
     {
      "h": 8,
      "temp": 74,
-     "wind": 8,
-     "from": 337,
-     "cloud": 4,
+     "wind": 4,
+     "from": 323,
+     "cloud": 0,
      "waves": [
-      2,
+      1,
       2
      ],
-     "period": 4.3,
-     "wavefrom": 296
+     "period": 9.0,
+     "wavefrom": 215
     },
     {
      "h": 12,
      "temp": 76,
-     "wind": 9,
-     "from": 322,
+     "wind": 7,
+     "from": 298,
      "cloud": 0,
      "waves": [
-      2,
-      2
+      1,
+      1
      ],
-     "period": 6.6,
-     "wavefrom": 294
+     "period": 7.2,
+     "wavefrom": 221
     },
     {
      "h": 16,
      "temp": 78,
-     "wind": 15,
-     "from": 312,
+     "wind": 12,
+     "from": 308,
      "cloud": 0,
+     "waves": [
+      1,
+      2
+     ],
+     "period": 12.05,
+     "wavefrom": 223
+    },
+    {
+     "h": 21,
+     "temp": 77,
+     "wind": 11,
+     "from": 318,
+     "cloud": 59,
      "waves": [
       2,
       2
      ],
-     "period": 12.05,
-     "wavefrom": 291
-    },
-    {
-     "h": 21,
-     "temp": 78,
-     "wind": 16,
-     "from": 325,
-     "cloud": 0,
-     "waves": [
-      3,
-      4
-     ],
-     "period": 8.8,
-     "wavefrom": 317
+     "period": 11.7,
+     "wavefrom": 239
     }
    ],
-   "hi": 82,
-   "lo": 62,
-   "rain": 3,
+   "hi": 81,
+   "lo": 63,
+   "rain": 2,
    "inches": 0.0,
-   "uv": 5,
-   "cloud": 4,
-   "wind": 9
+   "uv": 6,
+   "cloud": 15,
+   "wind": 8
   },
   {
    "date": "2026-12-31",
@@ -314,63 +314,63 @@
     {
      "h": 8,
      "temp": 72,
-     "wind": 2,
-     "from": 87,
-     "cloud": 0,
+     "wind": 1,
+     "from": 256,
+     "cloud": 48,
      "waves": [
       5,
-      9
+      6
      ],
-     "period": 16.1,
+     "period": 14.5,
      "wavefrom": 301
     },
     {
      "h": 12,
-     "temp": 75,
-     "wind": 6,
-     "from": 201,
-     "cloud": 3,
-     "waves": [
-      5,
-      9
-     ],
-     "period": 15.75,
-     "wavefrom": 300
-    },
-    {
-     "h": 17,
      "temp": 76,
-     "wind": 16,
-     "from": 287,
+     "wind": 7,
+     "from": 250,
      "cloud": 0,
      "waves": [
       5,
-      9
+      6
      ],
-     "period": 14.85,
-     "wavefrom": 297
+     "period": 14.3,
+     "wavefrom": 301
+    },
+    {
+     "h": 17,
+     "temp": 74,
+     "wind": 15,
+     "from": 316,
+     "cloud": 20,
+     "waves": [
+      5,
+      6
+     ],
+     "period": 13.75,
+     "wavefrom": 298
     },
     {
      "h": 22,
-     "temp": 74,
-     "wind": 6,
-     "from": 306,
+     "temp": 70,
+     "wind": 18,
+     "from": 340,
      "cloud": 0,
      "waves": [
       6,
       7
      ],
-     "period": 13.8,
-     "wavefrom": 300
+     "period": 14.95,
+     "wavefrom": 302
     }
    ],
    "hi": 81,
-   "lo": 65,
+   "lo": 64,
    "rain": 0,
    "inches": 0.0,
    "uv": 6,
-   "cloud": 2,
-   "wind": 10
+   "cloud": 15,
+   "wind": 13
   },
   {
    "date": "2027-01-01",
@@ -378,61 +378,61 @@
    "hours": [
     {
      "h": 9,
-     "temp": 71,
+     "temp": 68,
      "wind": 8,
-     "from": 342,
+     "from": 355,
      "cloud": 0,
      "waves": [
-      7,
-      8
+      9,
+      10
      ],
-     "period": 13.6,
+     "period": 16.1,
      "wavefrom": 302
     },
     {
      "h": 13,
-     "temp": 69,
+     "temp": 68,
      "wind": 13,
-     "from": 334,
+     "from": 333,
      "cloud": 0,
      "waves": [
-      7,
-      10
+      8,
+      11
      ],
-     "period": 13.95,
-     "wavefrom": 308
+     "period": 15.85,
+     "wavefrom": 302
     },
     {
      "h": 17,
-     "temp": 68,
-     "wind": 20,
-     "from": 327,
-     "cloud": 2,
-     "waves": [
-      9,
-      12
-     ],
-     "period": 16.55,
-     "wavefrom": 310
-    },
-    {
-     "h": 21,
      "temp": 67,
-     "wind": 24,
-     "from": 325,
-     "cloud": 26,
+     "wind": 10,
+     "from": 326,
+     "cloud": 40,
      "waves": [
       9,
       13
      ],
-     "period": 16.25,
-     "wavefrom": 303
+     "period": 15.6,
+     "wavefrom": 304
+    },
+    {
+     "h": 21,
+     "temp": 67,
+     "wind": 10,
+     "from": 328,
+     "cloud": 87,
+     "waves": [
+      8,
+      14
+     ],
+     "period": 15.25,
+     "wavefrom": 298
     }
    ],
-   "hi": 71,
+   "hi": 68,
    "lo": 67,
-   "cloud": 7,
-   "wind": 24
+   "cloud": 32,
+   "wind": 13
   },
   {
    "date": "2027-01-02",
@@ -441,12 +441,12 @@
     {
      "h": 9,
      "temp": 62,
-     "wind": 13,
-     "from": 323,
-     "cloud": 48,
+     "wind": 4,
+     "from": 125,
+     "cloud": 100,
      "waves": [
       0,
-      10
+      8
      ],
      "period": 0.0,
      "wavefrom": 0
@@ -454,22 +454,22 @@
     {
      "h": 12,
      "temp": 63,
-     "wind": 14,
-     "from": 312,
-     "cloud": 92,
+     "wind": 5,
+     "from": 324,
+     "cloud": 96,
      "waves": [
       0,
-      10
+      9
      ],
      "period": 0.0,
      "wavefrom": 0
     },
     {
      "h": 16,
-     "temp": 64,
-     "wind": 12,
-     "from": 308,
-     "cloud": 42,
+     "temp": 62,
+     "wind": 16,
+     "from": 316,
+     "cloud": 32,
      "waves": [
       0,
       11
@@ -478,31 +478,31 @@
      "wavefrom": 0
     }
    ],
-   "hi": 65,
-   "lo": 60,
-   "rain": 16,
-   "inches": 0.071,
+   "hi": 64,
+   "lo": 58,
+   "rain": 49,
+   "inches": 0.134,
    "uv": 3,
-   "cloud": 44,
+   "cloud": 96,
    "wind": 13
   }
  ],
  "water": {
   "La Jolla": {
    "f": 70,
-   "date": "2026-12-20"
+   "date": "2026-12-21"
   },
   "Puerto Vallarta": {
    "f": 84,
-   "date": "2026-12-20"
+   "date": "2026-12-21"
   },
   "Mazatlán": {
    "f": 81,
-   "date": "2026-12-20"
+   "date": "2026-12-21"
   },
   "Cabo": {
-   "f": 82,
-   "date": "2026-12-20"
+   "f": 81,
+   "date": "2026-12-21"
   }
  }
 }
