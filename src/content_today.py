@@ -95,11 +95,12 @@ PREP = [
 # "aboard" (port day, before going ashore or after sailing), "eve" (any night on the ship). Earlier rows win.
 NOW = [
     ("2026-12-26", 11, 15, "Eat away from the Lido", "Everyone goes there first. Pizza on Deck 10 opens at 11:30.", "map:deli"),
-    ("2026-12-26", 11, 16, "Learn the ship", "Find your cabin, the Crow's Nest and the Dining Room on the map.", "map:ship"),
+    ("2026-12-26", 11, 17, "Your first afternoon", "Safety check, bookings and lookouts, in order.", "#on-first"),
     ("2026-12-26", 16, 18, "Get outside for sailaway", "Sun Deck or the stern, with the city behind you.", "map:sundeck"),
     ("2026-12-26", 17, 22, "Try a specialty dinner tonight", "The first night is usually the quietest one.", "map:canaletto"),
     ("2026-12-27", 13, 18, "Watch the left side", "Gray whales, with the sun behind you.", "#today-whales"),
     ("2026-12-28", 12, 15, "Land's End on the left", "The arch at about 1:50, and humpbacks around it. Bring binoculars.", "#today-whales"),
+    ("2026-12-28", 18, 24, "Get ready for tomorrow", "Clock, phone, small bag.", "#on-eve"),
     ("2026-12-28", 15, 21, "Look over tomorrow's plans", "Follow one and this page will keep you on time.", "#pv-plans"),
     ("2026-12-29", 5, 6.5, "The Southern Cross", "Due south, about a fist above the horizon, until about 6:20.", "#today-sky"),
     ("2026-12-29", 6.5, 8, "Humpbacks in the bay", "From first light, about 7:15, until docking. Promenade, either side.", "#today-whales"),
@@ -107,6 +108,7 @@ NOW = [
     ("2026-12-29", 18, 24, "Look over Mazatlán", "Pick a plan tonight. Clocks go back an hour.", "#mz-plans"),
     ("2026-12-30", 17, 22, "Fiesta Bowl tonight", "Utah and Miami at 5:30 pm on TNT.", "#on-football"),
     ("2026-12-30", 18, 24, "Look over Cabo", "It's a short day with small boats, so decide tonight.", "#cb-plans"),
+    ("2026-12-31", 5, 11, "How the tender works", "Tickets, Deck A, and the line back.", "#cb-tender"),
     ("2026-12-31", 14, 16, "Stay out for the sail past the arch", "Whales are often about in the first hour. Right side.", "#today-whales"),
     ("2026-12-31", 14, 24, "Tonight's plan", "The evening, and where to be at midnight.", "#on-nye"),
     ("2026-12-31", 17, 20, "Eat early", "Then the late evening is free.", "map:dining2"),

@@ -29,6 +29,15 @@ SD_EMBARK = [
     "Another ship is swapping passengers at the same terminal, and very high tides can flood low spots along the waterfront in the morning.",
 ]
 
+SD_LEAVING = [
+    ("Around Dec 30", "Choose how you'll leave: carry all your own bags, or have them taken off for you. The crew or the app will ask."),
+    ("Jan 1, evening", "Check your account in the Navigator app and fix anything wrong at Guest Services tonight. If your bags are being taken off, tag them and put them outside the cabin by the time on your instructions."),
+    ("Keep with you", "Passport, key card, medicine, chargers, valuables, and clothes for the morning."),
+    ("Jan 2, about 6:30 am", "Eat early in the Lido or the Dining Room. Both get crowded."),
+    ("From about 7", "The ship docks, then officials clear it before anyone leaves. Carrying your own bags: go when it's announced. Otherwise wait for your group."),
+    ("At the door", "Your key card is scanned one last time. Then collect your bags in the terminal and go through customs with your passport."),
+]
+
 SD_DISEMBARK = [
     "Carrying your own bags? You can leave first, starting a while after the ship arrives at 7.",
     "Otherwise put tagged bags out the night before and collect them in the terminal when your group is called.",

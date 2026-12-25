@@ -5,6 +5,23 @@ sailing's daily program ahead, so times here are what past Koningsdam sailings d
 Kept short on purpose (Daniel, Dec 21): facts, times and places, not advice.
 Rows are (heading, text, place on the ship map or "")."""
 
+FIRST_DAY = [
+    ("Safety check", "Do this before anything else. Everyone has to before the ship sails. Watch the safety video, then walk to your muster station: it's on the card behind the cabin door. The Navigator app and the announcements say how to check in.", ""),
+    ("Lunch", "Pizza or the Dutch café, while everyone else is in the Lido.", "deli"),
+    ("Book in the app", "Join the ship's Wi-Fi. You don't need the paid plan. Reserve dinners, then look up show times and which nights are Dressy Nights.", ""),
+    ("Ask three questions", "Is there a naturalist or a whale talk? Which open deck is darkest at night? Will the bow open for Land's End?", "guest"),
+    ("Walk the lookouts", "Go once around the Promenade on Deck 3, then up to the Sun Deck and the Crow's Nest. You'll know where to run when someone shouts whale.", "crow"),
+    ("By 4:45 pm", "Be outside. The sun sets at 4:52 and the ship sails at 5.", "sundeck"),
+]
+
+PORT_EVE = [
+    ("Check the clock", "The daily program says if it changes. The likely nights are Dec 26 and 28 (forward an hour), and Dec 29 and Jan 1 (back an hour).", ""),
+    ("Set the phone", "In airplane mode it won't change by itself. Settings, General, Date & Time, turn off Set Automatically, then change only the time zone. Phoenix is right for the sea days, Mazatlán and Cabo. Mexico City is right for Puerto Vallarta. Leave the time itself alone, or this guide and Sky Guide will both be wrong.", ""),
+    ("Pick a plan", "Follow one under Ports, and the Today page counts down to each step.", ""),
+    ("Pack a small bag", "Key card, photo ID, a bank card, small pesos, sunscreen, water and a charged phone.", ""),
+    ("Copy two things from the daily program", "The all-aboard time, and the phone number of the ship's agent in port if it's listed. Take a photo of the page.", ""),
+]
+
 SEA_DAY = [
     ("First light", "Coffee over the bow, and the best hour for whales.", "crow"),
     ("8 am", "Pickleball, stretch and tai chi. Free.", "court"),

@@ -17,7 +17,8 @@ personal goes in the source: cabin numbers are typed in on each phone and saved 
 | --- | --- |
 | Route calls and points of interest, ship specs and facts, Holland America facts, cabin-card labels, site URL | `src/content_trip.py` |
 | Today page: each day's timeline, "good right now" rules, before-you-sail list, sun times, written outlook | `src/content_today.py` |
-| Life on board (sea days, evenings, New Year's Eve, costs, whales, good to know) and football kickoffs | `src/content_onboard.py` |
+| Life on board (first afternoon, night before a port, sea days, evenings, New Year's Eve, costs, good to know) and football kickoffs | `src/content_onboard.py` |
+| Whales and Stars pages: how-to, day-by-day and night-by-night cards (`app.js` opens today's), where to stand, what's unconfirmed | `src/content_watch.py` |
 | Weather, waves and sea temperature along the route (fetched by `scripts/forecast.py`) | `data/forecast.json` |
 | Ship map: hulls, rooms, corridors, stairs, elevators of every deck, drawn for this guide (units of 0.4 m, bow at the top) | `src/ship_plan.py`, cabins in `data/ship-cabins.json` |
 | Ship map: what each place is, hours, prices, search answers, quick picks | `src/content_ship.py` |
@@ -50,6 +51,8 @@ Refresh the forecast with `python3 scripts/forecast.py` (about a minute or two),
 `content_today.py` to match, and rebuild.
 
 Kept on each phone under `kdg:` in localStorage: `cabins`, `plans`, `ideas`, `prep`, `packed2`, `spotted`, `clock`.
+
+`VERSION_DATE` in `build.py` shows at the bottom of the Pack page, so a phone can be checked. Change it with every update.
 
 `docs/sw.js` gets a cache name derived from the page's hash, so phones pick up a new version the
 next time they open the guide online.

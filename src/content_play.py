@@ -91,9 +91,9 @@ PACKING = [
     ("Documents", ["Passport", "Driver's license or other photo ID", "Holland America boarding pass and luggage tags", "Flight or travel bookings", "Offline copies of everything"]),
     ("Money", ["Credit card with no foreign transaction fees", "Small-bill pesos from a bank ATM"]),
     ("Beach", ["Swim mask and snorkel (no fins needed)", "Sunscreen", "Water shoes", "Dry bag and waterproof phone pouch"]),
-    ("Clothes", ["Swimsuits, clothes for seven days", "Sun hat and sunglasses", "Something dressy for the dining room and New Year's Eve", "Sandals, comfortable walking shoes", "Light jacket or rain coat"]),
+    ("Clothes", ["Swimsuits, clothes for seven days", "Sun hat and sunglasses", "Polarized sunglasses for whale watching", "Warm layer and hat for the deck at night", "Something dressy for the dining room and New Year's Eve", "Sandals, comfortable walking shoes", "Light jacket or rain coat"]),
     ("Gear & tech", ["Binoculars", "Power bank", "Charging cables", "Headphones"]),
-    ("Health", ["Small first-aid kit and medications", "After-sun / aloe"]),
+    ("Health", ["Small first-aid kit and medications", "Seasickness tablets for Dec 27 and Jan 1", "After-sun / aloe"]),
     ("Games & fun", ["A couple of compact card or party games", "Football or volleyball and a small pump"]),
 ]
 

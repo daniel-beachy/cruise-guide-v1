@@ -11,11 +11,11 @@ from content_trip import TRIP, CALLS, LEG_NAMES, POIS, SHIP_SPECS, SHIP_FACTS, H
 from content_today import DAYS, PREP, NOW, OUTLOOK, SUN
 import content_onboard as ON
 import content_watch as W
-from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK
+from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK, SD_LEAVING
 from content_trivia import MORE as TRIVIA_MORE
 from content_cards import CARDS
 import sky as SKY
-from content_ports import PORTS, ZOO, MEXICO
+from content_ports import PORTS, ZOO, MEXICO, SNORKEL_HOW, TENDER_HOW
 import content_ideas as IDEA
 from content_play import WILDLIFE, QUIZ, PACKING, DOWNLOADS, GAMES
 import build_svg as S
@@ -132,7 +132,7 @@ def icon(name):
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
 
-VERSION_DATE = "Dec 24, 2026, evening"  # shown on the page so a phone can be checked: change it with every update
+VERSION_DATE = "Dec 24, 2026, final"  # shown on the page so a phone can be checked: change it with every update
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 def h(s):
@@ -642,10 +642,12 @@ def view_ship():
 
 
 def life_page():
-    jump = '<div class="chips jumps">' + "".join(f'<a class="pill" href="#{i}">{n}</a>' for i, n in (("on-seaday", "Sea day"), ("on-evening", "Evenings"), ("on-nye", "New Year\'s Eve"), ("on-cost", "Prices"), ("on-know", "Good to know"))) + "</div>"
+    jump = '<div class="chips jumps">' + "".join(f'<a class="pill" href="#{i}">{n}</a>' for i, n in (("on-first", "First afternoon"), ("on-eve", "Before a port"), ("on-seaday", "Sea day"), ("on-evening", "Evenings"), ("on-nye", "New Year\'s Eve"), ("on-cost", "Prices"), ("on-know", "Good to know"))) + "</div>"
     head = f'<div class="hero"><h1>Life on board</h1><p class="lede">Times are what past sailings on this ship did. The Navigator app has this week\'s.</p></div>{jump}'
     cost = "".join(f"<tr><td>{h(a)}</td><td>{h(b)}</td></tr>" for a, b in ON.EXTRA)
     return head + "".join([
+        sec("Saturday, Dec 26", "Your first afternoon", rows(ON.FIRST_DAY), "In this order.", "on-first"),
+        sec("Dec 28, 29 and 30", "The night before a port", rows(ON.PORT_EVE), None, "on-eve"),
         sec("Dec 27, Dec 28, Jan 1", "A sea day", rows(ON.SEA_DAY), sid="on-seaday"),
         sec("Every night", "Evenings", rows(ON.EVENING), sid="on-evening"),
         sec("Thursday, Dec 31", "New Year's Eve at sea", rows(ON.NYE), sid="on-nye"),
@@ -712,7 +714,7 @@ def port_page(pid):
     panels = {"about": port_about(pid)}
     if pid == "sd":
         panels["sail"] = sec("Sat Dec 26", "Getting on the ship", f'<div class="card">{ticks(SD_EMBARK)}</div>')
-        panels["home"] = (sec("Sat Jan 2", "Getting off the ship", f'<div class="card">{ticks(SD_DISEMBARK)}</div>')
+        panels["home"] = (sec("Sat Jan 2", "Getting off the ship", pairs(SD_LEAVING) + f'<div class="card">{ticks(SD_DISEMBARK)}</div>')
                           + sec("Sat Jan 2", "Ways to spend the day", vibe_cards("sd"), None)
                           + sec("More San Diego", "Other good stops", '<div class="card">' + kv_list("dl", ZOO["more"]) + "</div>"))
         panels["zoo"] = zoo_page()
@@ -734,8 +736,10 @@ def port_page(pid):
             "mz": lambda: sec("Map", "The old town and the seafront", f'<figure class="card"><div class="svgbox">{S.mz_svg()}</div><figcaption>A sketch, not to scale. The shaded area approximates the advisory\'s wording: the historic center from Avenida Gutiérrez Nájera to the ocean, and the Malecón north to Route 503.</figcaption></figure>'),
             "cb": lambda: sec("Map", "Land's End", f'<figure class="card"><div class="svgbox">{S.cabo_svg()}</div><figcaption>A sketch, not to scale. Lover\'s Beach and Divorce Beach share one strip of sand: calm bay on one side, Pacific surf on the other.</figcaption></figure>'),
         }
-        panels["around"] = (sec("Getting ashore", "From the ship to town", f'<div class="card">{ticks(p["getting"])}</div>' + fare_table(pid)) + maps[pid]()
-                            + sec("In the water", "Is the snorkeling good?", f'<div class="card">{ticks(p["snorkel"])}</div>')
+        panels["around"] = (sec("Getting ashore", "From the ship to town", f'<div class="card">{ticks(p["getting"])}</div>' + fare_table(pid))
+                            + (sec("Step by step", "How the tender works", pairs(TENDER_HOW, "This is how it usually goes on Holland America. The daily program has the details for this stop."), sid="cb-tender") if pid == "cb" else "")
+                             + maps[pid]()
+                            + sec("In the water", "Is the snorkeling good?", f'<div class="card">{ticks(p["snorkel"])}</div><div class="card"><h3 class="cardh">If you haven\'t done it much</h3>{ticks(SNORKEL_HOW)}</div>')
                             + sec("Safety", "Worth knowing", f'<div class="card">{ticks(p["safety"])}<p><a class="small tapl" href="#mx-safety">The advisory, state by state</a></p></div>'))
     return f'<article class="port" id="ports-{pid}" style="--pc:var(--c-{pid})">{head}{port_tabs(pid, panels)}</article>'
 

@@ -53,7 +53,8 @@ WHALE_DAYS = [
 WHALE_HOW = [
     ("Before you start", [
         "Put on polarized sunglasses if you have them. They cut the glare.",
-        "Focus the binoculars on the horizon once. Then they're ready when you need them.",
+        "Set up the binoculars once. Fold them until you see one round picture. Close your right eye and turn the middle wheel until something far off is sharp. Then close your left eye and turn the ring on the right eyepiece until it matches. After that, use only the middle wheel.",
+        "Focus on the horizon before you start, so they're ready when you need them.",
         "The ship covers a mile every three minutes or so. Watch the water ahead of you and off to the side, not behind.",
     ]),
     ("Scan", [
@@ -74,6 +75,7 @@ WHALE_HOW = [
         "Gray whales blow 3 to 5 times, about 30 to 50 seconds apart, then dive for 3 to 6 minutes.",
         "Humpbacks dive for longer, often 10 to 15 minutes. A tail lifted straight up means a deep dive, so that may be your last look from a moving ship.",
         "Look for the footprint, a smooth oval of flat water where the whale went down.",
+        "For a picture, take video. It's hard to time a photo.",
         "After a deep dive, start scanning ahead again. The ship will be a mile or more away before that whale is back.",
     ]),
 ]

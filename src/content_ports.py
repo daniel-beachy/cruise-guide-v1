@@ -1,5 +1,25 @@
 # Port content. Times in plans are local 24h "HH:MM".
 
+SNORKEL_HOW = [
+    "Go early. The water is usually calmer and clearer before the wind picks up, late in the morning.",
+    "Watch the waves for five minutes first. If nobody is swimming, or the flag is red, don't.",
+    "Rub a drop of baby shampoo inside the mask and rinse it lightly, so it won't fog.",
+    "Practice in waist-deep water. Keep hair out of the seal, bite gently, and breathe slowly through your mouth.",
+    "Shuffle your feet on sand. It warns stingrays, and they move off.",
+    "Stay together, look up every minute or so, and turn back while you still feel fresh.",
+    "If a current pulls you out, float, wave for help, and swim along the beach before you head in.",
+    "Look, don't touch. Keep your fins or feet off the reef.",
+]
+
+TENDER_HOW = [
+    ("The night before", "Find the place and time for tender tickets in the daily program. People on the ship's own tours meet separately."),
+    ("Getting a number", "Go as a group, dressed and packed, since numbers are usually called in order. Some guests have priority, so the early boats fill quickly."),
+    ("Going down", "Wait for your number, then go to the platform they announce, on Deck A. Have your key card out: it's scanned as you leave."),
+    ("Stepping across", "Keep both hands free, wait for the crew's word, and step when the boat is level. Try for a seat with a clear view of the Arch and the sea lions."),
+    ("On the pier", "Photograph the pier and the sign with the last boat's time."),
+    ("Coming back", "Join the line by 12:30. There's no priority on the way back. Have your key card and photo ID ready."),
+]
+
 PORTS = {}
 
 PORTS["pv"] = {
