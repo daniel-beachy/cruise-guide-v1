@@ -35,22 +35,3 @@ SD_DISEMBARK = [
     "Customs: $800 of goods each, and 1 liter of alcohol if you're 21 or over. No fresh fruit or meat.",
     "There's no luggage storage at the pier.",
 ]
-
-SKY_TARGETS = [
-    ("Saturn", "Evening, high in the south", "A steady, pale-gold point. It sets between midnight and 1 am."),
-    ("Jupiter and Regulus", "Rises between 8:45 and 10 pm, in the east", "The brightest thing in the late-night sky, two finger-widths from Regulus, the heart of Leo. Binoculars show up to four moons in a line."),
-    ("Mars", "Rises about an hour after Jupiter", "Orange-red, about 13° from Jupiter."),
-    ("Venus", "Before dawn, low in the southeast", "Far brighter than anything else. It rises between 3 and 4 am."),
-    ("Canopus", "Around midnight, low in the south", "The second-brightest star in the night sky. It barely clears San Diego's horizon, but off Mexico it climbs to about 15°."),
-    ("Orion and Sirius", "Evening onward, east to south", "Follow Orion's belt down and left to Sirius, the brightest star."),
-    ("Polaris drops", "Due north, all night", "Its height equals your latitude: about 32° in San Diego and 23° off Mazatlán. A fist at arm's length is roughly 10°."),
-    ("Southern Cross (long shot)", "Just before dawn, due south", "On Dec 29–30 its top star, Gacrux, reaches about 10° in twilight."),
-    ("Green flash", "The moment the sun sets", "Sometimes seen on the sun's last sliver over a clear sea horizon. Look only at the last moment."),
-    ("Glowing wake", "On a dark night, looking down", "Plankton can sparkle blue-green in the ship's wake."),
-]
-
-SKY_TIPS = [
-    "The Sun Deck on 11 is the best bet for a dark open deck. Parts of the ship stay lit all night.",
-    "Give your eyes 15 minutes without a bright phone.",
-    "Sky Guide works offline, and your phone's GPS works with no signal.",
-]

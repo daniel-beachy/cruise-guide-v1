@@ -49,14 +49,6 @@ EXTRA = [
 ]
 EXTRA_NOTE = "From 2026 menus and passenger reports. Drinks and these restaurants add 20%. The Dining Room, Lido, burgers, pizza and Dutch café snacks are included, and so are water, basic coffee, tea and lemonade."
 
-WHALES = [
-    ("Where", "The covered walk around Deck 3, or the Crow's Nest indoors. Best in the first two hours of light.", "crow"),
-    ("Dec 27", "Gray whales heading for the lagoons. The coast is to port (left).", ""),
-    ("Dec 28", "Land's End at about 2 pm, then humpbacks and dolphins.", ""),
-    ("Dec 29", "Banderas Bay, from about 7:15 until docking and from 5 pm until dark. The best humpback water of the trip.", ""),
-    ("Dec 31", "From the tender, and from the deck after 2 pm.", ""),
-]
-
 GOOD_TO_KNOW = [
     ("Dress", "No shorts, swimwear or tank tops in the sit-down restaurants at dinner. Expect two Dressy Nights, probably about Dec 27 and 31.", ""),
     ("Dinner", "Open seating 5 to 9 pm, or a fixed time. Book in the app; 6:30 to 7:30 goes first.", "dining2"),

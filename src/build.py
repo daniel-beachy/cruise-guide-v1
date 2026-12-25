@@ -10,7 +10,8 @@ sys.path.insert(0, HERE)
 from content_trip import TRIP, CALLS, LEG_NAMES, POIS, SHIP_SPECS, SHIP_FACTS, HAL_FACTS, CABINS, SITE_URL
 from content_today import DAYS, PREP, NOW, OUTLOOK, SUN
 import content_onboard as ON
-from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK, SKY_TARGETS, SKY_TIPS
+import content_watch as W
+from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK
 from content_trivia import MORE as TRIVIA_MORE
 from content_cards import CARDS
 import sky as SKY
@@ -131,6 +132,7 @@ def icon(name):
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
 
+VERSION_DATE = "Dec 24, 2026, evening"  # shown on the page so a phone can be checked: change it with every update
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 def h(s):
@@ -317,9 +319,58 @@ def night_sky():
     o.append(f'<g transform="translate({L},10)" class="legend"><rect class="s-night" width="12" height="9" rx="2"/><text x="16" y="8">Dark sky</text><rect class="s-moon" x="72" width="12" height="9" rx="2"/><text x="88" y="8">Moon up</text><rect class="s-twi" x="142" width="12" height="9" rx="2"/><text x="158" y="8">Twilight</text><rect class="s-day" x="212" width="12" height="9" rx="2" style="stroke:var(--rule)"/><text x="228" y="8">Day</text></g>')
     o.append("</svg>")
     chart = f'<figure class="card"><div class="svgbox">{"".join(o)}</div><figcaption>Ship time, along the route. "Dark" is after twilight and before moonrise. Last quarter moon is Dec 30.</figcaption></figure>'
-    targets = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">What to look for</h3><dl class="dl">' + "".join(f"<div><dt>{h(n)} <span class=\"when\">{h(w)}</span></dt><dd>{h(d)}</dd></div>" for n, w, d in SKY_TARGETS) + "</dl></div>"
-    tips = '<div class="card"><h3 style="font-size:1rem;margin-bottom:6px">How to stargaze from the ship</h3><ul class="ticks">' + "".join(f"<li>{h(t)}</li>" for t in SKY_TIPS) + "</ul></div>"
-    return chart + targets + tips
+    return chart
+
+
+def do_this(items):
+    return f'<div class="card dothis"><span class="eyebrow">Do this</span>{ticks(items)}</div>'
+
+
+def howto(groups):
+    return "".join(f'<div class="card"><h3 class="cardh">{h(a)}</h3>{ticks(b)}</div>' for a, b in groups)
+
+
+def pairs(items, note=""):
+    return ('<div class="card"><dl class="dl">' + "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in items) + "</dl>"
+            + (f'<p class="small muted">{h(note)}</p>' if note else "") + "</div>")
+
+
+def watch_card(kind, iso, best, body, first):
+    """One date, folded. app.js opens the one for today (or tonight)."""
+    return (f'<details class="card watch" data-{kind}="{iso}"{" open" if first else ""}><summary><span><b>{dow(iso)} {md(iso)}</b><small>{h(best)}</small></span>'
+            f'{CHEV}</summary><div class="body">{body}</div></details>')
+
+
+def sky_page():
+    r5 = lambda x: SKY.clock(round(x * 12) / 12)
+    nights = {r["md"]: r for r in SKY.compute()}
+    out = ""
+    for n, (iso, best, points, steps, note, chg) in enumerate(W.SKY_NIGHTS):
+        r = nights[md(iso)]
+        fc = next(d for d in FC["days"] if d["date"] == iso)
+        cl = min(fc["hours"], key=lambda x: abs(x["h"] - 21))["cloud"]
+        sky = "Clear" if cl < 20 else "Partly cloudy" if cl < 60 else "Mostly cloudy"
+        facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in (("Sunset", r5(r["sunset"])), ("Fully dark", r5(r["dusk"])), ("Moonrise", r5(r["moonrise"])), ("First light", r5(r["dawn"] + chg)), ("Moon", f'{r["illum"]}% lit'), ("Forecast", sky)))
+        st = "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}<small>{h(c)}</small></dd></div>" for a, b, c in steps)
+        out += watch_card("night", iso, best, f'<dl class="readout">{facts}</dl><p class="small"><b>The ship points {h(points[0].lower() + points[1:])}</b></p><dl class="steps">{st}</dl><p class="small muted">{h(note)}</p>', n == 0)
+    est = f"Ship time, for the estimated track. Forecast from {made_on()}. First light is on the next morning's clock."
+    return (do_this(W.SKY_DO) + sec("Dec 26 to Jan 1", "Night by night", out, est, "sky-nights")
+            + sec("Moon", "When it's dark", night_sky(), "The moon was full on Dec 23. It rises later every night, so each evening stays dark longer than the last.")
+            + sec("With binoculars", "What to point them at", pairs(W.SKY_BINOS, W.SKY_BINOS_NOTE))
+            + sec("First time", "How to do it", howto(W.SKY_HOW))
+            + sec("On the ship", "Where to stand", rows(W.SKY_WHERE) + f'<p class="note">{h(W.SKY_WHERE_NOTE)}</p>')
+            + sec("Going south", "What changes with latitude", pairs(W.SKY_SOUTH)) + sec("Also", "Other things to catch", pairs(W.SKY_ALSO)))
+
+
+def whale_page():
+    out = ""
+    for n, (iso, title, best, odds, steps, note) in enumerate(W.WHALE_DAYS):
+        st = "".join(f'<div><dt>{h(a)}</dt><dd>{h(b) + (" side" if b in ("Left", "Right") else "") if b else "Off the ship"}<small>{h(c)}</small></dd></div>' for a, b, c in steps)
+        out += watch_card("whales", iso, best, f'<p><b>{h(title)}.</b> {h(odds)}.</p><dl class="steps">{st}</dl><p class="small muted">{h(note)}</p>', n == 0)
+    wid = f'<figure class="card"><div class="svgbox">{S.whale_id_svg()}</div><figcaption>Blow shape and the back are the best clues at a distance.</figcaption></figure><a class="btn" href="#w-gray">Photos and more on each animal</a>'
+    return (do_this(W.WHALE_DO) + sec("Dec 27 to Jan 1", "Day by day", out, f"Times and distances are estimates for the likely track. Left and right are as you face the bow. Odds are typical for the season, not a promise. Sea and wind from the {made_on()} forecast.", "whale-days")
+            + sec("First time", "How to look", howto(W.WHALE_HOW)) + sec("Identify it", "Which whale is that?", wid)
+            + sec("On the ship", "Where to stand", rows(W.WHALE_WHERE)) + sec("Company", "Do whale watchers meet up?", f'<div class="card">{ticks(W.WHALE_MEET)}</div>'))
 
 
 SHIP_DATA = SHIP.data()
@@ -517,7 +568,8 @@ def view_trip():
         ("today-voyage", "Voyage", sec("Route", "The voyage on a chart", route + kpis, "Down Baja's Pacific coast, across the mouth of the Sea of Cortez to Banderas Bay, north to Mazatlán, across to Cabo, and home.")
          + sec("Geology", "Why the Sea of Cortez exists", tect, "Six million years ago, Cabo was about 250 km from Puerto Vallarta. Today it is 540.")),
         ("today-weather", "Weather", weather_page()),
-        ("today-sky", "Night sky", sec("Night sky", "Stargazing at sea", night_sky(), "Full moon is Dec 23. After that it rises later every night, so each evening stays dark longer than the last.")),
+        ("today-whales", "Whales", '<div class="hero"><h1>Whales from the ship</h1><p class="lede">Humpbacks around Land\'s End and Banderas Bay, and gray whales down the coast of Baja.</p></div>' + whale_page()),
+        ("today-sky", "Stars", '<div class="hero"><h1>Stars at sea</h1><p class="lede">What to look for each night, and which way to face.</p></div>' + sky_page()),
     ]
     return f'<section class="view" id="trip" aria-label="Today">{tabs("Today pages", pages)}</section>'
 
@@ -590,7 +642,7 @@ def view_ship():
 
 
 def life_page():
-    jump = '<div class="chips jumps">' + "".join(f'<a class="pill" href="#{i}">{n}</a>' for i, n in (("on-seaday", "Sea day"), ("on-evening", "Evenings"), ("on-nye", "New Year\'s Eve"), ("on-cost", "Prices"), ("on-whales", "Whales"), ("on-know", "Good to know"))) + "</div>"
+    jump = '<div class="chips jumps">' + "".join(f'<a class="pill" href="#{i}">{n}</a>' for i, n in (("on-seaday", "Sea day"), ("on-evening", "Evenings"), ("on-nye", "New Year\'s Eve"), ("on-cost", "Prices"), ("on-know", "Good to know"))) + "</div>"
     head = f'<div class="hero"><h1>Life on board</h1><p class="lede">Times are what past sailings on this ship did. The Navigator app has this week\'s.</p></div>{jump}'
     cost = "".join(f"<tr><td>{h(a)}</td><td>{h(b)}</td></tr>" for a, b in ON.EXTRA)
     return head + "".join([
@@ -598,7 +650,6 @@ def life_page():
         sec("Every night", "Evenings", rows(ON.EVENING), sid="on-evening"),
         sec("Thursday, Dec 31", "New Year's Eve at sea", rows(ON.NYE), sid="on-nye"),
         sec("Money", "What costs extra", f'<div class="card"><table class="fares"><tbody>{cost}</tbody></table><p class="small muted">{h(ON.EXTRA_NOTE)}</p></div>', sid="on-cost"),
-        sec("Wildlife", "Whales from the ship", rows(ON.WHALES) + '<a class="btn" href="#w-gray">Which whale is that?</a>', sid="on-whales"),
         sec("Practical", "Good to know", rows(ON.GOOD_TO_KNOW), sid="on-know")])
 
 
@@ -773,9 +824,9 @@ def view_pack():
 <li><span>On your iPhone, open <b>{SITE_URL}</b> in Safari while you have a connection.</span></li>
 <li><span>Tap Share, then <b>Add to Home Screen</b>.</span></li>
 <li><span>Open it once from the home screen. From then on it works in airplane mode at sea.</span></li>
-<li><span>When the guide is updated, open it once with a connection and close it; the next launch shows the new version.</span></li></ol>
+<li><span>To get an update, open the guide from the home screen with a connection, wait about 10 seconds, close it fully (swipe it away), then open it again. The bottom of this page says which copy you have.</span></li></ol>
 <p class="note">Packing ticks and wildlife sightings are saved on each phone separately. Android: open the link in Chrome and choose Install app or Add to Home screen.</p></div>'''
-    colophon = '''<footer class="colophon"><span class="eyebrow">About this guide</span><p>Compiled October 2026 and rechecked in December 2026, from Holland America, Fincantieri, the U.S. State Department, INEGI and IIEG, the San Diego Zoo Wildlife Alliance, the Congressional Research Service and port and tourism sources. Prices, hours and advisories change: check again before you rely on one. Distances, fuel and timing figures marked as estimates are calculations, not official numbers.</p><p>Coastlines from OpenStreetMap-derived data (© OpenStreetMap contributors, ODbL) and Natural Earth via geo-maps. Plate boundary from Bird (2003), digitized by Hugo Ahlenius (ODC-By); plate motion from NUVEL-1A. Forecasts from Open-Meteo; sea temperature from NASA JPL and NOAA. Wildlife photos from Wikimedia Commons; each photo's author and license are on its card.</p></footer>'''
+    colophon = f'''<footer class="colophon"><span class="eyebrow">About this guide</span><p><b>This copy: {VERSION_DATE}.</b></p><p>Compiled October 2026 and rechecked in December 2026, from Holland America, Fincantieri, the U.S. State Department, INEGI and IIEG, the San Diego Zoo Wildlife Alliance, the Congressional Research Service, the National Park Service, NOAA, ORCA and port and tourism sources. Prices, hours and advisories change: check again before you rely on one. Distances, fuel and timing figures marked as estimates are calculations, not official numbers.</p><p>Coastlines from OpenStreetMap-derived data (© OpenStreetMap contributors, ODbL) and Natural Earth via geo-maps. Plate boundary from Bird (2003), digitized by Hugo Ahlenius (ODC-By); plate motion from NUVEL-1A. Forecasts from Open-Meteo; sea temperature from NASA JPL and NOAA. Wildlife photos from Wikimedia Commons; each photo's author and license are on its card.</p></footer>'''
     return f'''<section class="view" id="pack" aria-label="Pack">
 <div class="hero"><span class="coords">ESSENTIALS · OFFLINE KIT</span><h1>Before you go</h1><p class="lede">Tick off the essentials as they go in the bag. Then download the offline kit while you still have a good connection at home.</p></div>
 {sec("Checklist", "Essentials", prog + checks)}
@@ -821,7 +872,7 @@ def body_html(pwa=False):
     main = '<main class="wrap">' + view_trip() + view_ship() + view_ports() + view_play() + view_pack() + "</main>" + ship_map()
     js += "\n" + open(os.path.join(HERE, "ship.js")).read() + "\nwindow.KDG.start();"
     data = json.dumps(DATA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    sw = "<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>" if pwa else ""
+    sw = "<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had){had=true;return}var b=document.createElement('button');b.type='button';b.className='newver';b.textContent='New version ready. Tap to load it.';b.onclick=function(){location.reload()};document.body.appendChild(b)});addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update().catch(function(){})})}).catch(function(){})})}</script>" if pwa else ""
     return f'''<title>Koningsdam Voyage Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>{font_face()}{css}</style>
@@ -843,7 +894,7 @@ def full_doc(body, pwa=False):
 SW = """// Offline cache for the Koningsdam guide. Bump VERSION to push an update.
 const VERSION = "kdg-v1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;

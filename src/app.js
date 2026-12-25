@@ -418,7 +418,7 @@
   (function () {
     var box = $("#today-now");
     if (!box) return;
-    var byDate = {}, picked = null, IN_PORT = {};
+    var byDate = {}, picked = null, IN_PORT = {}, watched = {};
     D.days.forEach(function (d) { byDate[d.date] = d; });
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function isoAt(ms, off) { return new Date(ms + off * HR).toISOString().slice(0, 10); }
@@ -574,6 +574,13 @@
       $$(".dayp").forEach(function (b) { b.classList.toggle("today", b.dataset.day === iso); b.classList.toggle("past", b.dataset.day < iso); });
       var want = d ? iso : t < START ? D.days[0].date : D.days[7].date;
       if (auto !== want) { auto = want; pick(want); }
+      /* whale and star cards: open the one for today, or for tonight until noon tomorrow */
+      [["whales", iso], ["night", isoAt(t - DAY / 2, st.zone)]].forEach(function (w) {
+        if (watched[w[0]] === w[1]) return;
+        watched[w[0]] = w[1];
+        var all = $$("[data-" + w[0] + "]"), mine = all.filter(function (x) { return x.getAttribute("data-" + w[0]) === w[1]; })[0];
+        all.forEach(function (x) { x.open = x === (mine || all[0]); x.classList.toggle("on", x === mine); });
+      });
     }
     window.KDG.today = draw;
     draw();
