@@ -432,9 +432,9 @@
     function listTopSeen() { return seen($(".filt", box)) || seen(rows.filter(function (w) { return !w.hidden; }).sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; })[0] || box); }
     function settle() {
       if (touching || !box.offsetParent) return;
-      var l = late();
-      if (!l.length || l.some(seen)) return;
-      var hold = listTopSeen() ? null : rows.filter(seen)[0], y = hold && hold.getBoundingClientRect().top;
+      var l = late(), topOn = listTopSeen();
+      if (!l.length || l.some(function (w) { return seen(w) && !(topOn && keep(w)); })) return;
+      var hold = topOn ? null : rows.filter(seen)[0], y = hold && hold.getBoundingClientRect().top;
       arrange();
       if (hold) { var by = hold.getBoundingClientRect().top - y; if (Math.abs(by) > 1) scrollBy(0, by); }
     }
