@@ -14,7 +14,7 @@ DAYS = [
          ("18:10", 0, "Islas Coronado, then the lights of Baja on the left", ""),
          ("20:14", 0, "Moonrise, after two dark hours", "#today-sky"),
          ("20:45", 0, "The lights of Ensenada on the left, about 30 miles off", "")],
-     "note": "Clocks probably go forward an hour tonight. The daily program will say."},
+     "note": "Clocks go forward an hour at 2 am, says the Navigator app. The printed daily program has the last word."},
     {"date": "2026-12-27", "utc": -7, "title": "At sea", "sub": "Down the Pacific side of Baja", "sea": 1,
      "events": [
          ("07:35", 0, "Sunrise. The first hours of light are best for whales.", "map:crow"),
@@ -23,16 +23,16 @@ DAYS = [
          ("17:54", 0, "Sunset over open ocean", "map:sundeck"),
          ("18:48", 0, "Possible rocket launch from California, any time until 10:48 pm. Look low to the northwest. Backup is tomorrow at about 6:34 pm.", ""),
          ("22:17", 0, "Moonrise, after about three dark hours", "#today-sky")],
-     "note": ""},
-    {"date": "2026-12-28", "utc": -7, "title": "At sea", "sub": "Tropic of Cancer and Land's End", "sea": 1,
+     "note": "Clocks go forward another hour at 2 am tonight, says the Navigator app."},
+    {"date": "2026-12-28", "utc": -6, "title": "At sea", "sub": "Tropic of Cancer and Land's End", "sea": 1,
      "events": [
-         ("04:10", 0, "Magdalena Bay, while you sleep", ""),
-         ("07:05", 0, "Sunrise", "map:crow"),
-         ("09:50", 0, "Cross the Tropic of Cancer. You're in the tropics.", ""),
-         ("13:50", 0, "Pass Land's End and the arch at Cabo, about 6 miles off on the left", "map:crow"),
-         ("17:37", 0, "Sunset at the mouth of the Sea of Cortez", "map:sundeck"),
-         ("22:52", 0, "Moonrise, after about four dark hours", "#today-sky")],
-     "note": "Clocks probably go forward another hour tonight, ready for Puerto Vallarta."},
+         ("05:10", 0, "Magdalena Bay, while you sleep", ""),
+         ("08:05", 0, "Sunrise", "map:crow"),
+         ("10:50", 0, "Cross the Tropic of Cancer. You're in the tropics.", ""),
+         ("14:50", 0, "Pass Land's End and the arch at Cabo, about 6 miles off on the left", "map:crow"),
+         ("18:37", 0, "Sunset at the mouth of the Sea of Cortez", "map:sundeck"),
+         ("23:52", 0, "Moonrise, after about four dark hours", "#today-sky")],
+     "note": "Clocks went forward a second hour at 2 am, says the Navigator app. Puerto Vallarta is on the same time."},
     {"date": "2026-12-29", "utc": -6, "title": "Puerto Vallarta", "sub": "In port 8 am to 5 pm, docked", "port": "pv",
      "events": [
          ("07:15", 0, "First light in Banderas Bay. Watch for humpbacks until docking.", "#w-humpback"),
@@ -41,7 +41,7 @@ DAYS = [
          ("16:30", 1, "All aboard, normally", ""),
          ("17:00", 1, "Sail. Stay outside for whales until dark.", "map:sundeck"),
          ("18:32", 0, "Sunset as you pass the Marietas", "map:sundeck")],
-     "note": "Clocks probably go back an hour tonight."},
+     "note": "Clocks go back an hour at 2 am tonight, says the Navigator app."},
     {"date": "2026-12-30", "utc": -7, "title": "Mazatlán", "sub": "In port 8 am to 5 pm, docked", "port": "mz",
      "events": [
          ("00:00", 0, "Pass the Islas Marías, a prison colony until 2019", ""),
@@ -99,12 +99,13 @@ NOW = [
     ("2026-12-26", 16, 18, "Get outside for sailaway", "Sun Deck or the stern, with the city behind you.", "map:sundeck"),
     ("2026-12-26", 17, 22, "Try a specialty dinner tonight", "The first night is usually the quietest one.", "map:canaletto"),
     ("2026-12-27", 13, 18, "Watch the left side", "Gray whales, with the sun behind you.", "#today-whales"),
-    ("2026-12-28", 12, 15, "Land's End on the left", "The arch at about 1:50, and humpbacks around it. Bring binoculars.", "#today-whales"),
+    ("2026-12-28", 13, 16, "Land's End on the left", "The arch at about 2:50, and humpbacks around it. Bring binoculars.", "#today-whales"),
     ("2026-12-28", 18, 24, "Get ready for tomorrow", "Clock, phone, small bag.", "#on-eve"),
     ("2026-12-28", 15, 21, "Look over tomorrow's plans", "Follow one and this page will keep you on time.", "#pv-plans"),
     ("2026-12-29", 5, 6.5, "The Southern Cross", "Due south, about a fist above the horizon, until about 6:20.", "#today-sky"),
     ("2026-12-29", 6.5, 8, "Humpbacks in the bay", "From first light, about 7:15, until docking. Promenade, either side.", "#today-whales"),
     ("2026-12-29", 17, 19, "One more look for whales", "Banderas Bay again before dark. Right side for the best light.", "#today-whales"),
+    ("2026-12-29", 21, 24, "The Orange Party", "By the Lido Pool from 9:30 pm. Wear something orange.", "map:lidopool"),
     ("2026-12-29", 18, 24, "Look over Mazatlán", "Pick a plan tonight. Clocks go back an hour.", "#mz-plans"),
     ("2026-12-30", 17, 22, "Fiesta Bowl tonight", "Utah and Miami at 5:30 pm on TNT.", "#on-football"),
     ("2026-12-30", 18, 24, "Look over Cabo", "It's a short day with small boats, so decide tonight.", "#cb-plans"),
@@ -130,12 +131,13 @@ NOW = [
     ("sea", 6, 10, "Walk the Promenade", "Three laps is about a mile. Look for blows as you go.", "#today-whales"),
     ("sea", 7, 10, "A calmer breakfast", "The Dining Room, while the Lido is busy.", "map:dining2"),
     ("sea", 9, 12, "Claim a card table", "The Game Room fills by mid-morning.", "map:gameroom"),
-    ("sea", 9, 16, "Pickleball", "Free, with paddles to borrow and lessons most sea days.", "map:court"),
+    ("2026-12-27", 9, 12, "Pickleball", "Free lesson at 9, a tournament at 10.", "map:court"),
+    ("2026-12-28", 9, 15, "Pickleball", "Free. Lesson at 9, open play at 10 and 1.", "map:court"),
     ("sea", 11, 14, "Lunch at the Dutch café", "Pancakes and pea soup, included.", "map:grand"),
     ("sea", 12, 16, "Swim in any weather", "The Lido roof closes when it's cool.", "map:lidopool"),
     ("sea", 14, 16, "Afternoon tea", "Around 3 pm in the Dining Room, included.", "map:dining2"),
     ("sea", 16, 18, "Sunset from the Sun Deck", "Watch the last sliver for a green flash.", "map:sundeck"),
-    ("eve", 19, 22, "Tonight's show", "Often at 7:30 and 9 pm. Check the app.", "map:stage"),
+    ("eve", 19, 22, "Tonight's show", "7:30 and 9 pm in the World Stage.", "map:stage"),
     ("eve", 19, 23, "Look at the stars", "What's up tonight, and which way to face.", "#today-sky"),
     ("eve", 20, 24, "Live music on Deck 2", "Blues, rock and pianos, a few steps apart.", "map:bbking"),
     ("eve", 21, 24, "Late pizza", "Made to order until midnight, included.", "map:deli"),
@@ -143,7 +145,7 @@ NOW = [
 ]
 
 # Sunrise and sunset at the ship's estimated position, ship time (computed with ephem).
-SUN = {"2026-12-26": ["6:49 am", "4:52 pm"], "2026-12-27": ["7:36 am", "5:54 pm"], "2026-12-28": ["7:07 am", "5:37 pm"], "2026-12-29": ["7:36 am", "6:32 pm"],
+SUN = {"2026-12-26": ["6:49 am", "4:52 pm"], "2026-12-27": ["7:36 am", "5:54 pm"], "2026-12-28": ["8:07 am", "6:37 pm"], "2026-12-29": ["7:36 am", "6:32 pm"],
        "2026-12-30": ["6:45 am", "5:37 pm"], "2026-12-31": ["7:00 am", "5:52 pm"], "2027-01-01": ["7:22 am", "5:57 pm"], "2027-01-02": ["6:51 am", "4:54 pm"]}
 
 # Written from data/forecast.json by hand: rewrite when the forecast is fetched again.

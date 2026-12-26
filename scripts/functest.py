@@ -88,6 +88,19 @@ async def main():
                 return [(all.match(/NaN|undefined|Invalid Date/g) || []).length, st.length, st.filter(e => !e.querySelector('dt, dd, b, time') || e.textContent.trim().length < 8).length]; }""")
             print("broken text:", broken[0], "| plan steps:", broken[1], "empty:", broken[2])
             assert not broken[0] and broken[1] > 50 and not broken[2], broken
+            # activities: every listing can be reached, saving works, and a saved one shows up next
+            acts = await page.evaluate("""async () => { location.hash = '#today-acts'; await new Promise(r => setTimeout(r, 80));
+                const D = KDG.D.acts, real = Date.now, out = []; Date.now = () => Date.parse('2026-12-26T19:00:00Z'); KDG.today();
+                const kinds = [...document.querySelectorAll('[data-ak]')].map(b => b.dataset.ak).filter(Boolean);
+                for (const iso of Object.keys(D.days)) { document.querySelector('[data-aday="' + iso + '"]').click(); let n = 0;
+                  for (const k of kinds) { const b = document.querySelector('[data-ak="' + k + '"]'); b.click(); n += document.querySelectorAll('.actr').length; }
+                  out.push([iso, n, D.days[iso].length]); document.querySelector('[data-ak=""]').click(); }
+                document.querySelector('[data-aday="2026-12-27"]').click(); document.querySelectorAll('.actr .save')[2].click(); document.querySelector('[data-aday="saved"]').click();
+                const kept = document.querySelectorAll('.actr').length, title = document.querySelector('.actr div > b').textContent; Date.now = () => Date.parse('2026-12-27T07:00:00Z'); KDG.today();
+                const next = [...document.querySelectorAll('#nNext .nx')].map(e => e.textContent).filter(x => x.includes('Saved')); Date.now = real; KDG.today();
+                return [out, kept, title, next, localStorage.getItem('kdg:acts')]; }""")
+            print("activities:", acts)
+            assert all(a == b for _, a, b in acts[0]) and acts[1] == 1 and len(acts[3]) == 1, acts
             # quiz click
             await page.evaluate("location.hash='#play'")
             await page.click("#qOpts .opt >> nth=0")

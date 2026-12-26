@@ -11,6 +11,7 @@ from content_trip import TRIP, CALLS, LEG_NAMES, POIS, SHIP_SPECS, SHIP_FACTS, H
 from content_today import DAYS, PREP, NOW, OUTLOOK, SUN
 import content_onboard as ON
 import content_watch as W
+import content_activities as A
 from content_vibes import VIBES, SD_EMBARK, SD_DISEMBARK, SD_LEAVING
 from content_trivia import MORE as TRIVIA_MORE
 from content_cards import CARDS
@@ -68,8 +69,8 @@ def inv(x, y):
 legs_out = {}
 leg_times = {"sd_pv": ("2026-12-27T01:00:00Z", "2026-12-29T14:00:00Z"), "pv_mz": ("2026-12-29T23:00:00Z", "2026-12-30T15:00:00Z"),
              "mz_cb": ("2026-12-31T00:00:00Z", "2026-12-31T14:00:00Z"), "cb_sd": ("2026-12-31T21:00:00Z", "2027-01-02T15:00:00Z")}
-# Ship clocks change overnight, usually at 2 am: Dec 27 (+1 h), Dec 29 (+1 h), Dec 30 (-1 h), Jan 2 (-1 h). The nights at sea are estimates.
-zones = {"sd_pv": [[0, -8], [153, -7], [935, -6]], "pv_mz": [[0, -6], [104, -7]], "mz_cb": [[0, -7]], "cb_sd": [[0, -7], [646, -8]]}
+# Ship clocks change overnight, usually at 2 am: Dec 27 (+1 h), Dec 28 (+1 h), Dec 30 (-1 h), Jan 2 (-1 h). The first three are as the Navigator app lists them; 544 nm is where the ship should be at 2 am on Dec 28.
+zones = {"sd_pv": [[0, -8], [153, -7], [544, -6]], "pv_mz": [[0, -6], [104, -7]], "mz_cb": [[0, -7]], "cb_sd": [[0, -7], [646, -8]]}
 px_per_nm = []
 for leg, L in R["legs"].items():
     sm = [[s[0], s[1], s[2], *inv(s[0], s[1])] for s in L["samples"]]
@@ -132,7 +133,7 @@ def icon(name):
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
 
-VERSION_DATE = "Dec 25, 2026, with Vallarta plan"  # shown on the page so a phone can be checked: change it with every update
+VERSION_DATE = "Dec 26, 2026, with activities"  # shown on the page so a phone can be checked: change it with every update
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 def h(s):
@@ -488,7 +489,7 @@ def day_panels():
         mine = f'<p class="dayplan jsonly" data-planfor="{port}" hidden></p>' if port in IDEA.PLANS else ""
         more = f'<a class="btn" href="#{port}-{"plans" if port in IDEA.PLANS else "sail" if n == 1 else "home"}">Open {h(PORTS[port]["name"])}</a>' if port else '<a class="btn" href="#ship-life">Ideas for a sea day</a>'
         panels += (f'<article class="card dayc" id="day-{iso}" data-day="{iso}"{pc}><header><span class="eyebrow">Day {n} · {dow(iso)} {md(iso)}</span><h3>{h(d["title"])}</h3><p>{h(d["sub"])}</p></header>'
-                   f'<dl class="fx">{fx}</dl>{mine}<dl class="evs">{ev}</dl>' + (f'<p class="note">{h(d["note"])}</p>' if d["note"] else "") + f'{ball}<div class="btnrow">{more}</div><p class="small muted">Ship time. Times with ~ are estimates.</p></article>')
+                   f'<dl class="fx">{fx}</dl>{mine}<dl class="evs">{ev}</dl>' + (f'<p class="note">{h(d["note"])}</p>' if d["note"] else "") + f'{ball}<div class="btnrow">{more}{f'<a class="btn" href="#today-acts" data-actday="{iso}">Activities</a>' if iso in A.ACTS else ""}</div><p class="small muted">Ship time. Times with ~ are estimates.</p></article>')
     return f'<div class="daypick jsonly" role="group" aria-label="Pick a day">{pills}</div><div class="daycs">{panels}</div>'
 
 
@@ -532,10 +533,42 @@ def crossing(leg, dep, arr):
 
 
 CALL = {c["id"]: c for c in CALLS}
-PLATE_X = [clock(round(crossing(leg, CALL[a]["dep"], CALL[b]["arr"]) / 36e5) * 36e5, -7) for leg, a, b in (("sd_pv", "sd", "pv"), ("mz_cb", "mz", "cb"))]
+PLATE_X = [clock(round(crossing(leg, CALL[a]["dep"], CALL[b]["arr"]) / 36e5) * 36e5, z) for leg, a, b, z in (("sd_pv", "sd", "pv", -6), ("mz_cb", "mz", "cb", -7))]
 print("plate boundary crossed", PLATE_X)
 hour = lambda t: t.split(":")[0] + " " + t.split()[-1]
 PLATE_CROSS = f"You sail over the boundary at about {hour(PLATE_X[0])} on Dec 28 and again at about {hour(PLATE_X[1])} on the way from Mazatlán to Cabo."
+
+
+SAVE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>'
+
+
+def acts_page():
+    """The ship's own program. app.js fills the list from DATA["acts"]; saved picks stay on the phone under kdg:acts."""
+    total = sum(len(v) for v in A.ACTS.values())
+    days = "".join(f'<button type="button" class="dayp2" data-aday="{iso}" aria-label="{dow(iso)} {md(iso)}"><span>{dow(iso)}</span><b>{int(iso[-2:])}</b></button>' for iso in A.ACTS)
+    days += f'<button type="button" class="dayp2 sv" data-aday="saved" aria-label="Saved activities">{SAVE_SVG}<b data-an>0</b></button>'
+    pills = '<button type="button" class="pill" data-ak="">All</button>' + "".join(f'<button type="button" class="pill" data-ak="{k}">{h(n)} <span class="n"></span></button>' for k, n in A.KINDS)
+    return f'''<div class="hero"><h1>Activities</h1><p class="lede">All {total} listings from the ship's Navigator app. Tap the bookmark to save one.</p></div>
+<noscript><p class="note">This list needs JavaScript.</p></noscript>
+<div class="acts jsonly" id="acts"><div class="daypick2" role="group" aria-label="Pick a day">{days}</div>
+<h2 class="acth" id="actTitle"></h2><p class="small muted" id="actSub"></p>
+<div class="filt" role="group" aria-label="Kind of activity">{pills}</div>
+<div id="actList" aria-live="off"></div></div>
+<p class="small muted">Read from the app on Dec 26 at 9:51 am, in the ship's time. Things move, so check the app or the printed program on the day. Bookings are made in the app, on the ship's Wi-Fi. Jan 2 is left out: that day's list is for the next cruise.</p>'''
+
+
+def acts_data():
+    ids = list(A.PLACES)
+    kinds = {k for k, _ in A.KINDS}
+    out, seen = {}, set()
+    for iso, rows_ in A.ACTS.items():
+        out[iso] = []
+        for t, mins, title, place, kind, price in rows_:
+            assert kind in kinds and (iso, t, title, place) not in seen, (iso, t, title)
+            seen.add((iso, t, title, place))
+            note = next((n for (d, at, start), n in A.NOTES.items() if d == iso and at == t and title.startswith(start)), "")
+            out[iso].append([t, mins, title, ids.index(place), kind, price] + ([note] if note else []))
+    return {"days": out, "places": [list(v) for v in A.PLACES.values()], "dress": A.DRESS}
 
 
 def view_trip():
@@ -573,6 +606,7 @@ def view_trip():
     kpis = f'''<div class="kpis">{k(f"{total_nm:,} nm", "total distance", f"about {round(total_nm * NM_TO_MI):,} statute miles")}{k("7", "nights", "Dec 26 – Jan 2")}{k("3", "time zones", "UTC−8, −7 and −6")}{k("2×", "Tropic of Cancer", "crossed Dec 28 and Dec 31")}</div>'''
     pages = [
         ("today-now", "Now", now + prep + sec("Day by day", "The week", day_panels())),
+        ("today-acts", "Activities", acts_page()),
         ("today-voyage", "Voyage", sec("Route", "The voyage on a chart", route + kpis, "Down Baja's Pacific coast, across the mouth of the Sea of Cortez to Banderas Bay, north to Mazatlán, across to Cabo, and home.")
          + sec("Geology", "Why the Sea of Cortez exists", tect, "Six million years ago, Cabo was about 250 km from Puerto Vallarta. Today it is 540.")),
         ("today-weather", "Weather", weather_page()),
@@ -651,7 +685,7 @@ def view_ship():
 
 def life_page():
     jump = '<div class="chips jumps">' + "".join(f'<a class="pill" href="#{i}">{n}</a>' for i, n in (("on-first", "First afternoon"), ("on-eve", "Before a port"), ("on-seaday", "Sea day"), ("on-evening", "Evenings"), ("on-nye", "New Year\'s Eve"), ("on-cost", "Prices"), ("on-know", "Good to know"))) + "</div>"
-    head = f'<div class="hero"><h1>Life on board</h1><p class="lede">Times are what past sailings on this ship did. The Navigator app has this week\'s.</p></div>{jump}'
+    head = f'<div class="hero"><h1>Life on board</h1><p class="lede">The times are from this sailing\'s program in the Navigator app. Everything on it is under <a href="#today-acts">Activities</a>.</p></div>{jump}'
     cost = "".join(f"<tr><td>{h(a)}</td><td>{h(b)}</td></tr>" for a, b in ON.EXTRA)
     return head + "".join([
         sec("Saturday, Dec 26", "Your first afternoon", rows(ON.FIRST_DAY), "In this order.", "on-first"),
@@ -858,7 +892,7 @@ DATA = {
     "legs": legs_out, "legOrder": ["sd_pv", "pv_mz", "mz_cb", "cb_sd"], "pois": poi_events, "tropic": tropic,
     "calls": CALLS, "start": "2026-12-27T01:00:00Z", "end": "2027-01-02T15:00:00Z",
     "quiz": [{"c": CATS.get(c, c), "q": q, "o": o, "a": a, "x": x} for c, q, o, a, x in QUIZ],
-    "facts": facts_pool, "ship": SHIP_DATA, "now": NOW,
+    "acts": acts_data(), "facts": facts_pool, "ship": SHIP_DATA, "now": NOW,
     "days": [{"date": d["date"], "utc": d["utc"], "title": d["title"], "sub": d["sub"], "port": d.get("port"), "sea": d.get("sea", 0), "ev": [[ship_time(d["date"], t, d["utc"]), x, w, go] for t, x, w, go in d["events"]]} for d in DAYS],
     "sun": {d["date"]: [ship_time(d["date"], datetime.strptime(x.upper(), "%I:%M %p").strftime("%H:%M"), d["utc"]) for x in SUN[d["date"]]] for d in DAYS}, "games": [[kickoff(g["date"], g["et"])[0], f'{g["bowl"]}: {g["a"][1]} – {g["b"][1]}, {g["tv"]}', g["date"]] for g in ON.CFP],
     "dep": "2026-12-27T01:00:00Z",

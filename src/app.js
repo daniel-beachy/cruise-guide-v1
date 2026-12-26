@@ -525,8 +525,10 @@
       if (mine) mine.at.forEach(function (ms, k) {
         if (ms > t || k === mine.cur) list.push({ ms: ms, iso: iso, text: mine.plan.steps[k][1], go: "#" + P.id + "-plans", plan: 1, live: k === mine.cur });
       });
+      var kept = actsSaved().filter(function (a) { return a.end > t && (a.ms > t || a.min <= 180); });
+      kept.forEach(function (a) { list.push({ ms: a.ms, iso: a.iso, text: a.title + ", " + a.place, go: "#today-acts", kept: 1, live: a.ms <= t }); });
       list.sort(function (a, b) { return (b.live ? 1 : 0) - (a.live ? 1 : 0) || a.ms - b.ms; });
-      return list.slice(0, mine ? 5 : 4);
+      return list.slice(0, (mine ? 5 : 4) + (kept.length ? 1 : 0));
     }
 
     function goodNow(t, off, iso, st) {
@@ -626,7 +628,7 @@
       $("#nNextSec").classList.toggle("off", !next.length);
       $("#nNext").innerHTML = next.map(function (e) {
         var at = clock(e.ms, e.iso), other = e.iso === iso ? "" : at === "Midnight" && e.ms - t < 0.5 * DAY ? "Tonight<br>" : DOW[new Date(e.iso + "T00:00:00Z").getUTCDay()] + "<br>";
-        return opener(e.go, "nx" + (e.live ? " live" : ""), "<b>" + other + (e.about ? "~" : "") + at + "</b><span>" + esc(e.text) + "<small>" + (e.plan ? "Your plan · " : "") + (e.live ? "now" : "in " + span(e.ms - t)) + "</small></span>");
+        return opener(e.go, "nx" + (e.live ? " live" : ""), "<b>" + other + (e.about ? "~" : "") + at + "</b><span>" + esc(e.text) + "<small>" + (e.plan ? "Your plan · " : e.kept ? "Saved · " : "") + (e.live ? "now" : "in " + span(e.ms - t)) + "</small></span>");
       }).join("");
       var good = before || after ? "" : goodNow(t, clockOff, iso, st);
       $("#nGoodSec").classList.toggle("off", !good); $("#nGood").innerHTML = good;
@@ -651,9 +653,83 @@
         all.forEach(function (x) { x.open = x === (mine || all[0]); x.classList.toggle("on", x === mine); });
       });
     }
-    window.KDG.today = draw;
+
+    /* the ship's own program: a day at a time, or everything saved. Picks are kept as date|start|title|place. */
+    var A = D.acts, aBox = $("#acts"), aList = $("#actList"), aDay = null, aKind = "", aPast = false, aLast = "";
+    function actsOn(iso) {
+      return A.days[iso].map(function (r) {
+        var ms = onDay(iso, r[0], utcOn(iso));
+        return { iso: iso, ms: ms, end: ms + (r[1] || 15) * 6e4, min: r[1], title: r[2], place: A.places[r[3]][0], map: A.places[r[3]][1], kind: r[4], price: r[5], note: r[6], at: r[0], key: iso + "|" + r[0] + "|" + r[2] + "|" + r[3] };
+      });
+    }
+    function actsSaved() {
+      var s = store.get("acts", {}), out = [];
+      Object.keys(A.days).forEach(function (iso) { actsOn(iso).forEach(function (a) { if (s[a.key]) out.push(a); }); });
+      return out;
+    }
+    function dayName(iso) { return DOW[new Date(iso + "T00:00:00Z").getUTCDay()] + " " + MON[Number(iso.slice(5, 7)) - 1] + " " + Number(iso.slice(8)); }
+    function lasts(m) { return !m ? "" : m < 60 ? m + "\u00a0min" : Math.floor(m / 60) + "\u00a0h" + (m % 60 ? "\u00a0" + m % 60 + "\u00a0min" : ""); }
+    function actRow(a, s, clash) {
+      var p = a.at.split(":").map(Number), on = !!s[a.key], bits = [lasts(a.min), a.price && a.price + " a person"].filter(Boolean).join(" · ");
+      return '<div class="actr' + (on ? " on" : "") + '"><b class="t">' + (p[0] % 12 || 12) + ":" + a.at.slice(3) + "<small>" + (p[0] < 12 ? "am" : "pm") + "</small></b><div><b>" + esc(a.title) + "</b><p>"
+        + (a.map ? '<button type="button" class="linkbtn" data-map="' + a.map + '">' + esc(a.place) + "</button>" : esc(a.place)) + (bits ? " · " + bits : "") + "</p>"
+        + (a.note ? '<p class="nt">' + esc(a.note) + "</p>" : "") + (clash ? '<p class="nt">Overlaps with ' + esc(clash) + "</p>" : "") + "</div>"
+        + '<button type="button" class="save" data-act="' + esc(a.key) + '" aria-pressed="' + on + '" aria-label="Save ' + esc(a.title) + '">' + SAVE + "</button></div>";
+    }
+    var SAVE = $("svg", $(".dayp2.sv")).outerHTML;
+    function drawActs() {
+      var t = now(), s = store.get("acts", {}), mine = actsSaved(), out = "", iso = isoAt(t, stateAt(t).zone);
+      if (!aDay) aDay = A.days[iso] ? iso : t < START ? "2026-12-26" : "2027-01-01";
+      var saved = aDay === "saved", all = saved ? mine : actsOn(aDay);
+      $("[data-an]", aBox).textContent = mine.length;
+      $$("[data-aday]", aBox).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.aday === aDay); b.classList.toggle("today", b.dataset.aday === iso); b.classList.toggle("past", b.dataset.aday < iso); });
+      $(".filt", aBox).hidden = saved;
+      $$("[data-ak]", aBox).forEach(function (b) {
+        var n = all.filter(function (a) { return a.kind === b.dataset.ak; }).length, on = b.dataset.ak === aKind;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); if (b.dataset.ak) { $(".n", b).textContent = n; b.hidden = !n && !on; }
+      });
+      $("#actTitle").textContent = saved ? "Saved" : dayName(aDay);
+      if (saved) {
+        $("#actSub").textContent = mine.length ? "In order, across the week. The next ones also show on the Now page." : "Nothing saved yet. Pick a day, then tap the bookmark on anything you like.";
+        Object.keys(A.days).forEach(function (d) {
+          var L = mine.filter(function (a) { return a.iso === d; });
+          if (!L.length) return;
+          out += '<h3 class="eyebrow">' + dayName(d) + '</h3><div class="card actl">' + L.map(function (a) {
+            var c = L.filter(function (b) { return b !== a && a.min <= 180 && b.min <= 180 && b.ms < a.end && a.ms < b.end; })[0];
+            return actRow(a, s, c && c.title);
+          }).join("") + "</div>";
+        });
+      } else {
+        var sales = all.filter(function (a) { return a.kind === "sale"; }).length, L = all.filter(function (a) { return aKind ? a.kind === aKind : a.kind !== "sale"; }), gone = L.filter(function (a) { return a.end <= t; });
+        if (gone.length && !aPast) L = L.filter(function (a) { return a.end > t; });
+        $("#actSub").textContent = "Dinner dress: " + A.dress[aDay].toLowerCase() + "." + (aKind ? "" : " The " + sales + " sales, spa and casino listings are under their own button.");
+        if (gone.length) out += '<button type="button" class="btn" data-apast>' + (aPast ? "Hide" : "Show") + " " + gone.length + " that " + (gone.length === 1 ? "is" : "are") + " over</button>";
+        [["Morning", 0, 12], ["Afternoon", 12, 17], ["Evening", 17, 24]].forEach(function (g) {
+          var P = L.filter(function (a) { var x = Number(a.at.slice(0, 2)); return x >= g[1] && x < g[2]; });
+          if (P.length) out += '<h3 class="eyebrow">' + g[0] + '</h3><div class="card actl">' + P.map(function (a) { return actRow(a, s); }).join("") + "</div>";
+        });
+        if (!L.length) out += '<p class="note">Nothing ' + (gone.length ? "left " : "") + "here.</p>";
+      }
+      if (out !== aLast) { aLast = out; aList.innerHTML = out; }
+    }
+    aBox.addEventListener("click", function (e) {
+      var d = e.target.closest("[data-aday]"), k = e.target.closest("[data-ak]"), b = e.target.closest("[data-act]");
+      if (d) { aDay = d.dataset.aday; aPast = false; drawActs(); }
+      else if (k) { aKind = k.dataset.ak; drawActs(); }
+      else if (e.target.closest("[data-apast]")) { aPast = !aPast; drawActs(); }
+      else if (b) {
+        var s = store.get("acts", {}), on = !s[b.dataset.act];
+        if (on) s[b.dataset.act] = 1; else delete s[b.dataset.act];
+        store.set("acts", s);
+        /* the row stays where it is, so a slip of the thumb can be undone */
+        b.setAttribute("aria-pressed", on); b.closest(".actr").classList.toggle("on", on); $("[data-an]", aBox).textContent = actsSaved().length; aLast = "";
+      }
+    });
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-actday]"); if (a) { aDay = a.dataset.actday; aPast = false; drawActs(); } }, true);
+    window.KDG.today = function () { draw(); drawActs(); };
+    drawActs();
     draw();
-    setInterval(draw, 30000);
+    setInterval(function () { draw(); if (aDay !== "saved" && !(aList.contains(document.activeElement))) drawActs(); }, 30000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { draw(); status(); drawPlans(); portClock(); } });
   })();
 

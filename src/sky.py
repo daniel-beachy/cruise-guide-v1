@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 NIGHTS = [
     ("Sat", "Dec 26", "2026-12-26", 31.3, -116.9, -8, "Off northern Baja"),
     ("Sun", "Dec 27", "2026-12-27", 27.0, -114.8, -7, "Off central Baja"),
-    ("Mon", "Dec 28", "2026-12-28", 22.2, -108.0, -7, "Mouth of the Sea of Cortez"),
+    ("Mon", "Dec 28", "2026-12-28", 22.2, -108.0, -6, "Mouth of the Sea of Cortez"),
     ("Tue", "Dec 29", "2026-12-29", 21.7, -106.3, -6, "Leaving Puerto Vallarta"),
     ("Wed", "Dec 30", "2026-12-30", 23.0, -108.0, -7, "Mazatlán to Cabo"),
     ("Thu", "Dec 31", "2026-12-31", 24.3, -112.3, -7, "New Year's Eve off Baja"),

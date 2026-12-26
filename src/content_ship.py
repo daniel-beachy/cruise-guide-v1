@@ -17,16 +17,16 @@ VENUES = {
     "tender-m": v("Midship tender platform", "One of the two places at the waterline where the small boats to Cabo load, with a door on each side of the ship.", "Cabo day. Go only when your group is called.", tip="The crew announces which platform is in use.", aka="tender boat cabo ashore", short="Tenders"),
     # Deck 1
     "stuyvesant": v("Stuyvesant Room", "Small meeting room. A possible card room when nothing is booked in it.", "Check the door or the app.", "Free", aka="meeting cards", short="Stuyvesant"),
-    "halfmoon": v("Half Moon Room", "Meeting room. On past sea days it hosted mahjong.", "Check the door or the app.", "Free", aka="meeting mahjong cards games", short="Half Moon"),
-    "hudson": v("Hudson Room", "The biggest meeting room. On past sea days it hosted bridge and church services.", "Check the door or the app.", "Free", aka="meeting bridge cards church service mass games", short="Hudson"),
+    "halfmoon": v("Half Moon Room", "Meeting room. Friends of Bill W. meet here.", "Check the door or the app.", "Free", aka="meeting mahjong cards games", short="Half Moon"),
+    "hudson": v("Hudson Room", "The biggest meeting room. Church services are here.", "Check the door or the app.", "Free", aka="meeting bridge cards church service mass games", short="Hudson"),
     "gallery": v("Art Gallery", "Art for sale at the foot of the Atrium. Auctions are held elsewhere on the ship.", "", "Free to look", aka="paintings auction", short="Art Gallery"),
     # Deck 2
-    "stage": v("World Stage", "The main theater, with screens wrapped around the room: shows, talks, films and game shows. It fills Decks 2 and 3.", "On past sailings, shows ran at about 7:30 and 9 pm.", "Free", "", "theater show movie comedy magic dancers entertainment mainstage"),
+    "stage": v("World Stage", "The main theater, with screens wrapped around the room: shows, talks, films and game shows. It fills Decks 2 and 3.", "Shows at 7:30 and 9 pm every night.", "Free", "", "theater show movie comedy magic dancers entertainment mainstage"),
     "library": v("Library", "Small reading room and the home of the ship's games and puzzles.", "", "Free", "", "books read quiet puzzles board games"),
-    "piano": v("Piano Bar", "Pianists playing requests. The daily program may still call it Billboard Onboard. It was opened up toward the Rolling Stone Lounge in 2026.", "On past sailings: trivia about 4 pm, music about 7:15 to 10:30 pm.", "Music free, drinks extra", "", "billboard onboard piano sing singalong music trivia bar"),
-    "rolling": v("Rolling Stone Lounge", "The house rock and pop band, with a dance floor.", "On past sailings, about 8 pm to midnight.", "Music free, drinks extra", aka="rock room band dance dancing live music", short="Rolling Stone"),
+    "piano": v("Piano Bar", "Pianists playing requests. The daily program may still call it Billboard Onboard. It was opened up toward the Rolling Stone Lounge in 2026.", "Team trivia at 4 pm most days, bingo at 11 and 3 on sea days, music from about 7 pm.", "Music free, drinks extra", "", "billboard onboard piano sing singalong music trivia bar"),
+    "rolling": v("Rolling Stone Lounge", "The house rock and pop band, with a dance floor.", "The band plays at 7:45, 9:15 and 10:45 pm on Dec 26, Dec 29 and Jan 1.", "Music free, drinks extra", aka="rock room band dance dancing live music", short="Rolling Stone"),
     "notes": v("Notes", "Open seating between the Piano Bar and the Rolling Stone Lounge.", "Evenings, when both rooms have music.", "Free to sit", "", "whiskey whisky seats lounge"),
-    "bbking": v("B.B. King's Blues Club", "Blues and soul band at night. By day it's used for trivia, bingo and dance lessons.", "On past sailings, the band played about 8:15 to 11:15 pm.", "Music free, drinks extra", "", "blues soul band dance dancing live music trivia bingo lincoln center", short="B.B. King's"),
+    "bbking": v("B.B. King's Blues Club", "Blues and soul band at night. By day it's used for trivia and dance lessons.", "The band plays at 8:30, 9:30 and 10:30 pm on Dec 26 to 28, from 8 on Dec 30 and from 7:30 on Jan 1.", "Music free, drinks extra", "", "blues soul band dance dancing live music trivia bingo lincoln center", short="B.B. King's"),
     "merabella": v("Merabella", "Fine jewelry and watches.", "At sea. Shops normally close in port.", aka="jewelry watches rings shop"),
     "shops2": v("Shops", "Clothing, gifts, watches and small necessities, on Decks 2 and 3.", "At sea. Shops normally close in port.", aka="store gifts souvenirs sunscreen toothpaste sundries duty free"),
     "pinnacle": v("Pinnacle Grill", "The ship's steakhouse.", "Dinner, plus lunch on some sea days.", "Dinner $57, lunch $29 (Dec 2026), plus 20%", "Lunch is the cheaper way to try it. Book in the app.", "steak steakhouse dinner anniversary special specialty fancy"),
@@ -37,7 +37,7 @@ VENUES = {
     "orange": v("Club Orange", "Private dining room for suite guests and Club Orange members.", "Breakfast and dinner.", "Membership upgrade, from about $25 per person per day", aka="priority suite dining"),
     "dining2": v("Dining Room", "The main sit-down restaurant, two decks tall at the stern, with windows over the wake.", "Dinner 5 to 9 pm, or your fixed time (5:00 or 7:30). Also breakfast, and afternoon tea on sea days.", "Included. A few steaks and lobster cost extra.", "Sea-day breakfast here is calmer than the Lido.", "main restaurant dinner breakfast tea afternoon tea brunch mdr included"),
     # Deck 3
-    "stage3": v("World Stage, upper level", "The upper seats of the main theater.", "On past sailings, shows ran at about 7:30 and 9 pm.", "Free", "", "theater show balcony", short="World Stage"),
+    "stage3": v("World Stage, upper level", "The upper seats of the main theater.", "Shows at 7:30 and 9 pm every night.", "Free", "", "theater show balcony", short="World Stage"),
     "casino": v("Casino", "Slots and tables. It was enlarged in 2026.", "At sea. It closes in port.", "Your own money. 18 and over.", "People playing may smoke here. For fresh air, walk past it on the outside deck.", "slots blackjack poker roulette gambling smoking"),
     "shops3": v("Shops", "Clothing, gifts, watches and small necessities, on Decks 2 and 3.", "At sea. Shops normally close in port.", aka="store gifts souvenirs sunscreen toothpaste sundries duty free"),
     "future": v("Future Cruises", "Desk for booking another cruise.", APP, "Free to ask", aka="book next cruise"),
@@ -71,7 +71,7 @@ VENUES = {
     # Deck 11
     "dome": v("Pool roof", "The sliding glass roof over the Lido Pool. The jogging track runs around it.", aka="dome sliding roof"),
     "track": v("Jogging track", "A loop around the pool roof. About 12 laps make a mile.", "Before the sun gets high.", "Free", "Deck 3's outside walk is shadier: about 3 laps to a mile.", "run running walk walking laps exercise jog"),
-    "court": v("Sport Court", "Pickleball and basketball.", "On past sailings, open play was about 8 am and 3 pm.", "Free", "", "pickleball basketball tennis sports game"),
+    "court": v("Sport Court", "Pickleball and basketball.", "Lesson at 9 am, Dec 27 to 31. Open play at 10 am and 1 pm, Dec 28 to 31.", "Free", "", "pickleball basketball tennis sports game"),
     "sundeck": v("Sun Deck", "Open deck and loungers, higher and quieter than the pool.", "Sunset, or after dark for stars.", "Free", "", "sun loungers sunset stars stargazing quiet outside tan"),
     # Deck 12
     "crow": v("Crow's Nest", "Glass-walled lounge across the whole front of the ship, with a café, a bar, games and puzzles.", "First light for whales. Early on sea days for a window seat.", "Free to sit. Coffee and drinks extra.", "", "view coffee latte cafe explorations quiet whales whale watching puzzles games bar lounge lookout bow front", short="Crow's Nest"),
