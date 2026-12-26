@@ -132,7 +132,7 @@ def icon(name):
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
 
-VERSION_DATE = "Dec 25, 2026, final"  # shown on the page so a phone can be checked: change it with every update
+VERSION_DATE = "Dec 25, 2026, with Vallarta plan"  # shown on the page so a phone can be checked: change it with every update
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 def h(s):
@@ -207,10 +207,18 @@ def first_list(pid):
     return f'<div class="card first{crit}">' + "".join(f"<div><b>{h(a)}</b><p>{h(b)}</p></div>" for a, b in IDEA.FIRST[pid]) + "</div>"
 
 
-def plan_cards(pid):
+def plan_cards(pid, near=""):
     """Timed day plans. One can be marked as the plan for the day; the Today page then follows it."""
-    port, out = PORTS[pid]["plan"], ""
-    for i, v in enumerate(IDEA.PLANS[pid]):
+    port, plans = PORTS[pid]["plan"], IDEA.PLANS[pid]
+    groups = IDEA.PLAN_ORDER.get(pid) or [("", range(len(plans)))]
+    assert sorted(i for _, g in groups for i in g) == list(range(len(plans))), pid
+    out, first = "", {g[0]: title for title, g in groups if title}
+    for i in (i for _, g in groups for i in g):
+        v = plans[i]
+        if first.get(i) == "Other plans":
+            out += near
+        if i in first:
+            out += f'<h3 class="eyebrow pinhead">{h(first[i])}</h3>'
         ts = [mins(t) for t, _, _ in v["steps"]]
         assert ts == sorted(ts) and ts[0] >= mins(port["open"]) and ts[-1] <= mins(port["back"]), (pid, v["name"])
         end, gap = v["steps"][-1][0], mins(port["aboard"]) - ts[-1]
@@ -723,9 +731,13 @@ def port_page(pid):
         landed = ""
         if cb:
             landed = f'<div class="card">{h3("Landed late? What still fits")}<dl class="kv">' + "".join(f"<div><dt>{h(a)}</dt><dd>{h(b)}</dd></div>" for a, b in IDEA.LANDED) + "</dl></div>"
+        near = ""
+        if pid == "pv":
+            near = (f'<figure class="card" id="pv-stops">{h3("What is near what")}<div class="svgbox">{S.pv_walk_svg()}</div>'
+                      '<figcaption>To scale, north at the top. Walking times are at a flat, steady pace. Map data © OpenStreetMap contributors.</figcaption></figure>')
         n = len(IDEA.IDEAS[pid])
         panels["plans"] = (sec("Read first", "What shapes the day", port_bar(p) + first_list(pid))
-                           + sec("Day plans", "Pick one to follow", plan_cards(pid) + landed, "Costs are per person, with food and rides. Tap Follow and the Today page keeps you on time."))
+                           + sec("Day plans", "Pick one to follow", plan_cards(pid, near) + landed, "Costs are per person, with food and rides. Tap Follow and the Today page keeps you on time."))
         panels["ideas"] = (sec("Ideas", f"{n} ways to spend the day", idea_cards(pid), "Filter, tap for details, and save the ones you like.")
                            + sec("Doesn't fit", "What to skip", '<div class="card">' + kv_list("dl", IDEA.SKIP[pid]) + "</div>"))
         panels["food"] = (sec("Food", "What to order", '<div class="card">' + kv_list("eats", p["eat"]) + "</div>")

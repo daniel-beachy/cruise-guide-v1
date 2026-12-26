@@ -25,7 +25,7 @@ FIRST, IDEAS, PLANS, SKIP, FARES, PLACES, LANDED = {}, {}, {}, {}, {}, {}, []
 # ---------------------------------------------------------------- Puerto Vallarta
 FIRST["pv"] = [
     ("Rough surf this week", "On Dec 22, Los Muertos had a yellow flag (swim with care). Seven other beaches were red, no swimming, including Playa de Oro and Conchas Chinas. Officials said high surf could return Dec 24. Look at the flag that morning; loungers, beach restaurants and pools work either way."),
-    ("It's a Tuesday", "Hidden Beach on the Marietas is closed. The city's free walking tour runs."),
+    ("It's a Tuesday", "Hidden Beach on the Marietas is closed. The city's free walking tour is listed for 9:00 and 12:00, not confirmed for Dec 29."),
     ("Go south", "Roadworks by the airport jam the roads north. The old town and the beaches are the other way."),
 ]
 
@@ -45,8 +45,8 @@ IDEAS["pv"] = [
     I("Gringo Gulch and the love bridge", "Free History Views", "Lanes where Hollywood settled in the 1960s. A bridge over the street joined Richard Burton's and Elizabeth Taylor's houses.",
       "45 min", "Moderate", "Free", "Up the steps from Isla Cuale. Steep cobbles."),
     I("The city's free walking tour", "Free History Easy", "Two hours around the old center with a certified guide.",
-      "2–3 h", "Easy", "Free, tip 50–100 pesos", "Tourist office in City Hall, opposite the church.", "No booking. Tuesdays at 9:00 and 12:00."),
-    I("Tequila tasting on Isla Cuale", "Food Easy Free Shopping", "A river island of craft stalls, with free walk-in tastings at Oscar's Distillery.",
+      "2–3 h", "Easy", "Free, tip 50–100 pesos", "Tourist office in City Hall, opposite the church.", "Listed for Tuesdays at 9:00 and 12:00, not confirmed for Dec 29. +52 322 222 0923."),
+    I("Tequila tasting on Isla Cuale", "Food Easy Free Shopping", "A river island of craft stalls, with free tastings at Oscar's distillery area. The longer tasting is paid.",
       "45 min", "Easy", "Free", "Five minutes from the Malecón.", "From 11:00."),
     I("Downtown food tour", "Food History Easy", "Eight tastings around the old town on foot.",
       "3½ h", "Easy", "$59 plus fee and tip", "Lázaro Cárdenas Park, Zona Romántica.", "Vallarta Food Tours, 10:30 start.", sure="varies"),
@@ -59,13 +59,16 @@ IDEAS["pv"] = [
     I("The coast trail", "Active Beach Views Free", "Jungle headlands and small coves from Boca de Tomatlán to Las Ánimas, 4.7 km, then a boat back. The first cove, Colomitos, is 40 minutes in.",
       "6–6½ h", "Active", "About $30–50 with transport and lunch", "Taxi to the bridge in Boca.", know="Steep, with narrow ledges. Two liters of water each. Check that boats are running first."),
     I("Mirador de la Cruz", "Free Views Active", "A white cross high over town with the widest view of the bay.",
-      "1 h", "Active", "Free", "Up Calle Abasolo: steep streets, then several hundred steps."),
+      "1 h", "Active", "Free", "Up Calle Abasolo: steep streets, then steps. About 350 ft up."),
     I("Zip lines by speedboat", "Active Views", "Nineteen zip lines in the jungle, river pools and a tequila tasting.",
       "5 h", "Active", "$120 plus $2", "The operator says its boat leaves from the cruise terminal.", "Los Veranos, 9:00 only.", sure="varies", link=("losveranoscanopy.com", "https://www.losveranoscanopy.com")),
     I("Vallarta Botanical Garden", "Wildlife Views", "Orchids, hummingbirds and jungle paths in the hills.",
       "5–6 h", "Moderate", "300 pesos ($15)", "65–75 min each way by taxi.", know="Open 9 to 6. Leave by 1:00."),
 ]
 
+# Phones remember a followed plan by its place in this list, so never reorder or remove one: add at the end and set the
+# order on the page in PLAN_ORDER. "The city on foot" is the group's main plan (Dec 25, 2026), with its two backups last here.
+PLAN_ORDER = {"pv": [("The main plan", [1]), ("Two backups", [4, 5]), ("Other plans", [0, 2, 3])]}
 PLANS["pv"] = [
     P("Beach day, then the old town", "Easy", "Loungers on Los Muertos, lunch on the sand, and a walk along the seafront.", "About $40–60 each",
       [("08:40", "Taxi or Uber to Los Muertos", "15–25 minutes."),
@@ -77,16 +80,18 @@ PLANS["pv"] = [
        ("15:15", "At the terminal", "")],
       "Skip the Malecón. Leave by 2:45 whatever happens.", ["Swimsuit", "Towel", "Sunscreen", "Small peso notes"],
       "Red flag? Sapphire Ocean Club has a pool on the same beach."),
-    P("Old town and a beach lunch", "Easy", "The seafront, the church, a tequila tasting and lunch on the sand.", "About $35 each",
-      [("08:30", "Taxi or Uber to Hotel Rosita", "10–20 minutes."),
-       ("09:15", "Malecón, north to south", "One flat mile."),
-       ("10:30", "Church and main plaza", ""),
-       ("11:10", "Isla Cuale", "Tequila tasting from 11."),
-       ("12:00", "Lunch at La Palapa", ""),
-       ("13:30", "Beach and pier", ""),
-       ("14:30", "Ride back", "25–40 minutes with traffic."),
+    P("The city on foot", "Moderate", "The seafront, a steep climb to the best view, the church, a tequila tasting, then lunch and the beach. Two taxis, the rest on foot.", "About $35 each",
+      [("08:30", "Taxi to Hotel Rosita", "10–20 minutes, to the north end of the Malecón."),
+       ("09:00", "Walk the Malecón south", ""),
+       ("09:15", "Up Calle Abasolo to the Mirador de la Cruz", "White steps and the view over the bay. Steep, about 350 ft up, an hour round trip. Free. Come down the same way."),
+       ("10:15", "The rest of the Malecón", ""),
+       ("10:45", "Main plaza and the crowned church", ""),
+       ("11:15", "Isla Cuale", "Free tequila tasting at Oscar's distillery area."),
+       ("12:00", "Los Muertos: lunch and beach", "10–15 minutes on foot from Isla Cuale. La Palapa is on the sand."),
+       ("14:30", "Ride back", "25–40 minutes with traffic. Leave by 2:45 at the latest."),
        ("15:15", "At the terminal", "")],
-      "Drop the beach after lunch. Leave by 2:45 whatever happens.", ["Walking shoes", "Hat", "Small peso notes"]),
+      "Not at Calle Abasolo by 9:45? Skip the climb. Leave by 2:45 whatever happens.", ["Good shoes", "Water", "Hat", "Swimsuit", "Small peso notes"],
+      "Red flag, or too hot? See the second backup."),
     P("Whales at noon", "Easy", "A slow morning by the ship, then three hours with the humpbacks.", "About $125–135 each",
       [("09:15", "Playa de Oro", "The beach by the ship."),
        ("10:15", "Marina boardwalk", "An early light lunch."),
@@ -106,6 +111,24 @@ PLANS["pv"] = [
        ("14:00", "Taxi back", "45–60 minutes."),
        ("15:00", "At the terminal", "")],
       "Not at Colomitos by 10:30? Swim there and walk back. Be on a boat by 1:45.", ["Closed shoes", "2 liters of water each", "Swimsuit", "Cash"]),
+    P("Free walking tour instead of the climb", "Easy", "The city's guided tour of the old center, then the Malecón and the beach.", "About $35 each, plus a tip",
+      [("08:20", "Taxi straight to the church", "15–20 minutes. Be off the ship promptly."),
+       ("09:00", "Walking tour", "About 2 hours, from the tourist office at City Hall, opposite the church."),
+       ("11:00", "The Malecón, out and back from the plaza", ""),
+       ("12:00", "Los Muertos: lunch and beach", "About 17 minutes on foot from the church."),
+       ("14:30", "Ride back", "25–40 minutes with traffic. Leave by 2:45 at the latest."),
+       ("15:15", "At the terminal", "")],
+      "Missed the 9:00? Walk the Malecón instead. The noon tour would use up the beach time.", ["Walking shoes", "Hat", "Swimsuit", "Small peso notes"],
+      "The tour is listed for Tuesdays at 9:00 and 12:00, but isn't confirmed for Dec 29. Tourist office: +52 322 222 0923."),
+    P("Hot, tired or a red flag", "Easy", "The same start without the climb, and on the beach by about 11.", "About $35–50 each",
+      [("08:30", "Taxi to Hotel Rosita", "10–20 minutes."),
+       ("09:00", "Malecón, north to south", "One flat mile, with stops."),
+       ("10:00", "Main plaza and the crowned church", ""),
+       ("10:40", "Walk to Los Muertos", "About 17 minutes."),
+       ("11:00", "Beach or pool, then lunch", "Red flag: stay out of the sea. Sapphire Ocean Club has a pool on the same beach; ask about Dec 29 first."),
+       ("14:30", "Ride back", "25–40 minutes with traffic. Leave by 2:45 at the latest."),
+       ("15:15", "At the terminal", "")],
+      "Taxi straight to Los Muertos. Leave by 2:45 whatever happens.", ["Swimsuit", "Towel", "Sunscreen", "Small peso notes"]),
 ]
 
 SKIP["pv"] = [

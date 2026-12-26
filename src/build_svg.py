@@ -113,6 +113,47 @@ def pv_svg(m):
     return "".join(out)
 
 
+def pv_walk_svg():
+    """Downtown stops, to scale. Points are latitude and longitude from OpenStreetMap (ODbL)."""
+    K = 196 / 1000  # px per metre
+    cos = math.cos(math.radians(20.607))
+    xy = lambda p: (84 + (p[1] + 105.2402) * 111320 * cos * K, 26 + (20.6157 - p[0]) * 110700 * K)
+    line = lambda pts: " L".join(f"{fmt(x)},{fmt(y)}" for x, y in map(xy, pts))
+    W, H = 400, 430
+    coast = [(20.6180, -105.2329), (20.61649, -105.23291), (20.61588, -105.23297), (20.61467, -105.23336), (20.61373, -105.23381), (20.61309, -105.23419), (20.61238, -105.23456),
+             (20.61173, -105.23481), (20.61054, -105.23519), (20.60977, -105.23542), (20.60908, -105.23596), (20.60877, -105.23656), (20.60811, -105.23704), (20.60761, -105.23728),
+             (20.60682, -105.23787), (20.60574, -105.23833), (20.60471, -105.23857), (20.60362, -105.23868), (20.60272, -105.2387), (20.6012, -105.23896), (20.60002, -105.23906),
+             (20.59833, -105.23947), (20.59671, -105.24006), (20.5940, -105.2409)]
+    river = [(20.60574, -105.23845), (20.60578, -105.23793), (20.60613, -105.23706), (20.60579, -105.23532), (20.6063, -105.23277), (20.60624, -105.23162), (20.60646, -105.23069), (20.60612, -105.2292), (20.60553, -105.22806), (20.6034, -105.2222)]
+    walk = [(20.6149, -105.23305), (20.61438, -105.23286), (20.61378, -105.23324), (20.6118, -105.23435), (20.61089, -105.23485), (20.61023, -105.23513), (20.60913, -105.23568), (20.60883, -105.23637),
+            (20.60801, -105.23692), (20.60657, -105.23756), (20.60553, -105.2381), (20.60436, -105.23843), (20.60314, -105.23812), (20.6012, -105.2385), (20.59959, -105.23887)]
+    climb = [(20.6118, -105.23435), (20.61158, -105.23381), (20.61098, -105.23277), (20.61044, -105.23185), (20.61009, -105.23108), (20.60991, -105.23038), (20.60981, -105.2296)]
+    out = [f'<svg class="map" viewBox="0 0 {W} {H}" role="img" aria-label="Downtown Puerto Vallarta from north to south: Hotel Rosita, the Mirador de la Cruz up the hill to the east, the main plaza and church, Isla Cuale in the river, then Los Muertos beach with La Palapa and Sapphire Ocean Club.">',
+           f'<rect class="sea" width="{W}" height="{H}"/><path class="land" d="M{line(coast)} L{W + 10},{H + 20} L{W + 10},-20 Z"/>',
+           f'<path d="M{line(river)}" fill="none" stroke="var(--sea)" stroke-opacity=".35" stroke-width="4"/>',
+           f'<path d="M{line([(20.6003, -105.2389), (20.6006, -105.2399)])}" fill="none" stroke="var(--ink-3)" stroke-width="2"/>',
+           f'<path class="walk" d="M{line(climb)}"/><path d="M{line(walk)}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>']
+    stops = [(1, (20.6149, -105.23305), "Hotel Rosita", "taxi drops you here", 12), (2, (20.60981, -105.2296), "", "", 0), (3, (20.60835, -105.2352), "Main plaza and church", "walking tour starts here", 12),
+             (4, (20.60577, -105.23743), "Isla Cuale", "tequila tasting at Oscar's", 12), (5, (20.59959, -105.23887), "Los Muertos beach", "lunch at La Palapa; ride back", 12)]
+    for n, p, a, b, dx in stops:
+        x, y = xy(p)
+        out.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="8" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/><text x="{fmt(x)}" y="{fmt(y + 3.6)}" text-anchor="middle" style="fill:var(--card);font-weight:700">{n}</text>')
+        if a:
+            out.append(f'<text class="halo" x="{fmt(x + dx)}" y="{fmt(y + 1)}" font-weight="700">{a}</text><text class="s halo" x="{fmt(x + dx)}" y="{fmt(y + 12)}">{b}</text>')
+    mx, my = xy((20.60981, -105.2296))
+    out.append(f'<text class="halo" x="{fmt(mx)}" y="{fmt(my - 41)}" text-anchor="middle" font-weight="700">Mirador de la Cruz</text><text class="s halo" x="{fmt(mx)}" y="{fmt(my - 30)}" text-anchor="middle">350 ft up, 1 h up and back</text>')
+    sx, sy = xy((20.59785, -105.2392))
+    out.append(f'<circle class="mk2" cx="{fmt(sx)}" cy="{fmt(sy)}" r="3.4"/><text class="s halo" x="{fmt(sx + 12)}" y="{fmt(sy + 3)}">Sapphire Ocean Club (pool)</text>')
+    for p, a, b in (((20.6117, -105.2358), "0.9 km", "10–15 min"), ((20.6071, -105.2391), "0.5 km", "5–10 min"), ((20.6028, -105.2396), "0.8 km", "10–15 min")):
+        x, y = xy(p)
+        out.append(f'<text class="s halo" x="{fmt(x)}" y="{fmt(y)}" text-anchor="end" style="fill:var(--sea);font-weight:700">{b}</text><text class="s halo" x="{fmt(x)}" y="{fmt(y + 11)}" text-anchor="end">{a}</text>')
+    out.append('<text class="halo" x="12" y="20" font-weight="700">↑ Cruise terminal</text><text class="s halo" x="12" y="32">10–20 min by taxi</text>')
+    out.append(f'<text class="w halo" x="58" y="150" text-anchor="middle" style="font-size:13px">Banderas</text><text class="w halo" x="58" y="165" text-anchor="middle" style="font-size:13px">Bay</text>')
+    out.append(f'<line x1="{W - 8 - 98}" y1="{H - 18}" x2="{W - 8}" y2="{H - 18}" stroke="var(--ink-2)" stroke-width="1.5"/><text class="d" x="{W - 8}" y="{H - 6}" text-anchor="end">500 m</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def pv_scale_px(m):
     v = m["pv"]
     lon0, lat0, lon1, lat1 = v["bbox"]
