@@ -57,6 +57,7 @@
       }
     }
     store.set("view", view); store.set("viewAt", now());
+    pinIdeas();
     if (view === "trip" && window.KDG.today) window.KDG.today();
     if (anchor && !anchor.classList.contains("port")) anchor.scrollIntoView({ block: "start" });
     else if (!keepScroll) window.scrollTo(0, 0);
@@ -362,28 +363,96 @@
     draw();
   })();
 
-  /* ---------------- ideas: filter and save ---------------- */
+  /* ---------------- keep the bars in place on iPhone ---------------- */
+  /* iOS can go on treating the page as if a keyboard were open after it has gone, even another app's keyboard
+     (WebKit bug 297779). Everything fixed then sits a keyboard's height too high: the bottom bar mid-page, the
+     header off the top. When nobody is typing and both the viewport and the bar itself show that shift, move
+     them back by exactly that much. Otherwise this does nothing. */
+  (function () {
+    var vv = window.visualViewport, bar = $(".tabbar"), root = document.documentElement, lift = 0;
+    if (!vv || !bar) return;
+    function typing() {
+      var a = document.activeElement;
+      return !!a && (a.isContentEditable || a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit)$/.test(a.type)));
+    }
+    function fit() {
+      var by = 0, off = vv.offsetTop, gap;
+      if (off > 20 && Math.abs(vv.scale - 1) < 0.02 && !typing()) {
+        gap = innerHeight - (bar.getBoundingClientRect().bottom - lift);
+        if (Math.abs(gap - off) < 4 && gap < innerHeight * 0.7) by = Math.round(gap);
+      }
+      if (by === lift) return;
+      lift = by; root.style.setProperty("--lift", by + "px"); root.classList.toggle("lifted", by > 0);
+    }
+    ["resize", "scroll"].forEach(function (n) { vv.addEventListener(n, fit); addEventListener(n, fit, { passive: true }); });
+    ["focusin", "focusout", "visibilitychange"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(fit, 60); }); });
+    addEventListener("pageshow", fit);
+    setInterval(fit, 1000);
+  })();
+
+  /* ---------------- ideas: filter, save, and saved ones first ---------------- */
+  /* A card only moves when that can't confuse: at once if the top of the list is on screen, otherwise when it is
+     out of sight, or the next time the list is opened. */
+  var pinners = [];
   $$(".ideas").forEach(function (box) {
-    var saved = store.get("ideas", {}), want = "", rows = $$(".ideaw", box), pills = $$(".filt .pill", box);
-    function keep(w) { return saved[$(".save", w).dataset.save]; }
+    var saved = store.get("ideas", {}), want = "", grid = $(".ideagrid", box), rows = $$(".ideaw", box), pills = $$(".filt .pill", box);
+    var top1 = document.createElement("p"), top2 = document.createElement("p"), wait = 0, touching = false;
+    top1.className = top2.className = "eyebrow pinhead"; top1.textContent = "Saved"; top2.textContent = "More ideas";
+    grid.insertBefore(top2, grid.firstChild); grid.insertBefore(top1, top2);
+    function keep(w) { return !!saved[$(".save", w).dataset.save]; }
+    function heads() {
+      var a = rows.some(function (w) { return !w.hidden && w.classList.contains("pinned"); }), b = rows.some(function (w) { return !w.hidden && !w.classList.contains("pinned"); });
+      top1.hidden = !a || want === "saved"; top2.hidden = !a || !b || want === "saved";
+    }
     function draw() {
       var n = 0;
       rows.forEach(function (w) {
         var on = !want || (want === "saved" ? keep(w) : (" " + w.dataset.w + " ").indexOf(" " + want + " ") >= 0);
         w.hidden = !on; n += on ? 1 : 0;
         $(".save", w).setAttribute("aria-pressed", keep(w) ? "true" : "false");
+        w.classList.toggle("later", keep(w) && !w.classList.contains("pinned") && want !== "saved");
       });
       pills.forEach(function (p) { var on = p.dataset.w === want; p.classList.toggle("on", on); p.setAttribute("aria-pressed", on); if (p.dataset.w === "saved") $(".n", p).textContent = rows.filter(keep).length; });
       $("[data-count]", box).textContent = want ? n + " of " + rows.length + " ideas" : rows.length + " ideas. Tap one for details.";
       $("[data-empty]", box).hidden = !(want === "saved" && !n);
+      heads();
     }
+    function late() { return rows.filter(function (w) { return keep(w) !== w.classList.contains("pinned"); }); }
+    function arrange() {
+      /* saved first, then the rest, each in the guide's own order */
+      if (!late().length) return;
+      var f = document.activeElement;
+      rows.forEach(function (w) { w.classList.toggle("pinned", keep(w)); });
+      rows.filter(keep).forEach(function (w) { grid.insertBefore(w, top2); });
+      rows.forEach(function (w) { if (!keep(w)) grid.appendChild(w); });
+      if (f && f !== document.activeElement && grid.contains(f)) f.focus({ preventScroll: true });
+      draw();
+    }
+    function seen(el) { var r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 110 && r.top < innerHeight - 60; }
+    function listTopSeen() { return seen($(".filt", box)) || seen(rows.filter(function (w) { return !w.hidden; }).sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; })[0] || box); }
+    function settle() {
+      if (touching || !box.offsetParent) return;
+      var l = late();
+      if (!l.length || l.some(seen)) return;
+      var hold = listTopSeen() ? null : rows.filter(seen)[0], y = hold && hold.getBoundingClientRect().top;
+      arrange();
+      if (hold) { var by = hold.getBoundingClientRect().top - y; if (Math.abs(by) > 1) scrollBy(0, by); }
+    }
+    function soon() { if (late().length) { clearTimeout(wait); wait = setTimeout(settle, 250); } }
+    addEventListener("scroll", soon, { passive: true });
+    addEventListener("touchstart", function () { touching = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (n) { addEventListener(n, function (e) { touching = e.touches.length > 0; soon(); }, { passive: true }); });
     box.addEventListener("click", function (e) {
       var p = e.target.closest(".filt .pill"), s = e.target.closest(".save");
-      if (p) { want = p.dataset.w; draw(); }
-      if (s) { saved = store.get("ideas", {}); if (saved[s.dataset.save]) delete saved[s.dataset.save]; else saved[s.dataset.save] = 1; store.set("ideas", saved); draw(); }
+      if (p) { want = p.dataset.w; arrange(); draw(); }
+      if (s) {
+        saved = store.get("ideas", {}); if (saved[s.dataset.save]) delete saved[s.dataset.save]; else saved[s.dataset.save] = 1; store.set("ideas", saved);
+        if (keep(s.closest(".ideaw")) && listTopSeen()) arrange(); else draw();
+      }
     });
-    draw();
+    arrange(); draw(); pinners.push(arrange);
   });
+  function pinIdeas() { pinners.forEach(function (f) { f(); }); }
 
   /* ---------------- day plans: follow one ---------------- */
   function planNow(pid, t) {

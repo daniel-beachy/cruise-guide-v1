@@ -132,7 +132,7 @@ def icon(name):
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{paths[name]}</svg>'
 
-VERSION_DATE = "Dec 24, 2026, final"  # shown on the page so a phone can be checked: change it with every update
+VERSION_DATE = "Dec 25, 2026, night"  # shown on the page so a phone can be checked: change it with every update
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 
 def h(s):

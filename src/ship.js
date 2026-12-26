@@ -633,7 +633,10 @@
   var lastFocus = null;
   function open(target) {
     if (!st.open) {
-      lastFocus = document.activeElement; root.hidden = false; st.open = true; document.documentElement.classList.add("maplock"); theme(); size();
+      lastFocus = document.activeElement;
+      /* put the keyboard away first: iOS draws the map off the screen while it is up, and focus must not bring it back */
+      if (lastFocus && lastFocus.tagName === "INPUT") { lastFocus.blur(); lastFocus = null; }
+      root.hidden = false; st.open = true; document.documentElement.classList.add("maplock"); theme(); size();
       try { history.pushState({ map: 1 }, ""); } catch (e) { /* ignore */ }
       if (!st.ready) { st.ready = true; deckSheet("peek"); st.k = fitK(); }
     }
@@ -647,6 +650,7 @@
   }
   function close(pop) {
     if (!st.open) return;
+    if (document.activeElement === input) input.blur();
     st.open = false; root.hidden = true; document.documentElement.classList.remove("maplock");
     if (!pop) try { history.back(); } catch (e) { /* ignore */ }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });

@@ -120,6 +120,10 @@ p { margin: 0; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--card); border-top: 1px solid var(--rule);
   padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
 }
+/* only while iOS has the page shifted for a keyboard that isn't there: see "keep the bars in place" in app.js */
+.lifted .tabbar, .lifted .newver, .lifted #shipmap, .lifted body::before { transform: translateY(var(--lift)); }
+.lifted .topbar { top: calc(env(safe-area-inset-top, 0px) + var(--lift)); }
+.lifted .subnav { top: calc(env(safe-area-inset-top, 0px) + var(--header-h) + var(--lift)); }
 .tabbar .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
 .tabbar a {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 4px; min-height: 52px;
@@ -620,6 +624,10 @@ details[open] > summary > .chev { transform: rotate(180deg); }
 .js .ideas .filt.jsonly { display: flex; }
 .ideaw { position: relative; }
 .ideaw[hidden] { display: none; }
+.ideagrid { overflow-anchor: none; }
+.pinhead { margin: 4px 0 -2px; }
+.pinhead[hidden] { display: none; }
+.ideaw.later::after { content: "Saved. You'll find it at the top of this list."; display: block; padding: 5px 16px 2px; color: var(--accent); font-size: .85rem; font-weight: 600; }
 .idea { padding: 0; }
 .idea > summary { padding: 13px 52px 13px 16px; display: grid; gap: 3px; }
 .idea > summary b { font-size: 1.02rem; line-height: 1.25; }
